@@ -1,0 +1,2640 @@
+<!DOCTYPE html>
+<html lang="ms" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050816">
+  <meta name="description" content="Admin Panel Kedai Wapi - urus order, katalog produk, ketersediaan kategori dan tetapan WhatsApp.">
+  <title>Admin Panel | Kedai Wapi</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23070d20'/%3E%3Cpath d='M22 16h20l8 10-18 22-18-22z' fill='%2338bdf8'/%3E%3Cpath d='M22 16h20l-5 10H17z' fill='%237dd3fc'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { color-scheme: dark; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100vh;
+      background-color: #050816;
+      color: #e2e8f0;
+      font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(60rem 36rem at 8% -8%, rgba(56, 189, 248, 0.16), transparent 60%),
+        radial-gradient(48rem 30rem at 92% 4%, rgba(139, 92, 246, 0.14), transparent 62%),
+        radial-gradient(46rem 34rem at 50% 110%, rgba(16, 185, 129, 0.08), transparent 60%),
+        #050816;
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 48px 48px;
+      -webkit-mask-image: radial-gradient(ellipse 80% 55% at 50% 0%, black 20%, transparent 75%);
+      mask-image: radial-gradient(ellipse 80% 55% at 50% 0%, black 20%, transparent 75%);
+    }
+    .glass {
+      background: rgba(10, 16, 36, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 24px 70px -38px rgba(0, 0, 0, 0.95);
+    }
+    .glass-strong {
+      background: linear-gradient(180deg, rgba(15, 23, 46, 0.78), rgba(7, 11, 28, 0.72));
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      -webkit-backdrop-filter: blur(22px);
+      backdrop-filter: blur(22px);
+      box-shadow: 0 30px 90px -44px rgba(0, 0, 0, 0.98), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+    .eyebrow {
+      font-size: 0.66rem;
+      line-height: 1;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #7dd3fc;
+    }
+    .field-label {
+      display: block;
+      margin-bottom: 0.45rem;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+    .field {
+      width: 100%;
+      border-radius: 0.9rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background-color: rgba(255, 255, 255, 0.04);
+      padding: 0.78rem 0.95rem;
+      color: #f8fafc;
+      font-size: 0.875rem;
+      line-height: 1.35;
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+    .field::placeholder { color: #5b6880; }
+    .field:hover { border-color: rgba(255, 255, 255, 0.18); }
+    .field:focus {
+      border-color: rgba(56, 189, 248, 0.65);
+      background-color: rgba(255, 255, 255, 0.06);
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.12);
+    }
+    select.field {
+      appearance: none;
+      -webkit-appearance: none;
+      padding-right: 2.5rem;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2394a3b8' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.85rem center;
+      background-size: 1rem 1rem;
+    }
+    select.field option { background-color: #0b1226; color: #e2e8f0; }
+    .field:disabled { opacity: 0.55; cursor: not-allowed; }
+    .shake { animation: pin-shake 0.36s ease; }
+    @keyframes pin-shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .shake { animation: none; }
+    }
+    #productForm { scroll-margin-top: 6rem; }
+    ::selection { background: rgba(56, 189, 248, 0.3); color: #ffffff; }
+  </style>
+</head>
+<body>
+  <section id="pinGate" class="relative flex min-h-screen items-center justify-center px-4 py-10">
+    <div class="w-full max-w-sm">
+      <div class="mb-5 flex items-center justify-center gap-3">
+        <span class="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-400 to-violet-500 text-slate-950 shadow-[0_14px_36px_-14px_rgba(56,189,248,0.9)]">
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 3h12l4 6-10 12L2 9l4-6Z"></path>
+            <path d="M2 9h20M9 3l3 6 3-6M12 21 9 9M12 21l3-12"></path>
+          </svg>
+        </span>
+        <span class="leading-tight">
+          <span class="block text-base font-extrabold tracking-tight text-white">Kedai Wapi</span>
+          <span class="block text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-500">Admin Panel</span>
+        </span>
+      </div>
+
+      <div id="pinCard" class="glass-strong rounded-3xl p-6 sm:p-7">
+        <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-sky-400/20 bg-sky-400/10 text-sky-300">
+          <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="10" width="16" height="11" rx="3"></rect>
+            <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+            <circle cx="12" cy="15.5" r="1.3" fill="currentColor" stroke="none"></circle>
+          </svg>
+        </div>
+        <h1 class="mt-4 text-center text-2xl font-extrabold tracking-tight text-white">Log Masuk Admin</h1>
+        <p class="mt-2 text-center text-sm leading-relaxed text-slate-400">Log masuk dengan akaun admin Firebase untuk urus order, katalog dan tetapan kedai.</p>
+
+        <form id="loginForm" class="mt-6 space-y-3" novalidate autocomplete="on">
+          <div>
+            <label for="loginEmail" class="sr-only">Emel Admin</label>
+            <input id="loginEmail" name="email" type="email" maxlength="120" placeholder="Emel admin" autocomplete="username" aria-describedby="loginError" class="field">
+          </div>
+          <div>
+            <label for="loginPassword" class="sr-only">Kata Laluan</label>
+            <input id="loginPassword" name="password" type="password" maxlength="128" placeholder="Kata laluan" autocomplete="current-password" aria-describedby="loginError" class="field">
+          </div>
+          <p id="loginError" class="hidden text-center text-xs font-semibold leading-relaxed text-rose-300" role="alert"></p>
+          <button id="loginSubmit" type="submit" class="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-sky-400 via-blue-500 to-violet-500 px-5 py-3.5 text-sm font-extrabold text-slate-950 shadow-[0_22px_50px_-22px_rgba(56,189,248,0.9)] transition hover:brightness-110 active:scale-[0.99] disabled:cursor-wait disabled:opacity-70 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#050816]">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4" y="10" width="16" height="11" rx="3"></rect>
+              <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+            </svg>
+            <span id="loginSubmitLabel">Log Masuk</span>
+          </button>
+          <p class="text-center text-[11px] leading-relaxed text-slate-500">Hanya akaun admin yang didaftarkan dalam Firebase Authentication boleh masuk.</p>
+        </form>
+      </div>
+
+      <p class="mt-5 text-center text-xs text-slate-500">
+        <a href="./index.html" class="font-semibold text-slate-400 transition hover:text-sky-300">&larr; Kembali ke halaman kedai</a>
+      </p>
+    </div>
+  </section>
+
+  <div id="adminApp" class="hidden min-h-screen">
+    <header class="sticky top-0 z-40 border-b border-white/5 bg-[#050816]/80 backdrop-blur-xl">
+      <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
+        <a href="./index.html" class="inline-flex min-w-0 items-center gap-3 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/70">
+          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-sky-400 to-violet-500 text-slate-950 shadow-[0_10px_30px_-12px_rgba(56,189,248,0.9)]">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 3h12l4 6-10 12L2 9l4-6Z"></path>
+              <path d="M2 9h20M9 3l3 6 3-6M12 21 9 9M12 21l3-12"></path>
+            </svg>
+          </span>
+          <span class="min-w-0 leading-tight">
+            <span class="block truncate text-sm font-extrabold tracking-tight text-white">Kedai Wapi</span>
+            <span class="block text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500">Admin Panel</span>
+          </span>
+        </a>
+        <div class="flex shrink-0 items-center gap-2">
+          <span id="adminEmailLabel" class="hidden max-w-[200px] truncate font-mono text-[11px] text-slate-500 sm:inline"></span>
+          <a href="./index.html" class="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-xs font-semibold text-slate-200 transition hover:border-sky-400/30 hover:bg-sky-400/10 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/70">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 4h6v6M20 4l-9 9"></path>
+              <path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"></path>
+            </svg>
+            <span class="hidden sm:inline">Lihat</span> Kedai
+          </a>
+          <button type="button" id="lockBtn" class="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-xs font-semibold text-slate-300 transition hover:border-rose-400/30 hover:bg-rose-400/10 hover:text-rose-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-300/60">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4" y="10" width="16" height="11" rx="3"></rect>
+              <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+            </svg>
+            Kunci
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-6xl px-4 pb-16 pt-7 sm:px-6 lg:pt-9">
+      <div class="mb-6">
+        <p class="eyebrow">Dashboard</p>
+        <h1 class="mt-2 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">Urus order &amp; katalog</h1>
+        <p class="mt-2 max-w-2xl text-sm leading-relaxed text-slate-400">Semua perubahan disimpan ke <code class="rounded bg-white/5 px-1.5 py-0.5 font-mono text-[11px] text-slate-300">Firebase Firestore</code> dan terus disegerakkan ke halaman kedai di semua peranti.</p>
+      </div>
+
+      <section class="grid grid-cols-2 gap-3 sm:grid-cols-4" aria-label="Ringkasan kiraan order">
+        <div class="glass rounded-3xl p-4 sm:p-5">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">Menunggu</p>
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-amber-400/20 bg-amber-400/10 text-amber-300" aria-hidden="true">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 7v5l3 2"></path>
+              </svg>
+            </span>
+          </div>
+          <p id="statMenunggu" class="mt-3 text-3xl font-extrabold tracking-tight text-white">0</p>
+          <p class="mt-1 text-[11px] text-slate-500">Perlu disemak</p>
+        </div>
+        <div class="glass rounded-3xl p-4 sm:p-5">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">Dalam Proses</p>
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-sky-400/20 bg-sky-400/10 text-sky-300" aria-hidden="true">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 12a8 8 0 1 1-2.3-5.7"></path>
+                <path d="M20 4v5h-5"></path>
+              </svg>
+            </span>
+          </div>
+          <p id="statProses" class="mt-3 text-3xl font-extrabold tracking-tight text-white">0</p>
+          <p class="mt-1 text-[11px] text-slate-500">Sedang diproses</p>
+        </div>
+        <div class="glass rounded-3xl p-4 sm:p-5">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">Siap</p>
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-emerald-400/20 bg-emerald-400/10 text-emerald-300" aria-hidden="true">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m5 12 4 4L19 6"></path>
+              </svg>
+            </span>
+          </div>
+          <p id="statSiap" class="mt-3 text-3xl font-extrabold tracking-tight text-white">0</p>
+          <p class="mt-1 text-[11px] text-slate-500">Selesai dihantar</p>
+        </div>
+        <div class="glass rounded-3xl p-4 sm:p-5">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">Jumlah Order</p>
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-violet-400/20 bg-violet-400/10 text-violet-300" aria-hidden="true">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 7.5 12 3l8 4.5-8 4.5-8-4.5Z"></path>
+                <path d="m4 12 8 4.5 8-4.5M4 16.5 12 21l8-4.5"></path>
+              </svg>
+            </span>
+          </div>
+          <p id="statTotal" class="mt-3 text-3xl font-extrabold tracking-tight text-white">0</p>
+          <p class="mt-1 text-[11px] text-slate-500">Semua rekod</p>
+        </div>
+      </section>
+
+      <section class="glass-strong mt-6 rounded-3xl p-4 sm:p-6" aria-labelledby="ordersTitle">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div class="flex items-center gap-2.5">
+            <h2 id="ordersTitle" class="text-lg font-bold tracking-tight text-white">Senarai Order</h2>
+            <span id="ordersCount" class="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[10px] font-bold text-slate-400">0 order</span>
+          </div>
+          <button type="button" id="clearDoneBtn" disabled class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-rose-400/20 bg-rose-400/[0.06] px-3.5 py-2 text-xs font-semibold text-rose-300 transition hover:bg-rose-400/15 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-rose-400/[0.06] focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-300/50">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"></path>
+            </svg>
+            Clear Yang Siap
+          </button>
+        </div>
+        <div id="ordersList" class="mt-5 space-y-3"></div>
+      </section>
+
+      <section class="glass-strong mt-6 rounded-3xl p-4 sm:p-6" aria-labelledby="categoriesTitle">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+          <div class="flex items-start gap-3">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-sky-400/20 bg-sky-400/10 text-sky-300" aria-hidden="true">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 7h16M4 12h16M4 17h16"></path>
+                <circle cx="8" cy="7" r="2" fill="currentColor" stroke="none"></circle>
+                <circle cx="16" cy="12" r="2" fill="currentColor" stroke="none"></circle>
+                <circle cx="10" cy="17" r="2" fill="currentColor" stroke="none"></circle>
+              </svg>
+            </span>
+            <div class="min-w-0">
+              <p class="eyebrow text-sky-300">Kategori</p>
+              <h2 id="categoriesTitle" class="mt-1.5 text-lg font-bold tracking-tight text-white">Urus Kategori</h2>
+              <p class="mt-1 text-xs leading-relaxed text-slate-400">Tambah kategori baharu, tukar nama, gambar dan penerangan (contoh masa proses maksimum), atau tutup kategori dari halaman pembeli.</p>
+            </div>
+          </div>
+          <span id="categoriesCount" class="shrink-0 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[10px] font-bold text-slate-400">0 kategori</span>
+        </div>
+
+        <div class="mt-5 grid gap-5 lg:grid-cols-12">
+          <div class="lg:col-span-5">
+            <form id="categoryForm" class="rounded-2xl border border-white/10 bg-black/20 p-4" novalidate>
+              <div class="flex items-center justify-between gap-2">
+                <h3 id="categoryFormTitle" class="text-sm font-bold text-white">Tambah Kategori</h3>
+                <button type="button" id="categoryCancelBtn" class="hidden rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1.5 text-[11px] font-semibold text-slate-300 transition hover:bg-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/60">Batal Edit</button>
+              </div>
+              <div class="mt-3 grid gap-4 sm:grid-cols-[150px_minmax(0,1fr)] lg:grid-cols-1">
+                <div class="w-full max-w-[200px] sm:max-w-none lg:max-w-[200px]">
+                  <span class="field-label">Gambar Kategori <span class="font-normal text-slate-500">(Pilihan)</span></span>
+                  <div id="categoryImagePreview" class="mt-1.5 flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-2xl border border-dashed border-white/15 bg-white/[0.03]">
+                    <img id="categoryImagePreviewImg" class="hidden h-full w-full object-cover" alt="Pratonton gambar kategori">
+                    <div id="categoryImagePlaceholder" class="px-3 text-center">
+                      <svg class="mx-auto h-7 w-7 text-slate-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="4" width="18" height="16" rx="3"></rect>
+                        <circle cx="8.5" cy="9.5" r="1.5"></circle>
+                        <path d="m21 15-4.5-4.5L7 20"></path>
+                      </svg>
+                      <p class="mt-1.5 text-[10px] leading-relaxed text-slate-500">JPG, PNG atau WebP<br>Maks 5 MB</p>
+                    </div>
+                  </div>
+                  <div class="mt-2 flex gap-2">
+                    <label for="categoryImageFile" class="inline-flex flex-1 cursor-pointer items-center justify-center rounded-xl border border-sky-400/25 bg-sky-400/10 px-2.5 py-2 text-[11px] font-bold text-sky-200 transition hover:bg-sky-400/20 hover:text-white focus-within:ring-2 focus-within:ring-sky-400/60">
+                      <span id="categoryImagePickLabel">Pilih Gambar</span>
+                    </label>
+                    <input id="categoryImageFile" type="file" accept="image/jpeg,image/png,image/webp" class="hidden">
+                    <button type="button" id="categoryImageClearBtn" class="hidden rounded-xl border border-rose-400/20 bg-rose-400/[0.06] px-2.5 py-2 text-[11px] font-semibold text-rose-300 transition hover:bg-rose-400/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-300/50">Buang</button>
+                  </div>
+                  <p id="categoryImageMsg" class="mt-2 hidden text-[11px] font-semibold leading-relaxed" role="status"></p>
+                </div>
+                <div class="grid content-start gap-3">
+                  <div>
+                    <label for="categoryName" class="field-label">Nama Kategori <span class="text-sky-300">*</span></label>
+                    <input id="categoryName" name="categoryName" type="text" maxlength="60" placeholder="Contoh: Joki Rank MLBB" autocomplete="off" class="field">
+                  </div>
+                  <div>
+                    <label for="categoryHint" class="field-label">Tagline Ringkas <span class="font-normal text-slate-500">(Pilihan)</span></label>
+                    <input id="categoryHint" name="categoryHint" type="text" maxlength="80" placeholder="Contoh: Boost Rank &amp; Winrate" autocomplete="off" class="field">
+                  </div>
+                  <div>
+                    <label for="categoryDescription" class="field-label">Penerangan / Masa Proses <span class="font-normal text-slate-500">(Pilihan)</span></label>
+                    <textarea id="categoryDescription" name="categoryDescription" rows="4" maxlength="600" placeholder="Contoh: Proses maksimum 1 jam selepas bayaran disahkan. Waktu puncak mungkin ambil masa sehingga 2 jam." class="field"></textarea>
+                    <p class="mt-1.5 text-[11px] leading-relaxed text-slate-500">Dipaparkan kepada pembeli bila kategori ini dipilih. Maksimum 600 aksara.</p>
+                  </div>
+                </div>
+              </div>
+              <p id="categoryMsg" class="mt-3 hidden text-xs font-semibold leading-relaxed" role="status"></p>
+              <button type="submit" id="categorySubmitBtn" class="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-sky-400 to-violet-400 px-4 py-3 text-xs font-extrabold text-slate-950 transition hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/70">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 5v14M5 12h14"></path>
+                </svg>
+                <span id="categorySubmitLabel">Tambah Kategori</span>
+              </button>
+            </form>
+          </div>
+          <div class="lg:col-span-7">
+            <div id="categoryList" class="space-y-3"></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="mt-6 grid gap-6 lg:grid-cols-12">
+        <div class="space-y-6 lg:col-span-5">
+          <section class="glass rounded-3xl p-5" aria-labelledby="sellerTitle">
+            <div class="flex items-start gap-3">
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-emerald-400/20 bg-emerald-400/10 text-emerald-300" aria-hidden="true">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.2A8.4 8.4 0 1 1 21 11.5Z"></path>
+                </svg>
+              </span>
+              <div class="min-w-0">
+                <h2 id="sellerTitle" class="text-base font-bold text-white">Tetapan WhatsApp</h2>
+                <p class="mt-1 text-xs leading-relaxed text-slate-400">Nombor penjual untuk checkout pembeli. Nombor akan diformat automatik ke format <span class="font-mono text-slate-300">60...</span>.</p>
+              </div>
+            </div>
+            <form id="sellerForm" class="mt-4" novalidate>
+              <label for="sellerWaInput" class="field-label">Nombor WhatsApp Penjual</label>
+              <div class="flex gap-2">
+                <input id="sellerWaInput" name="sellerWa" type="tel" inputmode="tel" maxlength="18" autocomplete="off" placeholder="Contoh: 0123456789" class="field min-w-0 flex-1 font-mono">
+                <button type="submit" class="inline-flex shrink-0 items-center justify-center rounded-2xl bg-gradient-to-r from-sky-400 to-blue-500 px-4 py-2.5 text-xs font-extrabold text-slate-950 transition hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/70">
+                  Simpan
+                </button>
+              </div>
+              <p id="sellerWaPreview" class="mt-2 text-[11px] text-slate-500" aria-live="polite"></p>
+              <p id="sellerWaError" class="mt-2 hidden text-xs font-semibold leading-relaxed text-rose-300" role="alert"></p>
+              <p id="sellerWaSaved" class="mt-2 hidden text-xs font-semibold leading-relaxed text-emerald-300" role="status"></p>
+              <p class="mt-3 rounded-xl border border-emerald-400/15 bg-emerald-400/[0.05] px-3 py-2 text-[11px] leading-relaxed text-emerald-200/80">Nombor ini disimpan di Firebase dan digunakan untuk checkout pembeli di semua peranti serta-merta selepas disimpan.</p>
+            </form>
+          </section>
+
+          <section class="glass rounded-3xl p-5" aria-labelledby="catalogTitle">
+            <div class="flex items-start gap-3">
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-violet-400/20 bg-violet-400/10 text-violet-300" aria-hidden="true">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <ellipse cx="12" cy="5" rx="8" ry="3"></ellipse>
+                  <path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"></path>
+                  <path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"></path>
+                </svg>
+              </span>
+              <div class="min-w-0">
+                <h2 id="catalogTitle" class="text-base font-bold text-white">Katalog JSON</h2>
+                <p class="mt-1 text-xs leading-relaxed text-slate-400">Backup atau pulihkan katalog produk dan status kategori.</p>
+              </div>
+            </div>
+            <div class="mt-4 grid grid-cols-2 gap-2.5">
+              <button type="button" id="exportBtn" class="inline-flex items-center justify-center gap-2 rounded-2xl border border-sky-400/25 bg-sky-400/10 px-3 py-3 text-xs font-bold text-sky-200 transition hover:bg-sky-400/20 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/70">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3v12M7 10l5 5 5-5M4 19h16"></path>
+                </svg>
+                Export JSON
+              </button>
+              <button type="button" id="importBtn" class="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/10 bg-white/[0.04] px-3 py-3 text-xs font-bold text-slate-200 transition hover:border-sky-400/30 hover:bg-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/70">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 15V3M7 8l5-5 5 5M4 19h16"></path>
+                </svg>
+                Import JSON
+              </button>
+              <input type="file" id="importFile" accept="application/json,.json" class="hidden">
+            </div>
+            <p id="catalogIoMsg" class="mt-3 hidden text-xs leading-relaxed" role="status"></p>
+          </section>
+        </div>
+
+        <div class="lg:col-span-7">
+          <section class="glass-strong rounded-3xl p-4 sm:p-6" aria-labelledby="productsTitle">
+            <div class="flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <p class="eyebrow text-violet-300">Katalog</p>
+                <h2 id="productsTitle" class="mt-1.5 text-lg font-bold tracking-tight text-white">Urus Produk</h2>
+                <p class="mt-1 text-xs leading-relaxed text-slate-400">Tambah, edit atau padam produk untuk kategori yang dipilih. Hanya nama dan harga wajib diisi; gambar dan penerangan adalah pilihan.</p>
+              </div>
+              <span class="hidden h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-violet-400/20 bg-violet-400/10 text-violet-300 sm:flex" aria-hidden="true">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 8 12 3 3 8l9 5 9-5Z"></path>
+                  <path d="M3 8v8l9 5 9-5V8M12 13v8"></path>
+                </svg>
+              </span>
+            </div>
+
+            <div id="productTabs" class="mt-4 grid grid-cols-2 gap-2" role="tablist" aria-label="Kategori produk"></div>
+
+            <form id="productForm" class="mt-4 rounded-2xl border border-white/10 bg-black/20 p-4" novalidate>
+              <div class="flex items-center justify-between gap-2">
+                <h3 id="productFormTitle" class="text-sm font-bold text-white">Tambah Produk</h3>
+                <button type="button" id="productCancelBtn" class="hidden rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1.5 text-[11px] font-semibold text-slate-300 transition hover:bg-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/60">Batal Edit</button>
+              </div>
+              <div class="mt-3 grid gap-4 sm:grid-cols-[190px_minmax(0,1fr)]">
+                <div class="w-full max-w-[220px] sm:max-w-none">
+                  <span class="field-label">Gambar Produk <span class="font-normal text-slate-500">(Pilihan)</span></span>
+                  <div id="productImagePreview" class="mt-1.5 flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-2xl border border-dashed border-white/15 bg-white/[0.03]">
+                    <img id="productImagePreviewImg" class="hidden h-full w-full object-cover" alt="Pratonton gambar produk">
+                    <div id="productImagePlaceholder" class="px-3 text-center">
+                      <svg class="mx-auto h-7 w-7 text-slate-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="4" width="18" height="16" rx="3"></rect>
+                        <circle cx="8.5" cy="9.5" r="1.5"></circle>
+                        <path d="m21 15-4.5-4.5L7 20"></path>
+                      </svg>
+                      <p class="mt-1.5 text-[10px] leading-relaxed text-slate-500">JPG, PNG atau WebP<br>Maks 5 MB</p>
+                    </div>
+                  </div>
+                  <div class="mt-2 flex gap-2">
+                    <label for="productImageFile" class="inline-flex flex-1 cursor-pointer items-center justify-center rounded-xl border border-sky-400/25 bg-sky-400/10 px-2.5 py-2 text-[11px] font-bold text-sky-200 transition hover:bg-sky-400/20 hover:text-white focus-within:ring-2 focus-within:ring-sky-400/60">
+                      <span id="productImagePickLabel">Pilih Gambar</span>
+                    </label>
+                    <input id="productImageFile" type="file" accept="image/jpeg,image/png,image/webp" class="hidden">
+                    <button type="button" id="productImageClearBtn" class="hidden rounded-xl border border-rose-400/20 bg-rose-400/[0.06] px-2.5 py-2 text-[11px] font-semibold text-rose-300 transition hover:bg-rose-400/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60">Buang</button>
+                  </div>
+                  <p id="productImageMsg" class="mt-2 hidden text-[11px] font-semibold leading-relaxed" role="status"></p>
+                </div>
+                <div class="grid gap-3">
+                  <div>
+                    <label for="productName" class="field-label">Nama Produk <span class="text-sky-300">*</span></label>
+                    <input id="productName" name="productName" type="text" maxlength="80" placeholder="Contoh: Netflix 1 Bulan" autocomplete="off" class="field">
+                  </div>
+                  <div>
+                    <label for="productPrice" class="field-label">Harga (RM) <span class="text-sky-300">*</span></label>
+                    <input id="productPrice" name="productPrice" type="number" min="0.01" max="100000" step="0.01" inputmode="decimal" placeholder="20.00" autocomplete="off" class="field">
+                  </div>
+                  <div>
+                    <label for="productDesc" class="field-label">Penerangan Ringkas <span class="font-normal text-slate-500">(Pilihan)</span></label>
+                    <input id="productDesc" name="productDesc" type="text" maxlength="120" placeholder="Contoh: 1 Profil &middot; HD &middot; 30 Hari" autocomplete="off" class="field">
+                  </div>
+                </div>
+              </div>
+              <p id="productMsg" class="mt-3 hidden text-xs font-semibold leading-relaxed" role="status"></p>
+              <button type="submit" id="productSubmitBtn" class="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-violet-400 to-sky-400 px-4 py-3 text-xs font-extrabold text-slate-950 transition hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-300/70">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 5v14M5 12h14"></path>
+                </svg>
+                <span id="productSubmitLabel">Tambah Produk</span>
+              </button>
+            </form>
+
+            <div class="mt-5 flex items-center justify-between gap-3">
+              <h3 class="text-sm font-bold text-white">Senarai Produk</h3>
+              <span id="productCount" class="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[10px] font-bold text-slate-400">0 produk</span>
+            </div>
+            <div id="productCategoryMeta" class="mt-2"></div>
+            <ul id="productList" class="mt-3 space-y-2.5"></ul>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="border-t border-white/5">
+      <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 py-7 text-center text-xs text-slate-500 sm:flex-row sm:px-6 sm:text-left">
+        <p>&copy; 2026 Kedai Wapi Admin Panel. Data disimpan dalam Firebase Firestore.</p>
+        <a href="./index.html" class="font-semibold text-slate-400 transition hover:text-sky-300">Buka Halaman Kedai</a>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import { getFirestore, collection, doc, setDoc, updateDoc, deleteDoc, onSnapshot, writeBatch } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+    (function () {
+      'use strict';
+
+      var firebaseConfig = {
+        apiKey: "AIzaSyC-FHEt0jEi-7lSw6w2qkJFmu0LdGLxvoM",
+        authDomain: "kedai-wapi.firebaseapp.com",
+        projectId: "kedai-wapi",
+        storageBucket: "kedai-wapi.firebasestorage.app",
+        messagingSenderId: "538029423829",
+        appId: "1:538029423829:web:424137a864846acb0a765c"
+      };
+      var fbApp = initializeApp(firebaseConfig);
+      var db = getFirestore(fbApp);
+      var auth = getAuth(fbApp);
+
+      var CATALOG_KEY = 'kedai_wapi_catalog_v1';
+      var SELLER_WA_KEY = 'kedai_wapi_seller_wa';
+      var DEFAULT_SELLER_WA = '60173046518';
+      var ORDER_STATUSES = ['Menunggu', 'Dalam Proses', 'Siap'];
+
+      var DEFAULT_CATEGORY_ICON = '\uD83D\uDCE6';
+      var CATEGORY_TONES = ['sky', 'emerald', 'violet', 'amber', 'rose'];
+
+      var DEFAULT_CATEGORIES = [
+        { id: 'mlbb', label: 'Diamond MLBB', hint: 'Via ID & Server', description: 'Proses biasa 5\u201315 minit selepas bayaran disahkan. Maksimum 1 jam pada waktu puncak.', icon: '\uD83D\uDC8E', tone: 'sky', order: 0 },
+        { id: 'robux', label: 'Robux', hint: 'Via Username', description: 'Proses 1\u201324 jam bergantung pada kaedah penghantaran.', icon: '\uD83D\uDCB0', tone: 'emerald', order: 1 },
+        { id: 'akun', label: 'Beli Akaun', hint: 'Ready Stock', description: 'Penghantaran akaun biasanya 5\u201330 minit selepas bayaran disahkan.', icon: '\uD83C\uDFAE', tone: 'violet', order: 2 },
+        { id: 'jasa', label: 'Jasa Cari Akaun', hint: 'Ikut Bajet & Spec', description: 'Masa carian bergantung pada bajet dan spesifikasi. Admin akan maklumkan anggaran masa melalui WhatsApp.', icon: '\uD83D\uDD0E', tone: 'amber', order: 3 },
+        { id: 'digital', label: 'Produk Digital', hint: 'Netflix, Spotify & lain-lain', description: 'Proses biasa 5\u201330 minit selepas bayaran disahkan.', icon: '\uD83D\uDED2', tone: 'rose', order: 4 }
+      ];
+
+      var TONES = {
+        sky: 'border-sky-400/20 bg-sky-400/10 text-sky-300',
+        emerald: 'border-emerald-400/20 bg-emerald-400/10 text-emerald-300',
+        violet: 'border-violet-400/20 bg-violet-400/10 text-violet-300',
+        amber: 'border-amber-400/20 bg-amber-400/10 text-amber-300',
+        rose: 'border-rose-400/20 bg-rose-400/10 text-rose-300'
+      };
+
+      var STATUS_BADGE = {
+        'Menunggu': 'border-amber-400/25 bg-amber-400/10 text-amber-300',
+        'Dalam Proses': 'border-sky-400/25 bg-sky-400/10 text-sky-300',
+        'Siap': 'border-emerald-400/25 bg-emerald-400/10 text-emerald-300'
+      };
+
+      var PAYMENT_LABELS = {
+        TNG: "Touch 'n Go eWallet (TNG)",
+        MAE: 'Maybank MAE QR'
+      };
+
+      var FIELD_LABELS = {
+        userId: 'User ID MLBB',
+        serverId: 'Server ID',
+        nickname: 'Nickname',
+        robloxUsername: 'Username Roblox',
+        robuxNote: 'Nota Tambahan',
+        platformAkun: 'Platform Akaun',
+        loginType: 'Login / Binding',
+        akunExtra: 'Rank / Skin / Nota',
+        platformJasa: 'Platform Dicari',
+        rankTarget: 'Rank / Tier Sasaran',
+        spec: 'Spesifikasi Akaun',
+        digitalAccount: 'Email / ID Akaun',
+        digitalNote: 'Nota Pesanan',
+        customNote: 'Nota Pesanan'
+      };
+
+      var PRODUCT_PLACEHOLDERS = {
+        mlbb: 'Contoh: 86 Diamond',
+        robux: 'Contoh: 400 Robux',
+        akun: 'Contoh: Akaun Mythic 50+ Skin',
+        jasa: 'Contoh: Cari Akaun Bajet RM50',
+        digital: 'Contoh: Netflix 1 Bulan'
+      };
+
+      var MONTHS = ['Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun', 'Jul', 'Ogo', 'Sep', 'Okt', 'Nov', 'Dis'];
+
+      var EDIT_ICON = '<svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>';
+      var TRASH_ICON = '<svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"></path></svg>';
+      var IMAGE_ICON = '<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"></rect><circle cx="8.5" cy="9.5" r="1.5"></circle><path d="m21 15-4.5-4.5L7 20"></path></svg>';
+
+      function byId(id) {
+        return document.getElementById(id);
+      }
+
+      function esc(value) {
+        return String(value == null ? '' : value)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function pad2(n) {
+        return n < 10 ? '0' + n : String(n);
+      }
+
+      function formatRM(value) {
+        var n = Number(value);
+        if (!isFinite(n)) return 'RM 0.00';
+        return 'RM ' + n.toFixed(2);
+      }
+
+      function formatDate(value) {
+        var d = new Date(value);
+        if (!value || isNaN(d.getTime())) return 'Tarikh tidak diketahui';
+        return pad2(d.getDate()) + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear() + ', ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+      }
+
+      function formatPhoneMY(value) {
+        var digits = String(value == null ? '' : value).replace(/\D/g, '');
+        if (!digits) return '';
+        if (digits.indexOf('00') === 0) digits = digits.slice(2);
+        digits = digits.replace(/^0+/, '');
+        if (!digits) return '';
+        if (digits.indexOf('60') === 0) return digits;
+        return '60' + digits;
+      }
+
+      function normalizeOrderId(raw) {
+        var v = String(raw == null ? '' : raw).trim().toUpperCase().replace(/\s+/g, '');
+        if (!v) return '';
+        if (/^\d{4}$/.test(v)) return 'WP-' + v;
+        var m = v.match(/^#?WP-?(\d{4})$/);
+        if (m) return 'WP-' + m[1];
+        return v.replace(/^#/, '');
+      }
+
+      function paymentLabel(code) {
+        if (code === 'TNG') return PAYMENT_LABELS.TNG;
+        if (code === 'MAE') return PAYMENT_LABELS.MAE;
+        return String(code || '-');
+      }
+
+      function getCategory(catId) {
+        for (var i = 0; i < categories.length; i++) {
+          if (categories[i].id === catId) return categories[i];
+        }
+        return null;
+      }
+
+      function closestFromEvent(event, selector) {
+        var el = event.target;
+        while (el && el !== document) {
+          if (el.nodeType === 1 && typeof el.matches === 'function' && el.matches(selector)) return el;
+          el = el.parentNode;
+        }
+        return null;
+      }
+
+      function storageGet(key) {
+        try { return window.localStorage.getItem(key); } catch (err) { return null; }
+      }
+
+      function newProductId() {
+        return 'p-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
+      }
+
+      function defaultCatalog() {
+        return {
+          mlbb: {
+            available: true,
+            products: [
+              { id: 'mlbb-86', name: '86 Diamond', price: 20 },
+              { id: 'mlbb-172', name: '172 Diamond', price: 38 },
+              { id: 'mlbb-257', name: '257 Diamond', price: 55 },
+              { id: 'mlbb-344', name: '344 Diamond', price: 72 },
+              { id: 'mlbb-706', name: '706 Diamond', price: 140 }
+            ]
+          },
+          robux: {
+            available: true,
+            products: [
+              { id: 'robux-400', name: '400 Robux', price: 25 },
+              { id: 'robux-800', name: '800 Robux', price: 48 },
+              { id: 'robux-1700', name: '1,700 Robux', price: 98 }
+            ]
+          },
+          akun: {
+            available: true,
+            products: [
+              { id: 'akun-mythic', name: 'Akaun Mythic 50+ Skin', price: 180 },
+              { id: 'akun-collector', name: 'Akaun Collector Starlight', price: 250 }
+            ]
+          },
+          jasa: {
+            available: true,
+            products: [
+              { id: 'jasa-50', name: 'Cari Akaun Bajet RM50', price: 50, desc: '', image: '' },
+              { id: 'jasa-100', name: 'Cari Akaun Bajet RM100', price: 100, desc: '', image: '' },
+              { id: 'jasa-200', name: 'Cari Akaun Bajet RM200', price: 200, desc: '', image: '' }
+            ]
+          },
+          digital: {
+            available: true,
+            products: [
+              { id: 'digital-netflix-1m', name: 'Netflix 1 Bulan', price: 35, desc: '1 Profil \u00B7 HD \u00B7 30 Hari', image: '' },
+              { id: 'digital-spotify-1m', name: 'Spotify Premium 1 Bulan', price: 15, desc: 'Akaun Individu \u00B7 30 Hari', image: '' }
+            ]
+          }
+        };
+      }
+
+      function cleanProductImage(value) {
+        var raw = String(value == null ? '' : value).trim();
+        if (!raw) return '';
+        if (/^data:image\/(?:png|jpe?g|webp|gif);base64,[A-Za-z0-9+/=\s]+$/i.test(raw)) {
+          return raw.length <= 600000 ? raw : '';
+        }
+        if (/^https:\/\/[^\s"'<>]+$/i.test(raw)) {
+          return raw.length <= 500 ? raw : '';
+        }
+        return '';
+      }
+
+      function sanitizeProducts(list) {
+        if (!Array.isArray(list)) return [];
+        var out = [];
+        var seen = {};
+        list.forEach(function (item) {
+          if (!item || typeof item !== 'object') return;
+          var name = String(item.name == null ? '' : item.name).trim();
+          var price = Number(item.price);
+          if (!name || !isFinite(price) || price < 0) return;
+          var id = String(item.id == null ? '' : item.id).trim() || newProductId();
+          while (seen[id]) { id = newProductId(); }
+          seen[id] = true;
+          out.push({
+            id: id,
+            name: name.slice(0, 80),
+            price: Math.round(price * 100) / 100,
+            desc: String(item.desc == null ? '' : item.desc).trim().slice(0, 140),
+            image: cleanProductImage(item.image)
+          });
+        });
+        return out;
+      }
+
+      function normalizeCatalog(raw) {
+        var fallback = defaultCatalog();
+        var out = {};
+        DEFAULT_CATEGORIES.forEach(function (cat) {
+          var fb = fallback[cat.id];
+          var saved = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw[cat.id] : null;
+          var available = saved && typeof saved.available === 'boolean' ? saved.available : fb.available;
+          var products = saved && Array.isArray(saved.products)
+            ? sanitizeProducts(saved.products)
+            : sanitizeProducts(fb.products);
+          out[cat.id] = { available: available, products: products };
+        });
+        return out;
+      }
+
+      function readCatalogFromStorage() {
+        var raw = null;
+        var text = storageGet(CATALOG_KEY);
+        if (text) {
+          try { raw = JSON.parse(text); } catch (err) { raw = null; }
+        }
+        return normalizeCatalog(raw);
+      }
+
+      function defaultCategoryRows(settings) {
+        var availability = settings && settings.availability && typeof settings.availability === 'object' ? settings.availability : {};
+        return DEFAULT_CATEGORIES.slice().sort(function (a, b) { return a.order - b.order; }).map(function (c) {
+          return {
+            id: c.id,
+            label: c.label,
+            hint: c.hint,
+            description: c.description,
+            image: '',
+            icon: c.icon,
+            tone: c.tone,
+            order: c.order,
+            available: typeof availability[c.id] === 'boolean' ? availability[c.id] : true
+          };
+        });
+      }
+
+      function sortCategories(list) {
+        return list.slice().sort(function (a, b) {
+          if (a.order !== b.order) return a.order - b.order;
+          return String(a.label).localeCompare(String(b.label));
+        });
+      }
+
+      function normalizeCategoryDoc(snapDoc) {
+        if (!snapDoc) return null;
+        var data = typeof snapDoc.data === 'function' ? snapDoc.data() : snapDoc;
+        if (!data || typeof data !== 'object') return null;
+        var label = String(data.label == null ? '' : data.label).trim();
+        if (!label) return null;
+        var order = Number(data.order);
+        if (!isFinite(order)) order = 0;
+        var def = null;
+        for (var i = 0; i < DEFAULT_CATEGORIES.length; i++) {
+          if (DEFAULT_CATEGORIES[i].id === snapDoc.id) { def = DEFAULT_CATEGORIES[i]; break; }
+        }
+        var rawIcon = typeof data.icon === 'string' ? data.icon.trim() : '';
+        var icon = rawIcon ? rawIcon.slice(0, 8) : (def ? def.icon : DEFAULT_CATEGORY_ICON);
+        var tone = typeof data.tone === 'string' && TONES[data.tone] ? data.tone : CATEGORY_TONES[Math.abs(Math.round(order)) % CATEGORY_TONES.length];
+        return {
+          id: snapDoc.id,
+          label: label.slice(0, 60),
+          hint: String(data.hint == null ? '' : data.hint).trim().slice(0, 80),
+          description: String(data.description == null ? '' : data.description).replace(/\r\n/g, '\n').trim().slice(0, 600),
+          image: cleanProductImage(data.image),
+          icon: icon,
+          tone: tone,
+          order: order,
+          available: typeof data.available === 'boolean' ? data.available : true
+        };
+      }
+
+      function normalizeProductDoc(snapDoc) {
+        if (!snapDoc) return null;
+        var data = typeof snapDoc.data === 'function' ? snapDoc.data() : snapDoc;
+        if (!data || typeof data !== 'object') return null;
+        var name = String(data.name == null ? '' : data.name).trim();
+        var price = Number(data.price);
+        if (!name || !isFinite(price) || price < 0) return null;
+        var order = Number(data.order);
+        return {
+          id: snapDoc.id,
+          cat: typeof data.cat === 'string' ? data.cat : '',
+          order: isFinite(order) ? order : 0,
+          name: name.slice(0, 80),
+          price: Math.round(price * 100) / 100,
+          desc: String(data.desc == null ? '' : data.desc).trim().slice(0, 140),
+          image: cleanProductImage(data.image)
+        };
+      }
+
+      function buildCatalogFromCloud(productDocs, categoryRows) {
+        var out = {};
+        (categoryRows || []).forEach(function (cat) {
+          out[cat.id] = {
+            available: typeof cat.available === 'boolean' ? cat.available : true,
+            products: []
+          };
+        });
+        var rows = productDocs.slice().sort(function (a, b) {
+          if (a.order !== b.order) return a.order - b.order;
+          return String(a.name).localeCompare(String(b.name));
+        });
+        rows.forEach(function (p) {
+          if (!out[p.cat]) return;
+          out[p.cat].products.push({ id: p.id, name: p.name, price: p.price, desc: p.desc, image: p.image });
+        });
+        return out;
+      }
+
+      function getSellerWa() {
+        return /^60\d{8,12}$/.test(cloudSellerWa) ? cloudSellerWa : DEFAULT_SELLER_WA;
+      }
+
+      function normalizeOrderDoc(docId, data) {
+        var o = data;
+        if (!o || typeof o !== 'object' || o.id == null) return null;
+        var price = Number(o.price);
+        return {
+          _docId: docId,
+          id: normalizeOrderId(o.id),
+          status: ORDER_STATUSES.indexOf(o.status) >= 0 ? o.status : 'Menunggu',
+          category: typeof o.category === 'string' ? o.category : '',
+          categoryLabel: typeof o.categoryLabel === 'string' ? o.categoryLabel : '',
+          itemName: typeof o.itemName === 'string' ? o.itemName : '',
+          price: isFinite(price) ? price : 0,
+          fields: o.fields && typeof o.fields === 'object' && !Array.isArray(o.fields) ? o.fields : {},
+          buyerName: typeof o.buyerName === 'string' ? o.buyerName : '',
+          buyerWa: typeof o.buyerWa === 'string' ? o.buyerWa : '',
+          payment: typeof o.payment === 'string' ? o.payment : 'TNG',
+          createdAt: typeof o.createdAt === 'string' ? o.createdAt : '',
+          updatedAt: typeof o.updatedAt === 'string' ? o.updatedAt : ''
+        };
+      }
+
+      function findOrderByDocId(docId) {
+        for (var i = 0; i < orders.length; i++) {
+          if (orders[i]._docId === docId) return orders[i];
+        }
+        return null;
+      }
+
+      function fbErrorMessage(err) {
+        var code = err && (err.code || err.message) ? String(err.code || err.message) : '';
+        var message = err && err.message ? String(err.message) : code;
+        if (/permission-denied/i.test(code)) return 'Kebenaran ditolak oleh Firestore Rules. Pastikan rules telah dipasang dan anda log masuk sebagai admin.';
+        if (/unavailable|network|offline|failed to get document/i.test(code + ' ' + message)) return 'Tiada sambungan ke Firebase. Semak internet anda dan cuba lagi.';
+        if (/failed-precondition/i.test(code)) return 'Firestore belum diaktifkan atau belum siap untuk projek ini.';
+        if (/invalid-api-key|api-key-not-valid/i.test(code + ' ' + message)) return 'Konfigurasi Firebase tidak sah.';
+        if (/too large|exceeds the maximum|document-too-large/i.test(message)) return 'Saiz data terlalu besar untuk Firestore. Kecilkan gambar produk.';
+        if (/resource-exhausted|quota/i.test(code)) return 'Had penggunaan Firebase telah dicapai. Cuba lagi kemudian.';
+        return message || 'Ralat Firebase tidak diketahui.';
+      }
+
+      function findProduct(catId, productId) {
+        var entry = catalog[catId];
+        if (!entry || !Array.isArray(entry.products)) return null;
+        for (var i = 0; i < entry.products.length; i++) {
+          if (entry.products[i].id === productId) return entry.products[i];
+        }
+        return null;
+      }
+
+      var unlocked = false;
+      var currentUser = null;
+      var categories = defaultCategoryRows(null);
+      var catalog = buildCatalogFromCloud([], categories);
+      var orders = [];
+      var cloudProducts = [];
+      var cloudCategories = [];
+      var cloudSettings = null;
+      var cloudSettingsExists = false;
+      var cloudSellerWa = '';
+      var productsSnapLoaded = false;
+      var categoriesSnapLoaded = false;
+      var categoriesReadError = false;
+      var settingsSnapLoaded = false;
+      var seedDone = false;
+      var seeding = false;
+      var productUnsub = null;
+      var categoriesUnsub = null;
+      var settingsUnsub = null;
+      var ordersUnsub = null;
+      var loginBusy = false;
+      var sellerSaving = false;
+      var productSaving = false;
+      var categorySaving = false;
+      var catalogSaving = false;
+      var productCategory = 'mlbb';
+      var editingProductId = null;
+      var productMsgTimer = null;
+      var productImageData = '';
+      var productImageBusy = false;
+      var productImageRequest = 0;
+      var editingCategoryId = null;
+      var categoryMsgTimer = null;
+      var categoryImageData = '';
+      var categoryImageBusy = false;
+      var categoryImageRequest = 0;
+
+      var pinGate = byId('pinGate');
+      var pinCard = byId('pinCard');
+      var loginForm = byId('loginForm');
+      var loginEmail = byId('loginEmail');
+      var loginPassword = byId('loginPassword');
+      var loginError = byId('loginError');
+      var loginSubmit = byId('loginSubmit');
+      var loginSubmitLabel = byId('loginSubmitLabel');
+      var adminApp = byId('adminApp');
+      var adminEmailLabel = byId('adminEmailLabel');
+      var lockBtn = byId('lockBtn');
+      var statMenunggu = byId('statMenunggu');
+      var statProses = byId('statProses');
+      var statSiap = byId('statSiap');
+      var statTotal = byId('statTotal');
+      var ordersCount = byId('ordersCount');
+      var ordersList = byId('ordersList');
+      var clearDoneBtn = byId('clearDoneBtn');
+      var sellerForm = byId('sellerForm');
+      var sellerWaInput = byId('sellerWaInput');
+      var sellerWaPreview = byId('sellerWaPreview');
+      var sellerWaError = byId('sellerWaError');
+      var sellerWaSaved = byId('sellerWaSaved');
+      var categoriesCount = byId('categoriesCount');
+      var categoryList = byId('categoryList');
+      var categoryForm = byId('categoryForm');
+      var categoryFormTitle = byId('categoryFormTitle');
+      var categoryName = byId('categoryName');
+      var categoryHint = byId('categoryHint');
+      var categoryDescription = byId('categoryDescription');
+      var categoryImageFile = byId('categoryImageFile');
+      var categoryImagePreviewImg = byId('categoryImagePreviewImg');
+      var categoryImagePlaceholder = byId('categoryImagePlaceholder');
+      var categoryImagePickLabel = byId('categoryImagePickLabel');
+      var categoryImageClearBtn = byId('categoryImageClearBtn');
+      var categoryImageMsg = byId('categoryImageMsg');
+      var categorySubmitLabel = byId('categorySubmitLabel');
+      var categoryCancelBtn = byId('categoryCancelBtn');
+      var categorySubmitBtn = byId('categorySubmitBtn');
+      var categoryMsg = byId('categoryMsg');
+      var exportBtn = byId('exportBtn');
+      var importBtn = byId('importBtn');
+      var importFile = byId('importFile');
+      var catalogIoMsg = byId('catalogIoMsg');
+      var productTabs = byId('productTabs');
+      var productForm = byId('productForm');
+      var productFormTitle = byId('productFormTitle');
+      var productName = byId('productName');
+      var productPrice = byId('productPrice');
+      var productDesc = byId('productDesc');
+      var productImageFile = byId('productImageFile');
+      var productImagePreviewImg = byId('productImagePreviewImg');
+      var productImagePlaceholder = byId('productImagePlaceholder');
+      var productImagePickLabel = byId('productImagePickLabel');
+      var productImageClearBtn = byId('productImageClearBtn');
+      var productImageMsg = byId('productImageMsg');
+      var productSubmitLabel = byId('productSubmitLabel');
+      var productCancelBtn = byId('productCancelBtn');
+      var productSubmitBtn = byId('productSubmitBtn');
+      var productMsg = byId('productMsg');
+      var productCount = byId('productCount');
+      var productCategoryMeta = byId('productCategoryMeta');
+      var productList = byId('productList');
+
+      function hideSellerMessages() {
+        sellerWaError.textContent = '';
+        sellerWaError.classList.add('hidden');
+        sellerWaSaved.textContent = '';
+        sellerWaSaved.classList.add('hidden');
+      }
+
+      function getCurrentSellerWa() {
+        return /^60\d{8,12}$/.test(cloudSellerWa) ? cloudSellerWa : '';
+      }
+
+      function updateSellerPreview() {
+        var raw = sellerWaInput.value.trim();
+        var formatted = formatPhoneMY(raw);
+        var stored = getCurrentSellerWa();
+        if (!raw) {
+          sellerWaPreview.textContent = stored
+            ? 'Nombor semasa: +' + stored + '. Masukkan nombor baharu untuk menukar (contoh: 0123456789).'
+            : 'Nombor semasa: +' + DEFAULT_SELLER_WA + ' (lalai). Masukkan nombor untuk menukar (contoh: 0123456789).';
+          return;
+        }
+        if (!/^60\d{8,12}$/.test(formatted)) {
+          sellerWaPreview.textContent = 'Belum disimpan \u2014 nombor belum lengkap atau tidak sah (contoh betul: 0123456789).';
+          return;
+        }
+        if (formatted === stored) {
+          sellerWaPreview.textContent = 'Nombor semasa: +' + stored + ' \u2014 sedang digunakan untuk checkout pembeli di semua peranti.';
+          return;
+        }
+        sellerWaPreview.textContent = 'Belum disimpan \u2014 akan disimpan sebagai: +' + formatted + '. Klik Simpan atau tekan Enter.';
+      }
+
+      function renderSellerSetting() {
+        sellerWaInput.value = getSellerWa();
+        hideSellerMessages();
+        updateSellerPreview();
+      }
+
+      function persistSellerWa() {
+        var formatted = formatPhoneMY(sellerWaInput.value);
+        if (!/^60\d{8,12}$/.test(formatted)) {
+          return Promise.resolve({ ok: false, invalid: true, formatted: formatted });
+        }
+        sellerWaInput.value = formatted;
+        return setDoc(doc(db, 'settings', 'app'), { sellerWa: formatted, updatedAt: new Date().toISOString() }, { merge: true }).then(function () {
+          cloudSellerWa = formatted;
+          return { ok: true, invalid: false, formatted: formatted };
+        }, function (err) {
+          return { ok: false, invalid: false, formatted: formatted, error: err };
+        });
+      }
+
+      function showCatalogIoMsg(message, isError) {
+        catalogIoMsg.textContent = message;
+        catalogIoMsg.classList.remove('hidden', 'text-emerald-300', 'text-rose-300');
+        catalogIoMsg.classList.add(isError ? 'text-rose-300' : 'text-emerald-300');
+      }
+
+      function renderStats() {
+        var counts = { 'Menunggu': 0, 'Dalam Proses': 0, 'Siap': 0 };
+        orders.forEach(function (o) {
+          if (Object.prototype.hasOwnProperty.call(counts, o.status)) counts[o.status] += 1;
+        });
+        statMenunggu.textContent = String(counts['Menunggu']);
+        statProses.textContent = String(counts['Dalam Proses']);
+        statSiap.textContent = String(counts['Siap']);
+        statTotal.textContent = String(orders.length);
+        clearDoneBtn.disabled = counts['Siap'] === 0;
+      }
+
+      function orderCardHtml(order, index) {
+        var id = normalizeOrderId(order.id);
+        var docId = order._docId || order.id;
+        var status = ORDER_STATUSES.indexOf(order.status) >= 0 ? order.status : 'Menunggu';
+        var statusCls = STATUS_BADGE[status] || STATUS_BADGE['Menunggu'];
+        var cat = getCategory(order.category);
+        var catLabel = order.categoryLabel || (cat ? cat.label : 'Lain-lain');
+        var buyerName = order.buyerName || '-';
+        var buyerWaRaw = order.buyerWa || '';
+        var waDigits = formatPhoneMY(buyerWaRaw);
+        var waValid = /^60\d{8,12}$/.test(waDigits);
+        var waHref = '';
+        if (waValid) {
+          waHref = 'https://wa.me/' + waDigits + '?text=' + encodeURIComponent('Hai ' + buyerName + ', saya dari Kedai Wapi berkenaan order #' + id + '.');
+        }
+        var fields = order.fields && typeof order.fields === 'object' ? order.fields : {};
+        var detailKeys = Object.keys(fields).filter(function (key) {
+          var val = fields[key];
+          return val != null && String(val).trim() !== '';
+        });
+        var fieldsHtml = '';
+        if (detailKeys.length) {
+          fieldsHtml = '<dl class="mt-3 grid gap-2 sm:grid-cols-2">' + detailKeys.map(function (key) {
+            return '<div class="rounded-xl border border-white/5 bg-white/[0.02] px-3 py-2">' +
+              '<dt class="text-[10px] font-semibold uppercase tracking-wider text-slate-500">' + esc(FIELD_LABELS[key] || key) + '</dt>' +
+              '<dd class="mt-0.5 break-words text-xs text-slate-200">' + esc(String(fields[key])) + '</dd>' +
+            '</div>';
+          }).join('') + '</dl>';
+        }
+        var optionsHtml = ORDER_STATUSES.map(function (s) {
+          return '<option value="' + esc(s) + '"' + (s === status ? ' selected' : '') + '>' + esc(s) + '</option>';
+        }).join('');
+        var buyerHtml = waValid
+          ? '<a href="' + esc(waHref) + '" target="_blank" rel="noopener noreferrer" class="font-medium text-emerald-300 underline decoration-emerald-400/30 underline-offset-2 transition hover:text-emerald-200">' + esc(buyerWaRaw || waDigits) + '</a>'
+          : '<span class="font-medium text-slate-300">' + esc(buyerWaRaw || '-') + '</span>';
+
+        return '<article class="rounded-3xl border border-white/10 bg-white/[0.03] p-4 sm:p-5" data-order-card="' + esc(id) + '">' +
+          '<div class="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">' +
+            '<div class="min-w-0 flex-1">' +
+              '<div class="flex flex-wrap items-center gap-2">' +
+                '<span class="font-mono text-sm font-extrabold text-white">#' + esc(id) + '</span>' +
+                '<span class="rounded-full border px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ' + statusCls + '">' + esc(status) + '</span>' +
+                '<span class="text-[11px] text-slate-500">' + esc(formatDate(order.createdAt)) + '</span>' +
+              '</div>' +
+              '<div class="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-1">' +
+                '<h4 class="break-words text-base font-bold text-white">' + esc(order.itemName || 'Item tanpa nama') + '</h4>' +
+                '<span class="text-sm font-extrabold text-sky-300">' + esc(formatRM(order.price)) + '</span>' +
+              '</div>' +
+              '<p class="mt-1 text-xs text-slate-400">' + esc(catLabel) + '</p>' +
+              '<div class="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-xs text-slate-400">' +
+                '<span><span class="text-slate-500">Pembeli:</span> <span class="font-medium text-slate-200">' + esc(buyerName) + '</span></span>' +
+                '<span><span class="text-slate-500">WhatsApp:</span> ' + buyerHtml + '</span>' +
+                '<span><span class="text-slate-500">Bayaran:</span> <span class="font-medium text-slate-200">' + esc(paymentLabel(order.payment)) + '</span></span>' +
+              '</div>' +
+              fieldsHtml +
+            '</div>' +
+            '<div class="flex shrink-0 flex-wrap items-center gap-2 xl:w-52 xl:flex-col xl:items-stretch">' +
+              '<label class="sr-only" for="orderStatus-' + index + '">Status order #' + esc(id) + '</label>' +
+              '<select id="orderStatus-' + index + '" data-action="order-status" data-id="' + esc(docId) + '" class="field !rounded-xl !py-2.5 !text-xs font-semibold ' + statusCls + '">' + optionsHtml + '</select>' +
+              '<button type="button" data-action="delete-order" data-id="' + esc(docId) + '" class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-rose-400/20 bg-rose-400/[0.06] px-3 py-2.5 text-xs font-semibold text-rose-300 transition hover:bg-rose-400/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-300/50">' +
+                TRASH_ICON +
+                '<span>Padam</span>' +
+              '</button>' +
+            '</div>' +
+          '</div>' +
+        '</article>';
+      }
+
+      function renderOrders() {
+        ordersCount.textContent = orders.length + ' order';
+        if (!orders.length) {
+          ordersList.innerHTML = '<div class="rounded-2xl border border-dashed border-white/10 bg-white/[0.02] px-4 py-10 text-center">' +
+            '<span class="mx-auto flex h-11 w-11 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.03] text-slate-400" aria-hidden="true">' +
+              '<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5 12 3l8 4.5-8 4.5-8-4.5Z"></path><path d="m4 12 8 4.5 8-4.5M4 16.5 12 21l8-4.5"></path></svg>' +
+            '</span>' +
+            '<p class="mt-3 text-sm font-semibold text-slate-300">Belum ada order</p>' +
+            '<p class="mt-1 text-xs leading-relaxed text-slate-500">Order baharu dari halaman kedai akan muncul di sini secara automatik.</p>' +
+          '</div>';
+          return;
+        }
+        var sorted = orders.slice().sort(function (a, b) {
+          var ta = a.createdAt ? new Date(a.createdAt).getTime() : 0;
+          var tb = b.createdAt ? new Date(b.createdAt).getTime() : 0;
+          if (isNaN(ta)) ta = 0;
+          if (isNaN(tb)) tb = 0;
+          return tb - ta;
+        });
+        ordersList.innerHTML = sorted.map(orderCardHtml).join('');
+      }
+
+      function renderCategoryList() {
+        categoriesCount.textContent = categories.length + ' kategori';
+        if (!categories.length) {
+          categoryList.innerHTML = '<div class="rounded-2xl border border-dashed border-white/10 bg-white/[0.02] px-4 py-10 text-center">' +
+            '<p class="text-sm font-semibold text-slate-300">Tiada kategori lagi</p>' +
+            '<p class="mt-1 text-xs leading-relaxed text-slate-500">Tambah kategori pertama menggunakan borang di sebelah.</p>' +
+          '</div>';
+          return;
+        }
+        categoryList.innerHTML = categories.map(function (cat) {
+          var entry = catalog[cat.id] || { available: !!cat.available, products: [] };
+          var on = !!cat.available;
+          var productCountValue = entry.products ? entry.products.length : 0;
+          var media = cat.image
+            ? '<span class="flex h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-white/10 bg-white/5"><img src="' + esc(cat.image) + '" alt="" class="h-full w-full object-cover" loading="lazy" decoding="async"></span>'
+            : '<span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border text-2xl ' + (TONES[cat.tone] || TONES.sky) + '" aria-hidden="true">' + esc(cat.icon) + '</span>';
+          var descHtml = cat.description
+            ? '<p class="mt-1 whitespace-pre-line text-[11px] leading-relaxed text-slate-400">' + esc(cat.description) + '</p>'
+            : '';
+          return '<article class="rounded-2xl border border-white/10 bg-white/[0.03] p-3.5">' +
+            '<div class="flex items-start gap-3">' +
+              media +
+              '<div class="min-w-0 flex-1">' +
+                '<div class="flex flex-wrap items-center gap-2">' +
+                  '<p class="break-words text-sm font-bold text-white">' + esc(cat.label) + '</p>' +
+                  '<span class="rounded-full border border-white/10 bg-white/[0.03] px-2 py-0.5 text-[10px] font-semibold text-slate-400">' + esc(productCountValue) + ' produk</span>' +
+                '</div>' +
+                (cat.hint ? '<p class="mt-0.5 text-[11px] font-medium text-slate-400">' + esc(cat.hint) + '</p>' : '') +
+                descHtml +
+              '</div>' +
+              '<button type="button" role="switch" aria-checked="' + (on ? 'true' : 'false') + '" data-action="toggle-category" data-id="' + esc(cat.id) + '" aria-label="Tukar ketersediaan ' + esc(cat.label) + '" class="inline-flex shrink-0 items-center gap-2 rounded-full border px-2.5 py-1.5 text-[10px] font-bold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/70 ' + (on ? 'border-emerald-400/30 bg-emerald-400/10 text-emerald-300' : 'border-rose-400/25 bg-rose-400/[0.07] text-rose-300') + '">' +
+                '<span class="relative h-5 w-9 rounded-full transition ' + (on ? 'bg-emerald-400/80' : 'bg-slate-600') + '" aria-hidden="true">' +
+                  '<span class="absolute top-0.5 h-4 w-4 rounded-full bg-white shadow transition-all ' + (on ? 'left-[18px]' : 'left-0.5') + '"></span>' +
+                '</span>' +
+                '<span>' + (on ? 'Available' : 'Unavailable') + '</span>' +
+              '</button>' +
+            '</div>' +
+            '<div class="mt-3 flex flex-wrap items-center justify-end gap-2">' +
+              '<button type="button" data-action="edit-category" data-id="' + esc(cat.id) + '" class="inline-flex items-center gap-1 rounded-xl border border-sky-400/20 bg-sky-400/[0.07] px-2.5 py-2 text-[11px] font-semibold text-sky-200 transition hover:bg-sky-400/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/60" aria-label="Edit ' + esc(cat.label) + '">' + EDIT_ICON + '<span>Edit</span></button>' +
+              '<button type="button" data-action="delete-category" data-id="' + esc(cat.id) + '" class="inline-flex items-center gap-1 rounded-xl border border-rose-400/20 bg-rose-400/[0.06] px-2.5 py-2 text-[11px] font-semibold text-rose-300 transition hover:bg-rose-400/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60" aria-label="Padam ' + esc(cat.label) + '">' + TRASH_ICON + '<span>Padam</span></button>' +
+            '</div>' +
+          '</article>';
+        }).join('');
+      }
+
+      function hideCategoryImageMsg() {
+        categoryImageMsg.textContent = '';
+        categoryImageMsg.classList.add('hidden');
+        categoryImageMsg.classList.remove('text-emerald-300', 'text-rose-300');
+      }
+
+      function showCategoryImageMsg(message, isError) {
+        categoryImageMsg.textContent = message;
+        categoryImageMsg.classList.remove('hidden', 'text-emerald-300', 'text-rose-300');
+        categoryImageMsg.classList.add(isError ? 'text-rose-300' : 'text-emerald-300');
+      }
+
+      function hideCategoryMsg() {
+        if (categoryMsgTimer) {
+          window.clearTimeout(categoryMsgTimer);
+          categoryMsgTimer = null;
+        }
+        categoryMsg.textContent = '';
+        categoryMsg.classList.add('hidden');
+        categoryMsg.classList.remove('text-emerald-300', 'text-rose-300');
+      }
+
+      function showCategoryMsg(message, isError) {
+        hideCategoryMsg();
+        categoryMsg.textContent = message;
+        categoryMsg.classList.add(isError ? 'text-rose-300' : 'text-emerald-300');
+        categoryMsg.classList.remove('hidden');
+        if (!isError) {
+          categoryMsgTimer = window.setTimeout(function () {
+            categoryMsg.classList.add('hidden');
+            categoryMsgTimer = null;
+          }, 3200);
+        }
+      }
+
+      function renderCategoryImagePreview() {
+        var hasImage = !!categoryImageData;
+        if (hasImage) {
+          categoryImagePreviewImg.src = categoryImageData;
+          categoryImagePreviewImg.classList.remove('hidden');
+          categoryImagePlaceholder.classList.add('hidden');
+        } else {
+          categoryImagePreviewImg.removeAttribute('src');
+          categoryImagePreviewImg.classList.add('hidden');
+          categoryImagePlaceholder.classList.remove('hidden');
+        }
+        categoryImageClearBtn.classList.toggle('hidden', !hasImage);
+        categoryImagePickLabel.textContent = hasImage ? 'Tukar Gambar' : 'Pilih Gambar';
+      }
+
+      function renderCategoryForm() {
+        var editing = !!editingCategoryId;
+        categoryFormTitle.textContent = editing ? 'Edit Kategori' : 'Tambah Kategori';
+        categorySubmitLabel.textContent = editing ? 'Simpan Perubahan' : 'Tambah Kategori';
+        categoryCancelBtn.classList.toggle('hidden', !editing);
+        renderCategoryImagePreview();
+      }
+
+      function resetCategoryEditor() {
+        categoryImageRequest += 1;
+        categoryImageBusy = false;
+        categoryImageData = '';
+        editingCategoryId = null;
+        categoryName.value = '';
+        categoryHint.value = '';
+        categoryDescription.value = '';
+        categoryImageFile.value = '';
+        hideCategoryMsg();
+        hideCategoryImageMsg();
+        renderCategoryForm();
+      }
+
+      function nextCategoryOrder() {
+        var max = -1;
+        categories.forEach(function (c) {
+          if (isFinite(c.order) && c.order > max) max = c.order;
+        });
+        return max + 1;
+      }
+
+      function setLocalCategoryAvailability(catId, value) {
+        var i;
+        for (i = 0; i < cloudCategories.length; i++) {
+          if (cloudCategories[i].id === catId) cloudCategories[i].available = value;
+        }
+        for (i = 0; i < categories.length; i++) {
+          if (categories[i].id === catId) categories[i].available = value;
+        }
+        if (catalog[catId]) catalog[catId].available = value;
+      }
+
+      async function toggleCategory(catId) {
+        if (!catId || categorySaving) return;
+        var cat = getCategory(catId);
+        if (!cat) return;
+        var oldValue = !!cat.available;
+        var nextValue = !oldValue;
+        setLocalCategoryAvailability(catId, nextValue);
+        renderCategoryList();
+        renderProductTabs();
+        renderProductList();
+        categorySaving = true;
+        try {
+          await updateDoc(doc(db, 'categories', catId), { available: nextValue, updatedAt: new Date().toISOString() });
+        } catch (err) {
+          setLocalCategoryAvailability(catId, oldValue);
+          renderCategoryList();
+          renderProductTabs();
+          renderProductList();
+          window.alert('Gagal menyimpan perubahan ketersediaan ke Firebase: ' + fbErrorMessage(err));
+        } finally {
+          categorySaving = false;
+        }
+      }
+
+      function renderProductTabs() {
+        if (!categories.length) {
+          productTabs.innerHTML = '<p class="col-span-2 rounded-xl border border-dashed border-white/10 bg-white/[0.02] px-3 py-4 text-center text-xs text-slate-500">Tambah kategori dahulu sebelum menambah produk.</p>';
+          return;
+        }
+        productTabs.innerHTML = categories.map(function (cat) {
+          var entry = catalog[cat.id] || { available: !!cat.available, products: [] };
+          var active = cat.id === productCategory;
+          var media = cat.image
+            ? '<img src="' + esc(cat.image) + '" alt="" class="h-5 w-5 shrink-0 rounded object-cover">'
+            : '<span aria-hidden="true">' + esc(cat.icon) + '</span>';
+          return '<button type="button" role="tab" aria-selected="' + (active ? 'true' : 'false') + '" data-action="select-product-category" data-id="' + esc(cat.id) + '" class="flex items-center justify-between gap-2 rounded-xl border px-3 py-2.5 text-left text-xs font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400/60 ' + (active ? 'border-violet-400/50 bg-violet-400/10 text-white' : 'border-white/10 bg-white/[0.03] text-slate-300 hover:border-white/20 hover:bg-white/[0.06]') + '">' +
+            '<span class="flex min-w-0 items-center gap-2">' +
+              media +
+              '<span class="truncate">' + esc(cat.label) + '</span>' +
+            '</span>' +
+            '<span class="shrink-0 rounded-full bg-black/25 px-1.5 py-0.5 font-mono text-[10px] ' + (entry.available ? 'text-emerald-300' : 'text-rose-300') + '">' + esc(entry.products.length) + '</span>' +
+          '</button>';
+        }).join('');
+      }
+
+      function processProductImage(file, callback) {
+        if (!file) {
+          callback(new Error('Tiada fail gambar dipilih.'));
+          return;
+        }
+        if (!/^image\/(?:jpeg|png|webp)$/i.test(String(file.type || ''))) {
+          callback(new Error('Format gambar tidak disokong. Guna JPG, PNG atau WebP sahaja.'));
+          return;
+        }
+        if (file.size > 5 * 1024 * 1024) {
+          callback(new Error('Saiz gambar terlalu besar. Maksimum 5 MB.'));
+          return;
+        }
+        var reader = new FileReader();
+        reader.onerror = function () {
+          callback(new Error('Gagal membaca fail gambar. Cuba lagi.'));
+        };
+        reader.onload = function () {
+          var img = new Image();
+          img.onerror = function () {
+            callback(new Error('Fail gambar tidak sah atau rosak.'));
+          };
+          img.onload = function () {
+            var width = img.naturalWidth || img.width;
+            var height = img.naturalHeight || img.height;
+            if (!width || !height) {
+              callback(new Error('Dimensi gambar tidak sah.'));
+              return;
+            }
+            var maxDim = 640;
+            var scale = Math.min(1, maxDim / Math.max(width, height));
+            var outW = Math.max(1, Math.round(width * scale));
+            var outH = Math.max(1, Math.round(height * scale));
+            var canvas = document.createElement('canvas');
+            canvas.width = outW;
+            canvas.height = outH;
+            var ctx = canvas.getContext('2d');
+            if (!ctx) {
+              callback(new Error('Pelayar ini tidak menyokong pemprosesan gambar.'));
+              return;
+            }
+            ctx.fillStyle = '#0b1226';
+            ctx.fillRect(0, 0, outW, outH);
+            try {
+              ctx.drawImage(img, 0, 0, outW, outH);
+            } catch (err) {
+              callback(new Error('Gambar tidak dapat diproses.'));
+              return;
+            }
+            var dataUrl = '';
+            try {
+              dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+            } catch (err) {
+              callback(new Error('Gambar tidak dapat diproses oleh pelayar ini.'));
+              return;
+            }
+            if (!/^data:image\/jpeg;base64,/i.test(dataUrl) || dataUrl.length > 600000) {
+              callback(new Error('Gambar terlalu besar selepas diproses. Cuba gambar yang lebih kecil.'));
+              return;
+            }
+            callback(null, dataUrl);
+          };
+          img.src = String(reader.result || '');
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function hideProductImageMsg() {
+        productImageMsg.textContent = '';
+        productImageMsg.classList.add('hidden');
+        productImageMsg.classList.remove('text-emerald-300', 'text-rose-300');
+      }
+
+      function showProductImageMsg(message, isError) {
+        productImageMsg.textContent = message;
+        productImageMsg.classList.remove('hidden', 'text-emerald-300', 'text-rose-300');
+        productImageMsg.classList.add(isError ? 'text-rose-300' : 'text-emerald-300');
+      }
+
+      function renderProductImagePreview() {
+        var hasImage = !!productImageData;
+        if (hasImage) {
+          productImagePreviewImg.src = productImageData;
+          productImagePreviewImg.classList.remove('hidden');
+          productImagePlaceholder.classList.add('hidden');
+        } else {
+          productImagePreviewImg.removeAttribute('src');
+          productImagePreviewImg.classList.add('hidden');
+          productImagePlaceholder.classList.remove('hidden');
+        }
+        productImageClearBtn.classList.toggle('hidden', !hasImage);
+        productImagePickLabel.textContent = hasImage ? 'Tukar Gambar' : 'Pilih Gambar';
+      }
+
+      function productThumbHtml(product) {
+        if (product && product.image) {
+          return '<span class="flex h-12 w-12 shrink-0 overflow-hidden rounded-xl border border-white/10 bg-white/5">' +
+            '<img src="' + esc(product.image) + '" alt="" class="h-full w-full object-cover" loading="lazy" decoding="async">' +
+          '</span>';
+        }
+        return '<span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-slate-600" aria-hidden="true">' + IMAGE_ICON + '</span>';
+      }
+
+      function renderProductForm() {
+        var editing = !!editingProductId;
+        productFormTitle.textContent = editing ? 'Edit Produk' : 'Tambah Produk';
+        productSubmitLabel.textContent = editing ? 'Simpan Perubahan' : 'Tambah Produk';
+        productCancelBtn.classList.toggle('hidden', !editing);
+        productName.placeholder = PRODUCT_PLACEHOLDERS[productCategory] || 'Nama produk';
+        renderProductImagePreview();
+      }
+
+      function hideProductMsg() {
+        if (productMsgTimer) {
+          window.clearTimeout(productMsgTimer);
+          productMsgTimer = null;
+        }
+        productMsg.textContent = '';
+        productMsg.classList.add('hidden');
+        productMsg.classList.remove('text-emerald-300', 'text-rose-300');
+      }
+
+      function showProductMsg(message, isError) {
+        hideProductMsg();
+        productMsg.textContent = message;
+        productMsg.classList.add(isError ? 'text-rose-300' : 'text-emerald-300');
+        productMsg.classList.remove('hidden');
+        if (!isError) {
+          productMsgTimer = window.setTimeout(function () {
+            productMsg.classList.add('hidden');
+            productMsgTimer = null;
+          }, 3200);
+        }
+      }
+
+      function renderProductList() {
+        var entry = catalog[productCategory];
+        var cat = getCategory(productCategory);
+        var products = entry && Array.isArray(entry.products) ? entry.products : [];
+        productCount.textContent = products.length + ' produk';
+        if (entry && !entry.available && cat) {
+          productCategoryMeta.innerHTML = '<div class="rounded-xl border border-amber-400/15 bg-amber-400/[0.05] px-3 py-2 text-[11px] leading-relaxed text-amber-200/80">Kategori <span class="font-semibold">' + esc(cat.label) + '</span> sedang <span class="font-semibold">Unavailable</span> di halaman pembeli. Produk masih boleh diedit.</div>';
+        } else {
+          productCategoryMeta.innerHTML = '';
+        }
+        if (!products.length) {
+          productList.innerHTML = '<li class="rounded-2xl border border-dashed border-white/10 bg-white/[0.02] px-4 py-7 text-center">' +
+            '<p class="text-sm font-semibold text-slate-300">Tiada produk lagi</p>' +
+            '<p class="mt-1 text-xs leading-relaxed text-slate-500">Tambah produk pertama untuk kategori ini menggunakan borang di atas.</p>' +
+          '</li>';
+          return;
+        }
+        productList.innerHTML = products.map(function (p) {
+          return '<li class="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-3 transition hover:border-white/15">' +
+            '<div class="flex min-w-0 flex-1 items-center gap-3">' +
+              productThumbHtml(p) +
+              '<div class="min-w-0 flex-1">' +
+                '<p class="truncate text-sm font-semibold text-white" title="' + esc(p.name) + '">' + esc(p.name) + '</p>' +
+                (p.desc ? '<p class="mt-0.5 truncate text-[11px] text-slate-400" title="' + esc(p.desc) + '">' + esc(p.desc) + '</p>' : '') +
+                '<p class="mt-0.5 text-xs font-bold text-sky-300">' + esc(formatRM(p.price)) + '</p>' +
+              '</div>' +
+            '</div>' +
+            '<div class="flex shrink-0 items-center gap-1.5">' +
+              '<button type="button" data-action="edit-product" data-id="' + esc(p.id) + '" class="inline-flex items-center gap-1 rounded-xl border border-sky-400/20 bg-sky-400/[0.07] px-2.5 py-2 text-[11px] font-semibold text-sky-200 transition hover:bg-sky-400/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/60" aria-label="Edit ' + esc(p.name) + '">' + EDIT_ICON + '<span class="hidden sm:inline">Edit</span></button>' +
+              '<button type="button" data-action="delete-product" data-id="' + esc(p.id) + '" class="inline-flex items-center gap-1 rounded-xl border border-rose-400/20 bg-rose-400/[0.06] px-2.5 py-2 text-[11px] font-semibold text-rose-300 transition hover:bg-rose-400/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60" aria-label="Padam ' + esc(p.name) + '">' + TRASH_ICON + '<span class="hidden sm:inline">Padam</span></button>' +
+            '</div>' +
+          '</li>';
+        }).join('');
+      }
+
+      function resetProductEditor() {
+        productImageRequest += 1;
+        productImageBusy = false;
+        productImageData = '';
+        editingProductId = null;
+        productName.value = '';
+        productPrice.value = '';
+        productDesc.value = '';
+        productImageFile.value = '';
+        hideProductMsg();
+        hideProductImageMsg();
+        renderProductForm();
+      }
+
+      function renderAll() {
+        renderStats();
+        renderOrders();
+        renderSellerSetting();
+        renderCategoryList();
+        renderCategoryForm();
+        renderProductTabs();
+        renderProductList();
+        renderProductForm();
+      }
+
+      function showLoginError(message) {
+        loginError.textContent = message;
+        loginError.classList.remove('hidden');
+      }
+
+      function hideLoginError() {
+        loginError.textContent = '';
+        loginError.classList.add('hidden');
+      }
+
+      function mapAuthError(err) {
+        var code = err && err.code ? String(err.code) : '';
+        if (code === 'auth/invalid-email') return 'Format emel tidak sah.';
+        if (code === 'auth/user-not-found' || code === 'auth/wrong-password' || code === 'auth/invalid-credential' || code === 'auth/invalid-login-credentials') return 'Emel atau kata laluan salah.';
+        if (code === 'auth/too-many-requests') return 'Terlalu banyak cubaan log masuk. Cuba lagi sebentar.';
+        if (code === 'auth/network-request-failed') return 'Tiada sambungan internet. Semak rangkaian dan cuba lagi.';
+        if (code === 'auth/operation-not-allowed' || code === 'auth/configuration-not-found') return 'Log masuk Emel/Kata Laluan belum diaktifkan dalam Firebase Authentication.';
+        if (code === 'auth/user-disabled') return 'Akaun admin ini telah dinyahaktifkan.';
+        return 'Log masuk gagal' + (code ? ' (' + code + ')' : '') + '. Cuba lagi.';
+      }
+
+      function nextProductOrder() {
+        var max = -1;
+        cloudProducts.forEach(function (p) {
+          if (isFinite(p.order) && p.order > max) max = p.order;
+        });
+        return max + 1;
+      }
+
+      function syncCatalogFromCloud() {
+        if (!productsSnapLoaded || !settingsSnapLoaded || !categoriesSnapLoaded) return;
+        var rows = cloudCategories.slice();
+        if (!rows.length && !(cloudSettings && cloudSettings.categoriesInitialized)) {
+          rows = defaultCategoryRows(cloudSettings);
+        }
+        categories = sortCategories(rows);
+        catalog = buildCatalogFromCloud(cloudProducts, categories);
+        if (!productCategory || !catalog[productCategory]) {
+          productCategory = categories.length ? categories[0].id : '';
+        }
+        if (editingProductId && (!productCategory || !findProduct(productCategory, editingProductId))) {
+          resetProductEditor();
+        }
+        if (editingCategoryId && !getCategory(editingCategoryId)) {
+          resetCategoryEditor();
+        }
+        renderCategoryList();
+        renderProductTabs();
+        renderProductList();
+      }
+
+      function maybeSeedCloud() {
+        if (!currentUser || !productsSnapLoaded || !settingsSnapLoaded || !categoriesSnapLoaded || categoriesReadError || seedDone || seeding) return;
+        if (cloudProducts.length === 0 && !cloudSettingsExists && cloudCategories.length === 0) {
+          seedDone = true;
+          seedCloudFromLocal();
+          return;
+        }
+        if (cloudCategories.length === 0 && !(cloudSettings && cloudSettings.categoriesInitialized)) {
+          seedDone = true;
+          seedDefaultCategories();
+        }
+      }
+
+      async function seedCloudFromLocal() {
+        if (seeding) return;
+        seeding = true;
+        try {
+          var initial = normalizeCatalog(readCatalogFromStorage());
+          var batch = writeBatch(db);
+          var availability = {};
+          var orderIdx = 0;
+          var now = new Date().toISOString();
+          DEFAULT_CATEGORIES.forEach(function (cat) {
+            var entry = initial[cat.id] || { available: true, products: [] };
+            availability[cat.id] = !!entry.available;
+            batch.set(doc(db, 'categories', cat.id), {
+              label: cat.label,
+              hint: cat.hint,
+              description: cat.description,
+              image: '',
+              icon: cat.icon,
+              tone: cat.tone,
+              order: cat.order,
+              available: !!entry.available,
+              createdAt: now,
+              updatedAt: now
+            });
+            entry.products.forEach(function (p) {
+              batch.set(doc(collection(db, 'products')), {
+                cat: cat.id,
+                name: p.name,
+                price: p.price,
+                desc: p.desc || '',
+                image: p.image || '',
+                order: orderIdx++,
+                createdAt: now,
+                updatedAt: now
+              });
+            });
+          });
+          var legacyWa = formatPhoneMY(storageGet(SELLER_WA_KEY) || '');
+          var sellerWa = /^60\d{8,12}$/.test(legacyWa) ? legacyWa : DEFAULT_SELLER_WA;
+          batch.set(doc(db, 'settings', 'app'), { sellerWa: sellerWa, availability: availability, categoriesInitialized: true, updatedAt: now });
+          await batch.commit();
+          showCatalogIoMsg('Katalog dan kategori permulaan telah dimuat naik ke Firebase buat pertama kali.', false);
+        } catch (err) {
+          seedDone = false;
+          showCatalogIoMsg('Gagal menyediakan pangkalan data Firebase: ' + fbErrorMessage(err), true);
+        } finally {
+          seeding = false;
+        }
+      }
+
+      async function seedDefaultCategories() {
+        if (seeding) return;
+        seeding = true;
+        try {
+          var existingAvailability = cloudSettings && cloudSettings.availability && typeof cloudSettings.availability === 'object' ? cloudSettings.availability : {};
+          var batch = writeBatch(db);
+          var now = new Date().toISOString();
+          DEFAULT_CATEGORIES.forEach(function (cat) {
+            batch.set(doc(db, 'categories', cat.id), {
+              label: cat.label,
+              hint: cat.hint,
+              description: cat.description,
+              image: '',
+              icon: cat.icon,
+              tone: cat.tone,
+              order: cat.order,
+              available: typeof existingAvailability[cat.id] === 'boolean' ? existingAvailability[cat.id] : true,
+              createdAt: now,
+              updatedAt: now
+            });
+          });
+          batch.set(doc(db, 'settings', 'app'), { categoriesInitialized: true, updatedAt: now }, { merge: true });
+          await batch.commit();
+          showCatalogIoMsg('Kategori lalai telah disediakan dalam Firebase. Anda kini boleh edit atau tambah kategori.', false);
+        } catch (err) {
+          seedDone = false;
+          showCatalogIoMsg('Gagal menyediakan kategori dalam Firebase: ' + fbErrorMessage(err), true);
+        } finally {
+          seeding = false;
+        }
+      }
+
+      function startCloudListeners() {
+        if (productUnsub) return;
+        productsSnapLoaded = false;
+        categoriesSnapLoaded = false;
+        categoriesReadError = false;
+        settingsSnapLoaded = false;
+        seedDone = false;
+        settingsUnsub = onSnapshot(doc(db, 'settings', 'app'), function (snap) {
+          cloudSettingsExists = snap.exists();
+          cloudSettings = cloudSettingsExists && snap.data() ? snap.data() : null;
+          var wa = cloudSettings ? formatPhoneMY(cloudSettings.sellerWa || '') : '';
+          cloudSellerWa = /^60\d{8,12}$/.test(wa) ? wa : '';
+          settingsSnapLoaded = true;
+          syncCatalogFromCloud();
+          maybeSeedCloud();
+          if (document.activeElement !== sellerWaInput) {
+            renderSellerSetting();
+          } else {
+            updateSellerPreview();
+          }
+        }, function (err) {
+          settingsSnapLoaded = true;
+          syncCatalogFromCloud();
+          showCatalogIoMsg('Gagal membaca tetapan dari Firebase: ' + fbErrorMessage(err), true);
+        });
+        categoriesUnsub = onSnapshot(collection(db, 'categories'), function (snap) {
+          var list = [];
+          snap.forEach(function (d) {
+            var c = normalizeCategoryDoc(d);
+            if (c) list.push(c);
+          });
+          cloudCategories = list;
+          categoriesSnapLoaded = true;
+          syncCatalogFromCloud();
+          maybeSeedCloud();
+        }, function (err) {
+          categoriesSnapLoaded = true;
+          categoriesReadError = true;
+          syncCatalogFromCloud();
+          showCatalogIoMsg('Gagal membaca kategori dari Firebase: ' + fbErrorMessage(err), true);
+        });
+        productUnsub = onSnapshot(collection(db, 'products'), function (snap) {
+          var list = [];
+          snap.forEach(function (d) {
+            var p = normalizeProductDoc(d);
+            if (p) list.push(p);
+          });
+          cloudProducts = list;
+          productsSnapLoaded = true;
+          syncCatalogFromCloud();
+          maybeSeedCloud();
+        }, function (err) {
+          productsSnapLoaded = true;
+          syncCatalogFromCloud();
+          showCatalogIoMsg('Gagal membaca produk dari Firebase: ' + fbErrorMessage(err), true);
+        });
+        ordersUnsub = onSnapshot(collection(db, 'orders'), function (snap) {
+          var list = [];
+          snap.forEach(function (d) {
+            var o = normalizeOrderDoc(d.id, d.data());
+            if (o) list.push(o);
+          });
+          orders = list;
+          renderStats();
+          renderOrders();
+        }, function (err) {
+          ordersList.innerHTML = '<div class="rounded-2xl border border-rose-400/20 bg-rose-400/[0.06] p-4 text-xs leading-relaxed text-rose-200">Gagal membaca order dari Firebase: ' + esc(fbErrorMessage(err)) + '</div>';
+        });
+      }
+
+      function stopCloudListeners() {
+        if (productUnsub) { productUnsub(); productUnsub = null; }
+        if (categoriesUnsub) { categoriesUnsub(); categoriesUnsub = null; }
+        if (settingsUnsub) { settingsUnsub(); settingsUnsub = null; }
+        if (ordersUnsub) { ordersUnsub(); ordersUnsub = null; }
+        cloudProducts = [];
+        cloudCategories = [];
+        cloudSettings = null;
+        cloudSettingsExists = false;
+        cloudSellerWa = '';
+        productsSnapLoaded = false;
+        categoriesSnapLoaded = false;
+        categoriesReadError = false;
+        settingsSnapLoaded = false;
+        seedDone = false;
+        orders = [];
+      }
+
+      function unlockPanel() {
+        unlocked = true;
+        hideLoginError();
+        pinGate.classList.add('hidden');
+        adminApp.classList.remove('hidden');
+        adminEmailLabel.textContent = currentUser && currentUser.email ? currentUser.email : '';
+        categories = defaultCategoryRows(null);
+        catalog = buildCatalogFromCloud([], categories);
+        orders = [];
+        productCategory = categories.length ? categories[0].id : '';
+        resetCategoryEditor();
+        resetProductEditor();
+        renderAll();
+        startCloudListeners();
+        window.scrollTo(0, 0);
+      }
+
+      function lockPanel() {
+        unlocked = false;
+        adminApp.classList.add('hidden');
+        pinGate.classList.remove('hidden');
+        loginPassword.value = '';
+        hideLoginError();
+        hideProductMsg();
+        hideProductImageMsg();
+        hideCategoryMsg();
+        hideCategoryImageMsg();
+        window.scrollTo(0, 0);
+        try { loginEmail.focus(); } catch (err) {}
+      }
+
+      function parseImportedCatalog(text) {
+        var parsed;
+        try { parsed = JSON.parse(text); } catch (err) { throw new Error('Fail bukan JSON yang sah.'); }
+        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+          throw new Error('Format katalog tidak sah. Root mesti objek JSON.');
+        }
+        if (!categories.length) {
+          throw new Error('Tambah sekurang-kurangnya satu kategori sebelum mengimport katalog.');
+        }
+        var recognized = 0;
+        var out = {};
+        for (var i = 0; i < categories.length; i++) {
+          var cat = categories[i];
+          var hasKey = Object.prototype.hasOwnProperty.call(parsed, cat.id);
+          var entry = hasKey ? parsed[cat.id] : null;
+          if (hasKey) recognized += 1;
+          if (hasKey && (!entry || typeof entry !== 'object' || Array.isArray(entry))) {
+            throw new Error('Kategori "' + cat.label + '" tidak sah.');
+          }
+          if (entry && entry.available !== undefined && typeof entry.available !== 'boolean') {
+            throw new Error('Nilai available bagi "' + cat.label + '" mesti true atau false.');
+          }
+          if (entry && entry.products !== undefined && !Array.isArray(entry.products)) {
+            throw new Error('Senarai produk bagi "' + cat.label + '" mesti array.');
+          }
+          if (entry && Array.isArray(entry.products)) {
+            for (var j = 0; j < entry.products.length; j++) {
+              var p = entry.products[j];
+              if (!p || typeof p !== 'object' || typeof p.name !== 'string' || !p.name.trim() || !isFinite(Number(p.price)) || Number(p.price) < 0) {
+                throw new Error('Produk tidak sah dalam kategori "' + cat.label + '". Setiap produk perlu nama dan harga yang sah.');
+              }
+              if (p.desc !== undefined && p.desc !== null && typeof p.desc !== 'string') {
+                throw new Error('Penerangan produk tidak sah dalam kategori "' + cat.label + '".');
+              }
+              if (p.image !== undefined && p.image !== null && typeof p.image !== 'string') {
+                throw new Error('Gambar produk tidak sah dalam kategori "' + cat.label + '".');
+              }
+              if (typeof p.image === 'string' && p.image.trim() && !cleanProductImage(p.image)) {
+                throw new Error('Format atau saiz gambar produk tidak sah dalam kategori "' + cat.label + '".');
+              }
+            }
+          }
+          out[cat.id] = {
+            available: entry && typeof entry.available === 'boolean' ? entry.available : !!cat.available,
+            products: entry && Array.isArray(entry.products) ? sanitizeProducts(entry.products) : []
+          };
+        }
+        if (recognized === 0) {
+          throw new Error('Tiada kategori semasa yang dikenali dalam fail ini.');
+        }
+        return out;
+      }
+
+      loginForm.addEventListener('submit', async function (event) {
+        event.preventDefault();
+        if (loginBusy) return;
+        hideLoginError();
+        var email = loginEmail.value.trim();
+        var password = loginPassword.value;
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          showLoginError('Sila masukkan emel admin yang sah.');
+          loginEmail.focus();
+          return;
+        }
+        if (!password) {
+          showLoginError('Sila masukkan kata laluan.');
+          loginPassword.focus();
+          return;
+        }
+        loginBusy = true;
+        loginSubmit.disabled = true;
+        loginSubmitLabel.textContent = 'Sedang log masuk...';
+        try {
+          await signInWithEmailAndPassword(auth, email, password);
+          loginPassword.value = '';
+        } catch (err) {
+          showLoginError(mapAuthError(err));
+          pinCard.classList.remove('shake');
+          void pinCard.offsetWidth;
+          pinCard.classList.add('shake');
+          loginPassword.focus();
+          try { loginPassword.select(); } catch (e) {}
+        } finally {
+          loginBusy = false;
+          loginSubmit.disabled = false;
+          loginSubmitLabel.textContent = 'Log Masuk';
+        }
+      });
+
+      loginEmail.addEventListener('input', hideLoginError);
+      loginPassword.addEventListener('input', hideLoginError);
+
+      lockBtn.addEventListener('click', function () {
+        signOut(auth).catch(function (err) {
+          window.alert('Gagal log keluar: ' + (err && err.message ? err.message : 'ralat tidak diketahui'));
+        });
+      });
+
+      onAuthStateChanged(auth, function (user) {
+        if (user) {
+          currentUser = user;
+          unlockPanel();
+        } else {
+          currentUser = null;
+          stopCloudListeners();
+          lockPanel();
+        }
+      });
+
+      sellerWaInput.addEventListener('input', function () {
+        var digits = sellerWaInput.value.replace(/\D/g, '').slice(0, 15);
+        if (sellerWaInput.value !== digits) sellerWaInput.value = digits;
+        hideSellerMessages();
+        updateSellerPreview();
+      });
+
+      sellerWaInput.addEventListener('blur', async function () {
+        if (!sellerWaInput.value.trim()) {
+          renderSellerSetting();
+          return;
+        }
+        sellerWaInput.value = formatPhoneMY(sellerWaInput.value);
+        var formatted = sellerWaInput.value;
+        if (/^60\d{8,12}$/.test(formatted) && formatted !== getCurrentSellerWa() && !sellerSaving) {
+          hideSellerMessages();
+          sellerSaving = true;
+          updateSellerPreview();
+          var res = await persistSellerWa();
+          sellerSaving = false;
+          if (res.ok) {
+            sellerWaSaved.textContent = 'Nombor WhatsApp berjaya disimpan: +' + res.formatted + '. Semua pembeli kini akan menggunakan nombor ini.';
+            sellerWaSaved.classList.remove('hidden');
+          } else {
+            sellerWaError.textContent = 'Gagal menyimpan tetapan ke Firebase: ' + fbErrorMessage(res.error);
+            sellerWaError.classList.remove('hidden');
+          }
+        }
+        updateSellerPreview();
+      });
+
+      sellerForm.addEventListener('submit', async function (event) {
+        event.preventDefault();
+        if (sellerSaving) return;
+        hideSellerMessages();
+        sellerWaInput.value = formatPhoneMY(sellerWaInput.value);
+        updateSellerPreview();
+        if (!/^60\d{8,12}$/.test(sellerWaInput.value)) {
+          updateSellerPreview();
+          sellerWaError.textContent = 'Nombor tidak sah. Masukkan nombor Malaysia yang betul, contoh 0123456789 atau 60123456789.';
+          sellerWaError.classList.remove('hidden');
+          sellerWaInput.focus();
+          return;
+        }
+        sellerSaving = true;
+        var res = await persistSellerWa();
+        sellerSaving = false;
+        updateSellerPreview();
+        if (!res.ok) {
+          sellerWaError.textContent = res.invalid
+            ? 'Nombor tidak sah. Masukkan nombor Malaysia yang betul, contoh 0123456789 atau 60123456789.'
+            : 'Gagal menyimpan tetapan ke Firebase: ' + fbErrorMessage(res.error);
+          sellerWaError.classList.remove('hidden');
+          if (res.invalid) sellerWaInput.focus();
+          return;
+        }
+        sellerWaSaved.textContent = 'Nombor WhatsApp berjaya disimpan: +' + res.formatted + '. Semua pembeli kini akan menggunakan nombor ini.';
+        sellerWaSaved.classList.remove('hidden');
+      });
+
+      categoryList.addEventListener('click', async function (event) {
+        if (categorySaving) return;
+        var toggleBtn = closestFromEvent(event, '[data-action="toggle-category"]');
+        if (toggleBtn) {
+          toggleCategory(toggleBtn.getAttribute('data-id'));
+          return;
+        }
+        var editBtn = closestFromEvent(event, '[data-action="edit-category"]');
+        if (editBtn) {
+          var editId = editBtn.getAttribute('data-id');
+          var cat = getCategory(editId);
+          if (!cat) return;
+          editingCategoryId = cat.id;
+          categoryName.value = cat.label;
+          categoryHint.value = cat.hint || '';
+          categoryDescription.value = cat.description || '';
+          categoryImageRequest += 1;
+          categoryImageBusy = false;
+          categoryImageData = cat.image || '';
+          categoryImageFile.value = '';
+          hideCategoryMsg();
+          hideCategoryImageMsg();
+          renderCategoryForm();
+          try { categoryName.focus({ preventScroll: true }); } catch (err) { categoryName.focus(); }
+          if (typeof categoryForm.scrollIntoView === 'function') {
+            categoryForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+          return;
+        }
+        var deleteBtn = closestFromEvent(event, '[data-action="delete-category"]');
+        if (!deleteBtn) return;
+        var deleteId = deleteBtn.getAttribute('data-id');
+        var target = getCategory(deleteId);
+        if (!target) return;
+        if (catalogSaving || productSaving) {
+          window.alert('Tunggu penyimpanan lain selesai sebelum memadam kategori.');
+          return;
+        }
+        var entry = catalog[deleteId];
+        var count = entry && Array.isArray(entry.products) ? entry.products.length : 0;
+        if (count > 0) {
+          window.alert('Kategori "' + target.label + '" masih mempunyai ' + count + ' produk. Padam atau pindahkan produk tersebut dahulu sebelum memadam kategori.');
+          return;
+        }
+        if (!window.confirm('Padam kategori "' + target.label + '"? Tindakan ini tidak boleh dibatalkan.')) return;
+        deleteBtn.disabled = true;
+        categorySaving = true;
+        try {
+          await deleteDoc(doc(db, 'categories', deleteId));
+        } catch (err) {
+          deleteBtn.disabled = false;
+          categorySaving = false;
+          window.alert('Gagal memadam kategori dari Firebase: ' + fbErrorMessage(err));
+          return;
+        }
+        categorySaving = false;
+        cloudCategories = cloudCategories.filter(function (c) { return c.id !== deleteId; });
+        categories = categories.filter(function (c) { return c.id !== deleteId; });
+        delete catalog[deleteId];
+        if (editingCategoryId === deleteId) resetCategoryEditor();
+        if (productCategory === deleteId || !catalog[productCategory]) {
+          productCategory = categories.length ? categories[0].id : '';
+          resetProductEditor();
+        }
+        renderCategoryList();
+        renderProductTabs();
+        renderProductList();
+      });
+
+      categoryForm.addEventListener('submit', async function (event) {
+        event.preventDefault();
+        if (categorySaving) return;
+        if (categoryImageBusy) {
+          showCategoryMsg('Gambar sedang diproses. Tunggu sebentar sebelum simpan kategori.', true);
+          return;
+        }
+        var label = categoryName.value.trim();
+        var hint = categoryHint.value.trim();
+        var description = categoryDescription.value.replace(/\r\n/g, '\n').trim();
+        if (!label) {
+          showCategoryMsg('Nama kategori wajib diisi.', true);
+          categoryName.focus();
+          return;
+        }
+        if (label.length > 60) {
+          showCategoryMsg('Nama kategori maksimum 60 aksara.', true);
+          categoryName.focus();
+          return;
+        }
+        if (hint.length > 80) {
+          showCategoryMsg('Tajuk kecil maksimum 80 aksara.', true);
+          categoryHint.focus();
+          return;
+        }
+        if (description.length > 600) {
+          showCategoryMsg('Penerangan kategori maksimum 600 aksara.', true);
+          categoryDescription.focus();
+          return;
+        }
+        var labelKey = label.toLowerCase();
+        var duplicate = categories.some(function (c) {
+          return c.id !== editingCategoryId && String(c.label).trim().toLowerCase() === labelKey;
+        });
+        if (duplicate) {
+          showCategoryMsg('Kategori dengan nama "' + label + '" sudah wujud. Guna nama lain atau edit kategori sedia ada.', true);
+          categoryName.focus();
+          return;
+        }
+        var now = new Date().toISOString();
+        categorySaving = true;
+        categorySubmitBtn.disabled = true;
+        categorySubmitLabel.textContent = 'Menyimpan...';
+        try {
+          if (editingCategoryId) {
+            var editId = editingCategoryId;
+            var current = getCategory(editId);
+            if (!current) {
+              resetCategoryEditor();
+              renderCategoryList();
+              showCategoryMsg('Kategori yang hendak diedit tidak dijumpai. Sila cuba lagi.', true);
+              return;
+            }
+            await updateDoc(doc(db, 'categories', editId), {
+              label: label,
+              hint: hint,
+              description: description,
+              image: categoryImageData,
+              updatedAt: now
+            });
+            cloudCategories.forEach(function (c) {
+              if (c.id === editId) { c.label = label; c.hint = hint; c.description = description; c.image = categoryImageData; }
+            });
+            categories.forEach(function (c) {
+              if (c.id === editId) { c.label = label; c.hint = hint; c.description = description; c.image = categoryImageData; }
+            });
+            resetCategoryEditor();
+            renderCategoryList();
+            renderProductTabs();
+            renderProductList();
+            showCategoryMsg('Perubahan kategori berjaya disimpan ke Firebase.', false);
+          } else {
+            var order = nextCategoryOrder();
+            var ref = doc(collection(db, 'categories'));
+            var payload = {
+              label: label,
+              hint: hint,
+              description: description,
+              image: categoryImageData,
+              icon: DEFAULT_CATEGORY_ICON,
+              tone: CATEGORY_TONES[Math.abs(order) % CATEGORY_TONES.length],
+              order: order,
+              available: true,
+              createdAt: now,
+              updatedAt: now
+            };
+            await setDoc(ref, payload);
+            var created = {
+              id: ref.id,
+              label: label,
+              hint: hint,
+              description: description,
+              image: categoryImageData,
+              icon: payload.icon,
+              tone: payload.tone,
+              order: order,
+              available: true
+            };
+            var ci;
+            for (ci = 0; ci < cloudCategories.length; ci++) {
+              if (cloudCategories[ci].id === ref.id) break;
+            }
+            if (ci < cloudCategories.length) cloudCategories[ci] = created;
+            else cloudCategories.push(created);
+            for (ci = 0; ci < categories.length; ci++) {
+              if (categories[ci].id === ref.id) break;
+            }
+            if (ci < categories.length) categories[ci] = created;
+            else categories.push(created);
+            categories = sortCategories(categories);
+            catalog[ref.id] = { available: true, products: [] };
+            if (!productCategory) productCategory = ref.id;
+            resetCategoryEditor();
+            renderCategoryList();
+            renderProductTabs();
+            renderProductList();
+            categoryName.focus();
+            showCategoryMsg('Kategori "' + label + '" berjaya ditambah ke Firebase.', false);
+          }
+        } catch (err) {
+          showCategoryMsg('Gagal menyimpan kategori ke Firebase: ' + fbErrorMessage(err), true);
+        } finally {
+          categorySaving = false;
+          categorySubmitBtn.disabled = false;
+          renderCategoryForm();
+        }
+      });
+
+      categoryName.addEventListener('input', hideCategoryMsg);
+      categoryHint.addEventListener('input', hideCategoryMsg);
+      categoryDescription.addEventListener('input', hideCategoryMsg);
+
+      categoryImageFile.addEventListener('change', function () {
+        var file = categoryImageFile.files && categoryImageFile.files[0];
+        if (!file) return;
+        var requestId = ++categoryImageRequest;
+        categoryImageBusy = true;
+        hideCategoryMsg();
+        hideCategoryImageMsg();
+        categoryImagePickLabel.textContent = 'Memproses...';
+        categoryImageClearBtn.classList.add('hidden');
+        processProductImage(file, function (err, dataUrl) {
+          if (requestId !== categoryImageRequest) return;
+          categoryImageBusy = false;
+          categoryImageFile.value = '';
+          if (err) {
+            renderCategoryImagePreview();
+            showCategoryImageMsg(err && err.message ? err.message : 'Gambar gagal diproses.', true);
+            return;
+          }
+          categoryImageData = dataUrl;
+          renderCategoryImagePreview();
+          showCategoryImageMsg(editingCategoryId ? 'Gambar sedia. Klik Simpan Perubahan.' : 'Gambar sedia. Klik Tambah Kategori untuk simpan.', false);
+        });
+      });
+
+      categoryImageClearBtn.addEventListener('click', function () {
+        categoryImageRequest += 1;
+        categoryImageBusy = false;
+        categoryImageData = '';
+        categoryImageFile.value = '';
+        hideCategoryImageMsg();
+        renderCategoryImagePreview();
+      });
+
+      categoryCancelBtn.addEventListener('click', function () {
+        resetCategoryEditor();
+        categoryName.focus();
+      });
+
+      ordersList.addEventListener('change', async function (event) {
+        var target = event.target;
+        if (!target || target.getAttribute('data-action') !== 'order-status') return;
+        var docId = target.getAttribute('data-id');
+        var newStatus = target.value;
+        if (ORDER_STATUSES.indexOf(newStatus) === -1) {
+          renderOrders();
+          return;
+        }
+        var order = findOrderByDocId(docId);
+        if (!order) {
+          renderOrders();
+          return;
+        }
+        var oldStatus = order.status;
+        target.disabled = true;
+        try {
+          await updateDoc(doc(db, 'orders', docId), { status: newStatus, updatedAt: new Date().toISOString() });
+          order.status = newStatus;
+          renderStats();
+          renderOrders();
+        } catch (err) {
+          order.status = oldStatus;
+          window.alert('Gagal menyimpan perubahan status ke Firebase: ' + fbErrorMessage(err));
+          renderStats();
+          renderOrders();
+        }
+      });
+
+      ordersList.addEventListener('click', async function (event) {
+        var btn = closestFromEvent(event, '[data-action="delete-order"]');
+        if (!btn) return;
+        var docId = btn.getAttribute('data-id');
+        var order = findOrderByDocId(docId);
+        if (!order) return;
+        if (!window.confirm('Padam order #' + order.id + '? Tindakan ini tidak boleh dibatalkan.')) return;
+        btn.disabled = true;
+        try {
+          await deleteDoc(doc(db, 'orders', docId));
+        } catch (err) {
+          btn.disabled = false;
+          window.alert('Gagal memadam order dari Firebase: ' + fbErrorMessage(err));
+        }
+      });
+
+      clearDoneBtn.addEventListener('click', async function () {
+        var done = orders.filter(function (o) { return o.status === 'Siap'; });
+        if (!done.length) return;
+        if (!window.confirm('Padam ' + done.length + ' order berstatus Siap? Tindakan ini tidak boleh dibatalkan.')) return;
+        clearDoneBtn.disabled = true;
+        try {
+          for (var start = 0; start < done.length; start += 450) {
+            var batch = writeBatch(db);
+            done.slice(start, start + 450).forEach(function (o) {
+              batch.delete(doc(db, 'orders', o._docId));
+            });
+            await batch.commit();
+          }
+        } catch (err) {
+          window.alert('Gagal memadam order dari Firebase: ' + fbErrorMessage(err));
+        }
+        renderStats();
+      });
+
+      exportBtn.addEventListener('click', function () {
+        var data = JSON.stringify(catalog, null, 2);
+        var blob = new Blob([data], { type: 'application/json' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        var stamp = new Date().toISOString().slice(0, 10).replace(/-/g, '');
+        a.href = url;
+        a.download = 'katalog-kedai-wapi-' + stamp + '.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        window.setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        showCatalogIoMsg('Katalog dieksport sebagai fail JSON.', false);
+      });
+
+      importBtn.addEventListener('click', function () {
+        importFile.click();
+      });
+
+      async function replaceCloudCatalog(imported) {
+        if (catalogSaving) return;
+        if (categorySaving || productSaving) {
+          showCatalogIoMsg('Tunggu penyimpanan lain selesai sebelum mengimport katalog.', true);
+          return;
+        }
+        catalogSaving = true;
+        importBtn.disabled = true;
+        exportBtn.disabled = true;
+        showCatalogIoMsg('Sedang menyimpan katalog ke Firebase...', false);
+        try {
+          var ops = [];
+          cloudProducts.forEach(function (p) {
+            ops.push({ type: 'delete', id: p.id });
+          });
+          var orderIdx = 0;
+          var now = new Date().toISOString();
+          categories.forEach(function (cat) {
+            var entry = imported[cat.id] || { available: !!cat.available, products: [] };
+            cat.available = !!entry.available;
+            ops.push({
+              type: 'category',
+              id: cat.id,
+              data: {
+                label: cat.label,
+                hint: cat.hint || '',
+                description: cat.description || '',
+                image: cat.image || '',
+                icon: cat.icon || DEFAULT_CATEGORY_ICON,
+                tone: cat.tone || 'sky',
+                order: isFinite(cat.order) ? cat.order : 0,
+                available: !!entry.available,
+                updatedAt: now
+              }
+            });
+            entry.products.forEach(function (p) {
+              ops.push({
+                type: 'set',
+                data: {
+                  cat: cat.id,
+                  name: p.name,
+                  price: p.price,
+                  desc: p.desc || '',
+                  image: p.image || '',
+                  order: orderIdx++,
+                  createdAt: now,
+                  updatedAt: now
+                }
+              });
+            });
+          });
+          for (var start = 0; start < ops.length; start += 450) {
+            var batch = writeBatch(db);
+            ops.slice(start, start + 450).forEach(function (op) {
+              if (op.type === 'delete') {
+                batch.delete(doc(db, 'products', op.id));
+              } else if (op.type === 'category') {
+                batch.set(doc(db, 'categories', op.id), op.data, { merge: true });
+                if (cloudCategories && cloudCategories.length) {
+                  cloudCategories.forEach(function (c) { if (c.id === op.id) c.available = !!op.data.available; });
+                }
+              } else {
+                batch.set(doc(collection(db, 'products')), op.data);
+              }
+            });
+            await batch.commit();
+          }
+          catalog = imported;
+          if (!catalog[productCategory]) productCategory = categories.length ? categories[0].id : '';
+          resetProductEditor();
+          if (editingCategoryId) resetCategoryEditor();
+          renderCategoryList();
+          renderCategoryForm();
+          renderProductTabs();
+          renderProductList();
+          showCatalogIoMsg('Katalog berjaya diimport dan disimpan ke Firebase. Semua peranti akan dikemas kini.', false);
+        } catch (err) {
+          showCatalogIoMsg('Gagal mengimport katalog ke Firebase: ' + fbErrorMessage(err), true);
+        } finally {
+          catalogSaving = false;
+          importBtn.disabled = false;
+          exportBtn.disabled = false;
+        }
+      }
+
+      importFile.addEventListener('change', function () {
+        var file = importFile.files && importFile.files[0];
+        importFile.value = '';
+        if (!file || catalogSaving) return;
+        if (file.size > 8 * 1024 * 1024) {
+          showCatalogIoMsg('Fail terlalu besar. Saiz maksimum ialah 8 MB.', true);
+          return;
+        }
+        var reader = new FileReader();
+        reader.onload = function () {
+          var imported;
+          try {
+            imported = parseImportedCatalog(String(reader.result || ''));
+          } catch (err) {
+            showCatalogIoMsg(err && err.message ? err.message : 'Import katalog gagal.', true);
+            return;
+          }
+          if (!window.confirm('Import katalog akan menggantikan semua kategori dan produk semasa di Firebase. Teruskan?')) {
+            catalogIoMsg.textContent = '';
+            catalogIoMsg.classList.add('hidden');
+            return;
+          }
+          replaceCloudCatalog(imported);
+        };
+        reader.onerror = function () {
+          showCatalogIoMsg('Gagal membaca fail yang dipilih.', true);
+        };
+        reader.readAsText(file);
+      });
+
+      productTabs.addEventListener('click', function (event) {
+        var btn = closestFromEvent(event, '[data-action="select-product-category"]');
+        if (!btn) return;
+        var catId = btn.getAttribute('data-id');
+        if (!catId || !catalog[catId] || catId === productCategory) return;
+        productCategory = catId;
+        resetProductEditor();
+        renderProductTabs();
+        renderProductList();
+      });
+
+      productForm.addEventListener('submit', async function (event) {
+        event.preventDefault();
+        if (!categories.length) {
+          showProductMsg('Tambah kategori dahulu sebelum menambah produk.', true);
+          return;
+        }
+        var entry = catalog[productCategory];
+        if (!entry || productSaving) return;
+        if (productImageBusy) {
+          showProductMsg('Gambar sedang diproses. Tunggu sebentar sebelum simpan produk.', true);
+          return;
+        }
+        var name = productName.value.trim();
+        var priceRaw = productPrice.value.trim();
+        var price = Number(priceRaw);
+        var desc = productDesc.value.trim();
+        if (!name) {
+          showProductMsg('Nama produk wajib diisi.', true);
+          productName.focus();
+          return;
+        }
+        if (name.length > 80) {
+          showProductMsg('Nama produk maksimum 80 aksara.', true);
+          productName.focus();
+          return;
+        }
+        if (!priceRaw || !isFinite(price) || price <= 0 || price > 100000) {
+          showProductMsg('Harga mesti nombor lebih daripada 0 dan tidak melebihi RM 100,000.', true);
+          productPrice.focus();
+          return;
+        }
+        if (desc.length > 120) {
+          showProductMsg('Penerangan ringkas maksimum 120 aksara.', true);
+          productDesc.focus();
+          return;
+        }
+        var rounded = Math.round(price * 100) / 100;
+        var now = new Date().toISOString();
+        productSaving = true;
+        productSubmitBtn.disabled = true;
+        productSubmitLabel.textContent = 'Menyimpan...';
+        try {
+          if (editingProductId) {
+            var found = findProduct(productCategory, editingProductId);
+            if (!found) {
+              resetProductEditor();
+              renderProductList();
+              showProductMsg('Produk yang hendak diedit tidak dijumpai. Sila cuba lagi.', true);
+              return;
+            }
+            var editId = editingProductId;
+            await updateDoc(doc(db, 'products', editId), {
+              name: name,
+              price: rounded,
+              desc: desc,
+              image: productImageData,
+              updatedAt: now
+            });
+            found.name = name;
+            found.price = rounded;
+            found.desc = desc;
+            found.image = productImageData;
+            resetProductEditor();
+            renderProductTabs();
+            renderProductList();
+            showProductMsg('Perubahan produk berjaya disimpan ke Firebase.', false);
+          } else {
+            var ref = doc(collection(db, 'products'));
+            var payload = {
+              cat: productCategory,
+              name: name,
+              price: rounded,
+              desc: desc,
+              image: productImageData,
+              order: nextProductOrder(),
+              createdAt: now,
+              updatedAt: now
+            };
+            await setDoc(ref, payload);
+            entry.products.push({ id: ref.id, name: name, price: rounded, desc: desc, image: productImageData });
+            resetProductEditor();
+            renderProductTabs();
+            renderProductList();
+            productName.focus();
+            showProductMsg('Produk "' + name + '" berjaya ditambah ke Firebase.', false);
+          }
+        } catch (err) {
+          showProductMsg('Gagal menyimpan produk ke Firebase: ' + fbErrorMessage(err), true);
+        } finally {
+          productSaving = false;
+          productSubmitBtn.disabled = false;
+          renderProductForm();
+        }
+      });
+
+      productName.addEventListener('input', hideProductMsg);
+      productPrice.addEventListener('input', hideProductMsg);
+      productDesc.addEventListener('input', hideProductMsg);
+
+      productImageFile.addEventListener('change', function () {
+        var file = productImageFile.files && productImageFile.files[0];
+        if (!file) return;
+        var requestId = ++productImageRequest;
+        productImageBusy = true;
+        hideProductMsg();
+        hideProductImageMsg();
+        productImagePickLabel.textContent = 'Memproses...';
+        productImageClearBtn.classList.add('hidden');
+        processProductImage(file, function (err, dataUrl) {
+          if (requestId !== productImageRequest) return;
+          productImageBusy = false;
+          productImageFile.value = '';
+          if (err) {
+            renderProductImagePreview();
+            showProductImageMsg(err && err.message ? err.message : 'Gambar gagal diproses.', true);
+            return;
+          }
+          productImageData = dataUrl;
+          renderProductImagePreview();
+          showProductImageMsg(editingProductId ? 'Gambar sedia. Klik Simpan Perubahan.' : 'Gambar sedia. Klik Tambah Produk untuk simpan.', false);
+        });
+      });
+
+      productImageClearBtn.addEventListener('click', function () {
+        productImageRequest += 1;
+        productImageBusy = false;
+        productImageData = '';
+        productImageFile.value = '';
+        hideProductImageMsg();
+        renderProductImagePreview();
+      });
+
+      productCancelBtn.addEventListener('click', function () {
+        resetProductEditor();
+        productName.focus();
+      });
+
+      productList.addEventListener('click', async function (event) {
+        if (productSaving) return;
+        var editBtn = closestFromEvent(event, '[data-action="edit-product"]');
+        if (editBtn) {
+          var editId = editBtn.getAttribute('data-id');
+          var product = findProduct(productCategory, editId);
+          if (!product) return;
+          editingProductId = product.id;
+          productName.value = product.name;
+          productPrice.value = String(product.price);
+          productDesc.value = product.desc || '';
+          productImageRequest += 1;
+          productImageBusy = false;
+          productImageData = product.image || '';
+          productImageFile.value = '';
+          hideProductImageMsg();
+          hideProductMsg();
+          renderProductForm();
+          try { productName.focus({ preventScroll: true }); } catch (err) { productName.focus(); }
+          if (typeof productForm.scrollIntoView === 'function') {
+            productForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+          return;
+        }
+        var deleteBtn = closestFromEvent(event, '[data-action="delete-product"]');
+        if (!deleteBtn) return;
+        var deleteId = deleteBtn.getAttribute('data-id');
+        var target = findProduct(productCategory, deleteId);
+        if (!target) return;
+        if (!window.confirm('Padam produk "' + target.name + '"? Tindakan ini tidak boleh dibatalkan.')) return;
+        deleteBtn.disabled = true;
+        try {
+          await deleteDoc(doc(db, 'products', deleteId));
+        } catch (err) {
+          deleteBtn.disabled = false;
+          showProductMsg('Gagal memadam produk dari Firebase: ' + fbErrorMessage(err), true);
+          return;
+        }
+        var entry = catalog[productCategory];
+        if (entry && Array.isArray(entry.products)) {
+          entry.products = entry.products.filter(function (p) { return p.id !== deleteId; });
+        }
+        if (editingProductId === deleteId) {
+          resetProductEditor();
+        }
+        renderProductTabs();
+        renderProductList();
+        showProductMsg('Produk "' + target.name + '" telah dipadam dari Firebase.', false);
+      });
+    })();
+  </script>
+</body>
+</html>
