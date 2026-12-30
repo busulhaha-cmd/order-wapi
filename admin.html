@@ -2158,8 +2158,17 @@
               order: order,
               available: true
             };
-            cloudCategories.push(created);
-            categories.push(created);
+            var ci;
+            for (ci = 0; ci < cloudCategories.length; ci++) {
+              if (cloudCategories[ci].id === ref.id) break;
+            }
+            if (ci < cloudCategories.length) cloudCategories[ci] = created;
+            else cloudCategories.push(created);
+            for (ci = 0; ci < categories.length; ci++) {
+              if (categories[ci].id === ref.id) break;
+            }
+            if (ci < categories.length) categories[ci] = created;
+            else categories.push(created);
             categories = sortCategories(categories);
             catalog[ref.id] = { available: true, products: [] };
             if (!productCategory) productCategory = ref.id;
