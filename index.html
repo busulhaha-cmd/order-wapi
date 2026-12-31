@@ -1206,6 +1206,44 @@
         return '';
       }
 
+      var FALLBACK_PRODUCT_BY_CAT = {
+        mlbb: 'assets/prod-diamond.webp',
+        robux: 'assets/prod-robux.webp'
+      };
+      var FALLBACK_PRODUCT_BY_NAME = [
+        { key: 'netflix', src: 'assets/prod-netflix.webp' },
+        { key: 'spotify', src: 'assets/prod-spotify.webp' }
+      ];
+      var FALLBACK_CATEGORY_MEDIA = {
+        mlbb: { video: 'assets/mlbb.mp4', poster: 'assets/mlbb-poster.jpg' },
+        robux: { image: 'assets/cat-robux.png' }
+      };
+
+      function resolveProductImage(catId, name, customImage) {
+        if (customImage) return customImage;
+        var lower = String(name == null ? '' : name).toLowerCase();
+        for (var i = 0; i < FALLBACK_PRODUCT_BY_NAME.length; i++) {
+          if (lower.indexOf(FALLBACK_PRODUCT_BY_NAME[i].key) !== -1) return FALLBACK_PRODUCT_BY_NAME[i].src;
+        }
+        return FALLBACK_PRODUCT_BY_CAT[catId] || '';
+      }
+
+      function categoryMedia(cat) {
+        if (!cat) return { type: 'none', src: '', poster: '' };
+        if (cat.image) return { type: 'image', src: cat.image, poster: '' };
+        var fb = FALLBACK_CATEGORY_MEDIA[cat.id];
+        if (!fb) return { type: 'none', src: '', poster: '' };
+        if (fb.video) return { type: 'video', src: fb.video, poster: fb.poster || '' };
+        return { type: 'image', src: fb.image || '', poster: '' };
+      }
+
+      function categoryThumbSrc(cat) {
+        var m = categoryMedia(cat);
+        if (m.type === 'image') return m.src;
+        if (m.type === 'video') return m.poster;
+        return '';
+      }
+
       function sanitizeProducts(list) {
         if (!Array.isArray(list)) return [];
         var out = [];
@@ -1239,6 +1277,9 @@
           var products = saved && Array.isArray(saved.products)
             ? sanitizeProducts(saved.products)
             : sanitizeProducts(fb.products);
+          products = products.map(function (p) {
+            return { id: p.id, name: p.name, price: p.price, desc: p.desc, image: resolveProductImage(cat.id, p.name, p.image) };
+          });
           out[cat.id] = { available: available, products: products };
         });
         return out;
@@ -1277,7 +1318,7 @@
         });
         rows.forEach(function (p) {
           if (!out[p.cat]) return;
-          out[p.cat].products.push({ id: p.id, name: p.name, price: p.price, desc: p.desc, image: p.image });
+          out[p.cat].products.push({ id: p.id, name: p.name, price: p.price, desc: p.desc, image: resolveProductImage(p.cat, p.name, p.image) });
         });
         return out;
       }
@@ -1468,8 +1509,9 @@
       }
 
       function categoryMediaHtml(cat, sizeCls, iconTextCls) {
-        if (cat.image) {
-          return '<span class="flex ' + sizeCls + ' shrink-0 overflow-hidden rounded-xl border border-white/10 bg-white/5"><img src="' + esc(cat.image) + '" alt="" class="h-full w-full object-cover" loading="lazy" decoding="async"></span>';
+        var thumb = categoryThumbSrc(cat);
+        if (thumb) {
+          return '<span class="flex ' + sizeCls + ' shrink-0 overflow-hidden rounded-xl border border-white/10 bg-white/5"><img src="' + esc(thumb) + '" alt="" class="h-full w-full object-cover" loading="lazy" decoding="async"></span>';
         }
         return '<span class="flex ' + sizeCls + ' shrink-0 items-center justify-center rounded-xl border ' + iconTextCls + ' ' + (TONES[cat.tone] || TONES.sky) + '" aria-hidden="true">' + esc(cat.icon) + '</span>';
       }
@@ -1545,13 +1587,25 @@
         return null;
       }
 
+      function categoryCardMediaHtml(cat) {
+        var m = categoryMedia(cat);
+        if (m.type === 'video') {
+          return '<video class="pointer-events-none h-full w-full object-cover" autoplay muted loop playsinline preload="metadata"' +
+            (m.poster ? ' poster="' + esc(m.poster) + '"' : '') + ' aria-hidden="true">' +
+            '<source src="' + esc(m.src) + '" type="video/mp4">' +
+          '</video>';
+        }
+        if (m.type === 'image') {
+          return '<img src="' + esc(m.src) + '" alt="" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" loading="lazy" decoding="async">';
+        }
+        return '<span class="flex h-full w-full items-center justify-center bg-gradient-to-br from-blue-600/50 via-sky-500/15 to-slate-950 text-5xl" aria-hidden="true">' + esc(cat.icon || DEFAULT_CATEGORY_ICON) + '</span>';
+      }
+
       function categoryCardHtml(cat, compact) {
         var entry = catalog[cat.id] || { available: false, products: [] };
         var prices = (entry.products || []).map(function (p) { return Number(p.price); }).filter(function (n) { return isFinite(n); });
         var minPrice = prices.length ? Math.min.apply(null, prices) : null;
-        var media = cat.image
-          ? '<img src="' + esc(cat.image) + '" alt="" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" loading="lazy" decoding="async">'
-          : '<span class="flex h-full w-full items-center justify-center bg-gradient-to-br from-blue-600/50 via-sky-500/15 to-slate-950 text-5xl" aria-hidden="true">' + esc(cat.icon || DEFAULT_CATEGORY_ICON) + '</span>';
+        var media = categoryCardMediaHtml(cat);
         return '<button type="button" data-open-cat="' + esc(cat.id) + '" class="service-card group relative flex w-full flex-col overflow-hidden rounded-3xl border border-sky-400/15 bg-white/[0.035] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/70">' +
           '<span class="relative block aspect-[16/10] w-full overflow-hidden bg-gradient-to-br from-blue-950 to-slate-950">' +
             media +
@@ -1969,9 +2023,17 @@
           orderHeroMeta.innerHTML = '';
           return;
         }
-        orderHeroMedia.innerHTML = cat.image
-          ? '<img src="' + esc(cat.image) + '" alt="" class="h-full w-full object-cover">'
-          : '<span aria-hidden="true">' + esc(cat.icon || DEFAULT_CATEGORY_ICON) + '</span>';
+        var heroMedia = categoryMedia(cat);
+        if (heroMedia.type === 'video') {
+          orderHeroMedia.innerHTML = '<video class="pointer-events-none h-full w-full object-cover" autoplay muted loop playsinline preload="metadata"' +
+            (heroMedia.poster ? ' poster="' + esc(heroMedia.poster) + '"' : '') + ' aria-hidden="true">' +
+            '<source src="' + esc(heroMedia.src) + '" type="video/mp4">' +
+          '</video>';
+        } else if (heroMedia.type === 'image') {
+          orderHeroMedia.innerHTML = '<img src="' + esc(heroMedia.src) + '" alt="" class="h-full w-full object-cover">';
+        } else {
+          orderHeroMedia.innerHTML = '<span aria-hidden="true">' + esc(cat.icon || DEFAULT_CATEGORY_ICON) + '</span>';
+        }
         orderHeroTitle.textContent = cat.label;
         orderHeroHint.textContent = cat.hint || '';
         orderHeroDesc.textContent = cat.description || '';
@@ -2392,11 +2454,12 @@
         } else {
           dynamicHint.textContent = 'Medan berubah mengikut kategori yang dipilih.';
         }
-        var showDesc = !!(cat.description || cat.image);
+        var catThumb = categoryThumbSrc(cat);
+        var showDesc = !!(cat.description || catThumb);
         dynamicCategoryDesc.classList.toggle('hidden', !showDesc);
         dynamicCategoryDesc.classList.toggle('flex', showDesc);
-        if (cat.image) {
-          dynamicCategoryImage.src = cat.image;
+        if (catThumb) {
+          dynamicCategoryImage.src = catThumb;
           dynamicCategoryImage.classList.remove('hidden');
         } else {
           dynamicCategoryImage.removeAttribute('src');

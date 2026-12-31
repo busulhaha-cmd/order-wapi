@@ -335,6 +335,7 @@
                     <button type="button" id="categoryImageClearBtn" class="hidden rounded-xl border border-rose-400/20 bg-rose-400/[0.06] px-2.5 py-2 text-[11px] font-semibold text-rose-300 transition hover:bg-rose-400/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-300/50">Buang</button>
                   </div>
                   <p id="categoryImageMsg" class="mt-2 hidden text-[11px] font-semibold leading-relaxed" role="status"></p>
+                  <p class="mt-2 text-[10px] leading-relaxed text-slate-500">Kosongkan untuk guna media lalai kategori (jika tersedia).</p>
                 </div>
                 <div class="grid content-start gap-3">
                   <div>
@@ -614,6 +615,7 @@
                     <button type="button" id="productImageClearBtn" class="hidden rounded-xl border border-rose-400/20 bg-rose-400/[0.06] px-2.5 py-2 text-[11px] font-semibold text-rose-300 transition hover:bg-rose-400/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/60">Buang</button>
                   </div>
                   <p id="productImageMsg" class="mt-2 hidden text-[11px] font-semibold leading-relaxed" role="status"></p>
+                  <p class="mt-2 text-[10px] leading-relaxed text-slate-500">Kosongkan untuk guna gambar lalai automatik mengikut kategori atau nama produk.</p>
                 </div>
                 <div class="grid gap-3">
                   <div>
@@ -877,6 +879,34 @@
           return raw.length <= 500 ? raw : '';
         }
         return '';
+      }
+
+      var FALLBACK_PRODUCT_BY_CAT = {
+        mlbb: 'assets/prod-diamond.webp',
+        robux: 'assets/prod-robux.webp'
+      };
+      var FALLBACK_PRODUCT_BY_NAME = [
+        { key: 'netflix', src: 'assets/prod-netflix.webp' },
+        { key: 'spotify', src: 'assets/prod-spotify.webp' }
+      ];
+      var FALLBACK_CATEGORY_IMAGE = {
+        mlbb: 'assets/mlbb-poster.jpg',
+        robux: 'assets/cat-robux.png'
+      };
+
+      function fallbackProductImage(catId, name, customImage) {
+        if (customImage) return customImage;
+        var lower = String(name == null ? '' : name).toLowerCase();
+        for (var i = 0; i < FALLBACK_PRODUCT_BY_NAME.length; i++) {
+          if (lower.indexOf(FALLBACK_PRODUCT_BY_NAME[i].key) !== -1) return FALLBACK_PRODUCT_BY_NAME[i].src;
+        }
+        return FALLBACK_PRODUCT_BY_CAT[catId] || '';
+      }
+
+      function fallbackCategoryImage(cat) {
+        if (!cat) return '';
+        if (cat.image) return cat.image;
+        return FALLBACK_CATEGORY_IMAGE[cat.id] || '';
       }
 
       function sanitizeProducts(list) {
@@ -1715,8 +1745,9 @@
           var entry = catalog[cat.id] || { available: !!cat.available, products: [] };
           var on = !!cat.available;
           var productCountValue = entry.products ? entry.products.length : 0;
-          var media = cat.image
-            ? '<span class="flex h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-white/10 bg-white/5"><img src="' + esc(cat.image) + '" alt="" class="h-full w-full object-cover" loading="lazy" decoding="async"></span>'
+          var catThumb = fallbackCategoryImage(cat);
+          var media = catThumb
+            ? '<span class="flex h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-white/10 bg-white/5"><img src="' + esc(catThumb) + '" alt="" class="h-full w-full object-cover" loading="lazy" decoding="async"></span>'
             : '<span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border text-2xl ' + (TONES[cat.tone] || TONES.sky) + '" aria-hidden="true">' + esc(cat.icon) + '</span>';
           var descHtml = cat.description
             ? '<p class="mt-1 whitespace-pre-line text-[11px] leading-relaxed text-slate-400">' + esc(cat.description) + '</p>'
@@ -1870,8 +1901,9 @@
         productTabs.innerHTML = categories.map(function (cat) {
           var entry = catalog[cat.id] || { available: !!cat.available, products: [] };
           var active = cat.id === productCategory;
-          var media = cat.image
-            ? '<img src="' + esc(cat.image) + '" alt="" class="h-5 w-5 shrink-0 rounded object-cover">'
+          var tabThumb = fallbackCategoryImage(cat);
+          var media = tabThumb
+            ? '<img src="' + esc(tabThumb) + '" alt="" class="h-5 w-5 shrink-0 rounded object-cover">'
             : '<span aria-hidden="true">' + esc(cat.icon) + '</span>';
           return '<button type="button" role="tab" aria-selected="' + (active ? 'true' : 'false') + '" data-action="select-product-category" data-id="' + esc(cat.id) + '" class="flex items-center justify-between gap-2 rounded-xl border px-3 py-2.5 text-left text-xs font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400/60 ' + (active ? 'border-violet-400/50 bg-violet-400/10 text-white' : 'border-white/10 bg-white/[0.03] text-slate-300 hover:border-white/20 hover:bg-white/[0.06]') + '">' +
             '<span class="flex min-w-0 items-center gap-2">' +
@@ -1978,9 +2010,10 @@
       }
 
       function productThumbHtml(product) {
-        if (product && product.image) {
+        var thumb = product ? fallbackProductImage(productCategory, product.name, product.image) : '';
+        if (thumb) {
           return '<span class="flex h-12 w-12 shrink-0 overflow-hidden rounded-xl border border-white/10 bg-white/5">' +
-            '<img src="' + esc(product.image) + '" alt="" class="h-full w-full object-cover" loading="lazy" decoding="async">' +
+            '<img src="' + esc(thumb) + '" alt="" class="h-full w-full object-cover" loading="lazy" decoding="async">' +
           '</span>';
         }
         return '<span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-slate-600" aria-hidden="true">' + IMAGE_ICON + '</span>';
