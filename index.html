@@ -1,0 +1,2882 @@
+<!DOCTYPE html>
+<html lang="ms" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#030817">
+  <meta name="description" content="Kedai Wapi - Top up Diamond MLBB, Robux, beli akaun dan produk digital. Harga telus, order melalui WhatsApp dan track status secara langsung.">
+  <title>Kedai Wapi | Top Up &amp; Servis Digital</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23070d20'/%3E%3Cpath d='M22 16h20l8 10-18 22-18-22z' fill='%2338bdf8'/%3E%3Cpath d='M22 16h20l-5 10H17z' fill='%237dd3fc'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { color-scheme: dark; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100vh;
+      background-color: #030817;
+      color: #e2e8f0;
+      font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(64rem 38rem at 12% -10%, rgba(37, 99, 235, 0.30), transparent 62%),
+        radial-gradient(52rem 32rem at 95% 0%, rgba(14, 165, 233, 0.20), transparent 64%),
+        radial-gradient(50rem 36rem at 50% 112%, rgba(29, 78, 216, 0.16), transparent 62%),
+        #030817;
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(147, 197, 253, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(147, 197, 253, 0.045) 1px, transparent 1px);
+      background-size: 52px 52px;
+      -webkit-mask-image: radial-gradient(ellipse 85% 58% at 50% 0%, black 18%, transparent 76%);
+      mask-image: radial-gradient(ellipse 85% 58% at 50% 0%, black 18%, transparent 76%);
+    }
+    .glass {
+      background: rgba(8, 15, 36, 0.62);
+      border: 1px solid rgba(147, 197, 253, 0.10);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 24px 70px -38px rgba(0, 0, 0, 0.95);
+    }
+    .glass-strong {
+      background: linear-gradient(180deg, rgba(13, 22, 48, 0.86), rgba(4, 9, 24, 0.82));
+      border: 1px solid rgba(147, 197, 253, 0.12);
+      -webkit-backdrop-filter: blur(22px);
+      backdrop-filter: blur(22px);
+      box-shadow: 0 30px 90px -44px rgba(0, 0, 0, 0.98), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+    .eyebrow {
+      font-size: 0.66rem;
+      line-height: 1;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #7dd3fc;
+    }
+    .field-label {
+      display: block;
+      margin-bottom: 0.45rem;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+    .field {
+      width: 100%;
+      border-radius: 0.9rem;
+      border: 1px solid rgba(147, 197, 253, 0.14);
+      background-color: rgba(255, 255, 255, 0.04);
+      padding: 0.78rem 0.95rem;
+      color: #f8fafc;
+      font-size: 0.875rem;
+      line-height: 1.35;
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+    .field::placeholder { color: #5b6880; }
+    .field:hover { border-color: rgba(147, 197, 253, 0.26); }
+    .field:focus {
+      border-color: rgba(56, 189, 248, 0.7);
+      background-color: rgba(255, 255, 255, 0.06);
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.13);
+    }
+    select.field {
+      appearance: none;
+      -webkit-appearance: none;
+      padding-right: 2.5rem;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2394a3b8' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.85rem center;
+      background-size: 1rem 1rem;
+    }
+    select.field option { background-color: #0b1226; color: #e2e8f0; }
+    textarea.field { resize: vertical; min-height: 96px; }
+    .field:disabled { opacity: 0.55; cursor: not-allowed; }
+    #successBanner, #trackerCard, #orderForm { scroll-margin-top: 7rem; }
+    ::selection { background: rgba(56, 189, 248, 0.3); color: #ffffff; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .gradient-text {
+      background: linear-gradient(92deg, #93c5fd 0%, #38bdf8 42%, #60a5fa 72%, #a5b4fc 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .glow-blue { box-shadow: 0 22px 55px -22px rgba(37, 99, 235, 0.85); }
+
+    .nav-pill {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border-radius: 9999px;
+      padding: 0.5rem 0.85rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #94a3b8;
+      white-space: nowrap;
+      transition: color 0.18s ease, background-color 0.18s ease;
+    }
+    .nav-pill:hover { color: #ffffff; background: rgba(59, 130, 246, 0.12); }
+    .nav-pill.is-active { color: #ffffff; background: rgba(59, 130, 246, 0.18); box-shadow: inset 0 0 0 1px rgba(96, 165, 250, 0.35); }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border-radius: 9999px;
+      border: 1px solid rgba(147, 197, 253, 0.14);
+      background: rgba(255, 255, 255, 0.035);
+      padding: 0.5rem 0.9rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+    }
+    .chip:hover { border-color: rgba(96, 165, 250, 0.45); color: #ffffff; }
+    .chip.is-active {
+      border-color: rgba(96, 165, 250, 0.70);
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.45), rgba(14, 165, 233, 0.30));
+      color: #ffffff;
+      box-shadow: 0 12px 32px -18px rgba(37, 99, 235, 0.9);
+    }
+
+    .service-card { transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease; }
+    .service-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(96, 165, 250, 0.42);
+      box-shadow: 0 26px 60px -34px rgba(37, 99, 235, 0.75);
+    }
+
+    .banner-viewport { overflow: hidden; border-radius: 1.5rem; }
+    .banner-track { display: flex; transition: transform 0.6s cubic-bezier(0.22, 0.8, 0.3, 1); will-change: transform; }
+    .banner-slide { flex: 0 0 100%; min-width: 100%; }
+    .banner-dot {
+      height: 0.4rem;
+      width: 0.4rem;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.28);
+      transition: width 0.25s ease, background-color 0.25s ease;
+    }
+    .banner-dot.is-active { width: 1.4rem; background: #60a5fa; }
+
+    .faq-item summary { list-style: none; cursor: pointer; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item[open] .faq-chevron { transform: rotate(180deg); }
+    .faq-chevron { transition: transform 0.2s ease; }
+
+    .jb-toast {
+      transform: translateY(18px) scale(0.97);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.32s cubic-bezier(0.22, 0.8, 0.3, 1), opacity 0.32s ease;
+    }
+    .jb-toast.is-show { transform: translateY(0) scale(1); opacity: 1; }
+
+    .modal-backdrop { background: rgba(2, 6, 20, 0.78); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+    .modal-body h3 { color: #ffffff; font-weight: 700; font-size: 0.9rem; margin-top: 1.1rem; }
+    .modal-body p, .modal-body li { color: #cbd5e1; font-size: 0.8rem; line-height: 1.7; }
+    .modal-body ul { list-style: disc; padding-left: 1.1rem; margin-top: 0.45rem; display: grid; gap: 0.3rem; }
+
+    .fade-up { animation: fadeUp 0.55s ease both; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes pulseSoft { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+    .pulse-soft { animation: pulseSoft 2.2s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .fade-up, .pulse-soft { animation: none; }
+      .banner-track, .jb-toast { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="sticky top-0 z-50 border-b border-sky-400/[0.08] bg-[#030817]/85 backdrop-blur-2xl">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-2 py-3 lg:h-16 lg:flex-nowrap lg:py-0">
+        <a href="./" data-nav="home" class="order-1 inline-flex shrink-0 items-center gap-2.5 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/70">
+          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 via-sky-400 to-cyan-300 text-slate-950 shadow-[0_10px_30px_-10px_rgba(56,189,248,0.95)]">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 3h12l4 6-10 12L2 9l4-6Z"></path>
+              <path d="M2 9h20M9 3l3 6 3-6M12 21 9 9M12 21l3-12"></path>
+            </svg>
+          </span>
+          <span class="leading-tight">
+            <span class="block text-sm font-extrabold tracking-tight text-white">Kedai Wapi</span>
+            <span class="block text-[10px] font-semibold uppercase tracking-[0.18em] text-sky-300/70">Top Up &amp; Servis Digital</span>
+          </span>
+        </a>
+
+        <nav class="order-2 ml-auto hidden items-center gap-0.5 lg:flex" aria-label="Navigasi utama">
+          <a href="./" data-nav="home" class="nav-pill is-active">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2h-4v-6H9v6H5a2 2 0 0 1-2-2v-9Z"></path></svg>
+            Utama
+          </a>
+          <a href="#servis" data-nav="services" class="nav-pill">Servis</a>
+          <a href="#track" data-nav="track" class="nav-pill">
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path></svg>
+            Track Order
+          </a>
+          <a href="#faq" data-nav="faq" class="nav-pill">FAQ</a>
+        </nav>
+
+        <div class="order-3 ml-auto flex items-center gap-2 lg:order-4 lg:ml-0">
+          <a id="headerAdmin" href="./admin.html" aria-label="Buka Admin Panel" title="Admin Panel" class="inline-flex items-center gap-1.5 rounded-xl border border-sky-400/20 bg-sky-400/[0.06] px-2.5 py-2 text-xs font-bold text-sky-200 transition hover:bg-sky-400/15 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/70">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.4 3.4 8.3 8 9 4.6-.7 8-4.6 8-9V6l-8-3Z"></path><path d="M9.5 12.5 11 14l3.5-3.5"></path></svg>
+            <span class="hidden sm:inline">Admin</span>
+          </a>
+          <a id="headerCs" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-xl border border-emerald-400/25 bg-emerald-400/10 px-3 py-2 text-xs font-bold text-emerald-200 transition hover:bg-emerald-400/20 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300/70">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.2A8.4 8.4 0 1 1 21 11.5Z"></path></svg>
+            <span class="hidden sm:inline">WhatsApp CS</span>
+            <span class="sm:hidden">CS</span>
+          </a>
+        </div>
+
+        <div class="order-4 relative w-full lg:order-3 lg:ml-auto lg:w-64 xl:w-80">
+          <label for="globalSearch" class="sr-only">Cari servis atau produk</label>
+          <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path></svg>
+          <input id="globalSearch" type="search" autocomplete="off" placeholder="Cari servis atau produk..." class="w-full rounded-2xl border border-sky-400/15 bg-white/[0.04] py-2.5 pl-10 pr-3 text-xs text-white outline-none transition placeholder:text-slate-500 focus:border-sky-400/60 focus:bg-white/[0.06] focus:ring-4 focus:ring-sky-400/10">
+        </div>
+
+        <nav class="no-scrollbar order-5 flex w-full items-center gap-1 overflow-x-auto pb-0.5 lg:hidden" aria-label="Navigasi mudah alih">
+          <a href="./" data-nav="home" class="nav-pill is-active">Utama</a>
+          <a href="#servis" data-nav="services" class="nav-pill">Servis</a>
+          <a href="#track" data-nav="track" class="nav-pill">Track Order</a>
+          <a href="#faq" data-nav="faq" class="nav-pill">FAQ</a>
+          <a href="./admin.html" class="nav-pill ml-auto">Admin</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HOME VIEW ============ -->
+    <section id="viewHome">
+      <div class="mx-auto max-w-7xl px-4 pt-8 sm:px-6 lg:pt-12">
+        <div class="grid gap-8 lg:grid-cols-12 lg:items-center">
+          <div class="fade-up lg:col-span-6 xl:col-span-6">
+            <div class="inline-flex items-center gap-2 rounded-full border border-sky-400/25 bg-sky-400/[0.08] px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.18em] text-sky-300">
+              <span class="relative flex h-2 w-2" aria-hidden="true">
+                <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-sky-400 opacity-60"></span>
+                <span class="relative inline-flex h-2 w-2 rounded-full bg-sky-400"></span>
+              </span>
+              Top Up, Akaun &amp; Produk Digital
+            </div>
+            <h1 class="mt-5 text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-5xl xl:text-[3.6rem]">
+              Top up pantas.<br>
+              <span class="gradient-text">Harga telus.</span><br>
+              Status jelas.
+            </h1>
+            <p class="mt-4 max-w-xl text-sm leading-relaxed text-slate-400 sm:text-base">
+              Pilih servis, lengkapkan detail, dan hantar order terus ke WhatsApp kami. Setiap order mendapat ID unik untuk semakan status bila-bila masa.
+            </p>
+
+            <form id="heroSearchForm" class="mt-6 flex max-w-xl items-center gap-2 rounded-2xl border border-sky-400/20 bg-white/[0.05] p-1.5 shadow-[0_24px_60px_-36px_rgba(37,99,235,0.9)] backdrop-blur-xl" novalidate>
+              <svg class="ml-2.5 h-4 w-4 shrink-0 text-sky-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path></svg>
+              <label for="heroSearchInput" class="sr-only">Cari servis atau produk</label>
+              <input id="heroSearchInput" type="search" autocomplete="off" placeholder="Cari Diamond MLBB, Robux, Netflix..." class="min-w-0 flex-1 bg-transparent px-1 py-2.5 text-sm text-white outline-none placeholder:text-slate-500">
+              <button id="heroSearchBtn" type="submit" class="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-gradient-to-r from-blue-500 to-sky-400 px-4 py-2.5 text-xs font-extrabold text-slate-950 transition hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/70">
+                Cari
+              </button>
+            </form>
+
+            <div class="mt-5 flex flex-wrap items-center gap-2 text-[11px] font-medium text-slate-400">
+              <span id="heroCategoryCount" class="rounded-full border border-sky-400/15 bg-sky-400/[0.05] px-3 py-1.5">5 kategori servis</span>
+              <span class="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5">Track ID #WP-XXXX</span>
+              <span class="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5">TNG &amp; Maybank MAE QR</span>
+            </div>
+
+            <div class="mt-6">
+              <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500">Servis tersedia</p>
+              <div id="heroServiceList" class="mt-2.5 flex flex-wrap gap-2"></div>
+            </div>
+          </div>
+
+          <div class="fade-up lg:col-span-6">
+            <div class="glass-strong relative overflow-hidden rounded-3xl p-2.5 sm:p-3">
+              <div class="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-blue-500/25 blur-3xl" aria-hidden="true"></div>
+              <div class="banner-viewport relative">
+                <div id="bannerTrack" class="banner-track">
+                  <div class="banner-slide">
+                    <div class="relative flex min-h-[270px] flex-col justify-between overflow-hidden rounded-[1.25rem] bg-gradient-to-br from-blue-700 via-blue-600 to-sky-500 p-6 sm:min-h-[310px] sm:p-7">
+                      <div class="pointer-events-none absolute -right-10 -top-10 h-48 w-48 rounded-full bg-white/15 blur-2xl" aria-hidden="true"></div>
+                      <div class="pointer-events-none absolute -bottom-16 -left-10 h-52 w-52 rounded-full bg-cyan-300/20 blur-3xl" aria-hidden="true"></div>
+                      <div class="relative">
+                        <span class="inline-flex items-center rounded-full bg-slate-950/30 px-3 py-1 text-[10px] font-extrabold uppercase tracking-[0.18em] text-sky-100">Pakej Pilihan</span>
+                        <h2 class="mt-3 max-w-sm text-2xl font-extrabold leading-tight tracking-tight text-white sm:text-3xl">Top up &amp; servis digital dalam satu tempat.</h2>
+                        <p class="mt-2 max-w-sm text-xs leading-relaxed text-sky-100/90 sm:text-sm">Harga dipaparkan terus di katalog. Pilih pakej, isi detail, dan teruskan ke WhatsApp.</p>
+                      </div>
+                      <div class="relative mt-5 flex flex-wrap items-center gap-2">
+                        <button type="button" data-nav="services" class="inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2.5 text-xs font-extrabold text-blue-700 shadow-lg transition hover:bg-sky-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/80">
+                          Lihat Servis
+                          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+                        </button>
+                        <button type="button" data-info="howto" class="inline-flex items-center rounded-xl border border-white/30 bg-white/10 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70">Cara Order</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="banner-slide">
+                    <div class="relative flex min-h-[270px] flex-col justify-between overflow-hidden rounded-[1.25rem] bg-gradient-to-br from-slate-950 via-blue-950 to-blue-800 p-6 sm:min-h-[310px] sm:p-7">
+                      <div class="pointer-events-none absolute -right-12 top-1/2 h-56 w-56 -translate-y-1/2 rounded-full bg-sky-500/25 blur-3xl" aria-hidden="true"></div>
+                      <div class="pointer-events-none absolute -bottom-16 left-1/3 h-44 w-44 rounded-full bg-blue-500/25 blur-3xl" aria-hidden="true"></div>
+                      <div class="relative">
+                        <span class="inline-flex items-center rounded-full border border-sky-400/30 bg-sky-400/10 px-3 py-1 text-[10px] font-extrabold uppercase tracking-[0.18em] text-sky-200">Track Order</span>
+                        <h2 class="mt-3 max-w-sm text-2xl font-extrabold leading-tight tracking-tight text-white sm:text-3xl">Semak status order bila-bila masa.</h2>
+                        <p class="mt-2 max-w-sm text-xs leading-relaxed text-sky-100/80 sm:text-sm">Guna ID unik <span class="font-mono font-semibold text-white">#WP-XXXX</span> untuk lihat status terkini: Menunggu, Dalam Proses atau Siap.</p>
+                      </div>
+                      <div class="relative mt-5 flex flex-wrap items-center gap-2">
+                        <button type="button" data-nav="track" class="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-sky-400 to-cyan-300 px-4 py-2.5 text-xs font-extrabold text-slate-950 shadow-lg transition hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-200/80">
+                          Track Sekarang
+                          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="banner-slide">
+                    <div class="relative flex min-h-[270px] flex-col justify-between overflow-hidden rounded-[1.25rem] bg-gradient-to-br from-blue-950 via-indigo-900 to-blue-600 p-6 sm:min-h-[310px] sm:p-7">
+                      <div class="pointer-events-none absolute -left-12 -top-12 h-48 w-48 rounded-full bg-indigo-400/25 blur-3xl" aria-hidden="true"></div>
+                      <div class="pointer-events-none absolute -bottom-20 right-0 h-56 w-56 rounded-full bg-sky-400/25 blur-3xl" aria-hidden="true"></div>
+                      <div class="relative">
+                        <span class="inline-flex items-center rounded-full bg-white/10 px-3 py-1 text-[10px] font-extrabold uppercase tracking-[0.18em] text-blue-100">Bayaran Mudah</span>
+                        <h2 class="mt-3 max-w-sm text-2xl font-extrabold leading-tight tracking-tight text-white sm:text-3xl">Bayar manual, pengesahan melalui WhatsApp.</h2>
+                        <p class="mt-2 max-w-sm text-xs leading-relaxed text-blue-100/85 sm:text-sm">Pilih Touch 'n Go eWallet atau Maybank MAE QR. Admin akan berikan butiran bayaran dan mengesahkan order anda.</p>
+                      </div>
+                      <div class="relative mt-5 flex flex-wrap items-center gap-2">
+                        <button type="button" data-nav="services" class="inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2.5 text-xs font-extrabold text-blue-700 shadow-lg transition hover:bg-blue-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/80">
+                          Mula Order
+                          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between px-2.5 pb-1 pt-3">
+                <div id="bannerDots" class="flex items-center gap-1.5"></div>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" id="bannerPrev" aria-label="Banner sebelum" class="flex h-8 w-8 items-center justify-center rounded-full border border-sky-400/20 bg-white/[0.04] text-slate-300 transition hover:bg-sky-400/15 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/70">
+                    <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"></path></svg>
+                  </button>
+                  <button type="button" id="bannerNext" aria-label="Banner seterusnya" class="flex h-8 w-8 items-center justify-center rounded-full border border-sky-400/20 bg-white/[0.04] text-slate-300 transition hover:bg-sky-400/15 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/70">
+                    <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Popular services -->
+        <section class="mt-14 sm:mt-16" aria-labelledby="popularTitle">
+          <div class="flex items-end justify-between gap-4">
+            <div>
+              <p class="eyebrow">Paling Dicari</p>
+              <h2 id="popularTitle" class="mt-2 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">Servis Popular</h2>
+              <p class="mt-1.5 text-xs leading-relaxed text-slate-400 sm:text-sm">Kategori paling kerap dipilih pembeli. Klik untuk terus buka halaman order.</p>
+            </div>
+          </div>
+          <div id="popularGrid" class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"></div>
+        </section>
+
+        <!-- All services -->
+        <section id="servis" class="mt-14 scroll-mt-28 sm:mt-20" aria-labelledby="servicesTitle">
+          <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p class="eyebrow">Katalog</p>
+              <h2 id="servicesTitle" class="mt-2 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">Semua Servis</h2>
+              <p class="mt-1.5 text-xs leading-relaxed text-slate-400 sm:text-sm">Tapis mengikut kategori atau cari nama produk. Harga dikemas kini terus daripada katalog admin.</p>
+            </div>
+            <span id="servicesCount" class="shrink-0 rounded-full border border-sky-400/15 bg-sky-400/[0.05] px-3 py-1.5 text-[10px] font-bold text-sky-200"></span>
+          </div>
+          <div id="filterChips" class="no-scrollbar mt-5 flex items-center gap-2 overflow-x-auto pb-1" role="tablist" aria-label="Tapis kategori"></div>
+          <div id="serviceGrid" class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4"></div>
+          <div id="serviceEmpty" class="mt-5 hidden rounded-3xl border border-dashed border-sky-400/20 bg-white/[0.02] px-5 py-10 text-center">
+            <p class="text-sm font-bold text-slate-200">Tiada servis sepadan dijumpai</p>
+            <p class="mx-auto mt-1.5 max-w-sm text-xs leading-relaxed text-slate-500">Cuba kata kunci lain atau pilih kategori berbeza. Semua kategori juga boleh dilihat melalui bahagian Servis Popular.</p>
+          </div>
+          <div class="mt-6 flex justify-center">
+            <button type="button" id="showMoreBtn" class="hidden items-center gap-1.5 rounded-2xl border border-sky-400/25 bg-sky-400/10 px-5 py-3 text-xs font-extrabold text-sky-200 transition hover:bg-sky-400/20 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/70">
+              Lihat Semua Servis
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+          </div>
+        </section>
+
+        <!-- Why choose us -->
+        <section class="mt-14 sm:mt-20" aria-labelledby="whyTitle">
+          <div class="text-center">
+            <p class="eyebrow">Kenapa Kedai Wapi</p>
+            <h2 id="whyTitle" class="mt-2 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">Order tenang, status sentiasa jelas</h2>
+          </div>
+          <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="glass rounded-3xl p-5">
+              <span class="flex h-11 w-11 items-center justify-center rounded-2xl border border-sky-400/25 bg-sky-400/10 text-sky-300" aria-hidden="true">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"></path></svg>
+              </span>
+              <h3 class="mt-4 text-sm font-bold text-white">Proses Pantas</h3>
+              <p class="mt-1.5 text-xs leading-relaxed text-slate-400">Order dihantar terus ke WhatsApp admin untuk diproses tanpa borang yang rumit.</p>
+            </div>
+            <div class="glass rounded-3xl p-5">
+              <span class="flex h-11 w-11 items-center justify-center rounded-2xl border border-blue-400/25 bg-blue-400/10 text-blue-300" aria-hidden="true">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 6.5c0-2-2.2-3-5-3s-4.5 1.2-4.5 3 1.8 2.5 4.5 3 5 1.2 5 3.3-2 3.2-5 3.2-5.5-1.2-5.5-3.3"></path></svg>
+              </span>
+              <h3 class="mt-4 text-sm font-bold text-white">Harga Telus</h3>
+              <p class="mt-1.5 text-xs leading-relaxed text-slate-400">Semua pakej dan harga dipaparkan di katalog. Tiada caj tersembunyi.</p>
+            </div>
+            <div class="glass rounded-3xl p-5">
+              <span class="flex h-11 w-11 items-center justify-center rounded-2xl border border-cyan-400/25 bg-cyan-400/10 text-cyan-300" aria-hidden="true">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path><path d="M8.5 11h5M11 8.5v5"></path></svg>
+              </span>
+              <h3 class="mt-4 text-sm font-bold text-white">Track Order Langsung</h3>
+              <p class="mt-1.5 text-xs leading-relaxed text-slate-400">Simpan ID order anda dan semak status terkini bila-bila masa.</p>
+            </div>
+            <div class="glass rounded-3xl p-5">
+              <span class="flex h-11 w-11 items-center justify-center rounded-2xl border border-emerald-400/25 bg-emerald-400/10 text-emerald-300" aria-hidden="true">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.2A8.4 8.4 0 1 1 21 11.5Z"></path></svg>
+              </span>
+              <h3 class="mt-4 text-sm font-bold text-white">Support WhatsApp</h3>
+              <p class="mt-1.5 text-xs leading-relaxed text-slate-400">Hubungi admin terus melalui WhatsApp untuk sebarang pertanyaan.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- How to order -->
+        <section class="mt-14 sm:mt-20" aria-labelledby="howTitle">
+          <div class="glass-strong overflow-hidden rounded-3xl p-5 sm:p-8">
+            <div class="max-w-2xl">
+              <p class="eyebrow">Cara Order</p>
+              <h2 id="howTitle" class="mt-2 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">Empat langkah mudah</h2>
+            </div>
+            <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <div class="rounded-2xl border border-sky-400/15 bg-white/[0.03] p-4">
+                <span class="font-mono text-xs font-extrabold text-sky-300">01</span>
+                <h3 class="mt-2 text-sm font-bold text-white">Pilih servis</h3>
+                <p class="mt-1.5 text-xs leading-relaxed text-slate-400">Pilih kategori atau produk yang anda mahu daripada katalog.</p>
+              </div>
+              <div class="rounded-2xl border border-sky-400/15 bg-white/[0.03] p-4">
+                <span class="font-mono text-xs font-extrabold text-sky-300">02</span>
+                <h3 class="mt-2 text-sm font-bold text-white">Pilih pakej &amp; isi detail</h3>
+                <p class="mt-1.5 text-xs leading-relaxed text-slate-400">Tentukan pakej, isi maklumat yang diperlukan dan maklumat pembeli.</p>
+              </div>
+              <div class="rounded-2xl border border-sky-400/15 bg-white/[0.03] p-4">
+                <span class="font-mono text-xs font-extrabold text-sky-300">03</span>
+                <h3 class="mt-2 text-sm font-bold text-white">Pilih bayaran &amp; hantar</h3>
+                <p class="mt-1.5 text-xs leading-relaxed text-slate-400">Pilih TNG atau Maybank MAE QR, kemudian hantar order ke WhatsApp admin.</p>
+              </div>
+              <div class="rounded-2xl border border-sky-400/15 bg-white/[0.03] p-4">
+                <span class="font-mono text-xs font-extrabold text-sky-300">04</span>
+                <h3 class="mt-2 text-sm font-bold text-white">Bayar &amp; track status</h3>
+                <p class="mt-1.5 text-xs leading-relaxed text-slate-400">Admin sahkan bayaran dan proses order. Status boleh disemak melalui Track Order.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- FAQ -->
+        <section id="faq" class="mt-14 scroll-mt-28 sm:mt-20" aria-labelledby="faqTitle">
+          <div class="text-center">
+            <p class="eyebrow">Soalan Lazim</p>
+            <h2 id="faqTitle" class="mt-2 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">Ada pertanyaan?</h2>
+          </div>
+          <div class="mx-auto mt-6 max-w-3xl space-y-3">
+            <details class="faq-item glass rounded-2xl px-4 py-3.5 sm:px-5">
+              <summary class="flex items-center justify-between gap-3 text-sm font-bold text-white">Bagaimana cara membuat order?
+                <svg class="faq-chevron h-4 w-4 shrink-0 text-sky-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+              </summary>
+              <p class="mt-2.5 text-xs leading-relaxed text-slate-400">Pilih servis atau produk di halaman utama, lengkapkan borang order, pilih kaedah bayaran dan klik Hantar Order via WhatsApp. Order akan disimpan dengan ID unik sebelum diteruskan ke WhatsApp admin.</p>
+            </details>
+            <details class="faq-item glass rounded-2xl px-4 py-3.5 sm:px-5">
+              <summary class="flex items-center justify-between gap-3 text-sm font-bold text-white">Kaedah bayaran apa yang diterima?
+                <svg class="faq-chevron h-4 w-4 shrink-0 text-sky-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+              </summary>
+              <p class="mt-2.5 text-xs leading-relaxed text-slate-400">Kami menerima Touch 'n Go eWallet dan Maybank MAE QR. Butiran pembayaran akan diberikan melalui WhatsApp selepas order dibuat. Sila simpan resit bayaran untuk rujukan.</p>
+            </details>
+            <details class="faq-item glass rounded-2xl px-4 py-3.5 sm:px-5">
+              <summary class="flex items-center justify-between gap-3 text-sm font-bold text-white">Berapa lama proses order?
+                <svg class="faq-chevron h-4 w-4 shrink-0 text-sky-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+              </summary>
+              <p class="mt-2.5 text-xs leading-relaxed text-slate-400">Masa proses bergantung pada kategori. Anggaran masa dipaparkan pada halaman setiap servis. Waktu puncak mungkin mengambil masa lebih lama; admin akan maklumkan melalui WhatsApp.</p>
+            </details>
+            <details class="faq-item glass rounded-2xl px-4 py-3.5 sm:px-5">
+              <summary class="flex items-center justify-between gap-3 text-sm font-bold text-white">Bagaimana nak semak status order?
+                <svg class="faq-chevron h-4 w-4 shrink-0 text-sky-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+              </summary>
+              <p class="mt-2.5 text-xs leading-relaxed text-slate-400">Buka halaman Track Order dan masukkan ID order seperti #WP-1234. Status akan dipaparkan: Menunggu, Dalam Proses atau Siap.</p>
+            </details>
+            <details class="faq-item glass rounded-2xl px-4 py-3.5 sm:px-5">
+              <summary class="flex items-center justify-between gap-3 text-sm font-bold text-white">Perlu bantuan atau ada masalah order?
+                <svg class="faq-chevron h-4 w-4 shrink-0 text-sky-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+              </summary>
+              <p class="mt-2.5 text-xs leading-relaxed text-slate-400">Hubungi admin melalui butang WhatsApp CS. Sertakan ID order anda supaya admin boleh semak dengan lebih cepat.</p>
+            </details>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ============ ORDER VIEW ============ -->
+    <section id="viewOrder" class="hidden">
+      <div class="mx-auto max-w-7xl px-4 pb-16 pt-6 sm:px-6 sm:pt-8">
+        <button type="button" id="orderBackBtn" class="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2 text-xs font-bold text-slate-200 transition hover:border-sky-400/30 hover:bg-sky-400/10 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/70">
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+          Kembali ke Utama
+        </button>
+
+        <div class="glass-strong relative mt-4 overflow-hidden rounded-3xl p-4 sm:p-6">
+          <div class="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full bg-blue-600/25 blur-3xl" aria-hidden="true"></div>
+          <div class="relative flex flex-col gap-4 sm:flex-row sm:items-center">
+            <div id="orderHeroMedia" class="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-sky-400/20 bg-sky-400/10 text-3xl"></div>
+            <div class="min-w-0 flex-1">
+              <p class="eyebrow">Halaman Order</p>
+              <h1 id="orderHeroTitle" class="mt-1.5 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">Pilih servis</h1>
+              <p id="orderHeroHint" class="mt-1 text-xs font-semibold text-sky-200/90"></p>
+              <p id="orderHeroDesc" class="mt-2 max-w-2xl whitespace-pre-line text-xs leading-relaxed text-slate-400"></p>
+            </div>
+            <div id="orderHeroMeta" class="flex shrink-0 flex-wrap gap-2"></div>
+          </div>
+          <div class="relative mt-4 flex flex-wrap items-center gap-2 border-t border-sky-400/10 pt-4 text-[11px] font-semibold text-slate-400">
+            <span class="rounded-full border border-sky-400/20 bg-sky-400/10 px-2.5 py-1 text-sky-200">1. Pilih pakej &amp; isi detail</span>
+            <svg class="h-3 w-3 text-slate-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg>
+            <span class="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1">2. Pilih bayaran</span>
+            <svg class="h-3 w-3 text-slate-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg>
+            <span class="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1">3. Hantar ke WhatsApp</span>
+          </div>
+        </div>
+
+        <div class="mt-5 grid gap-6 lg:grid-cols-12 lg:items-start">
+          <div class="space-y-5 lg:col-span-7">
+            <div id="successBanner" class="hidden rounded-3xl border border-emerald-400/25 bg-emerald-400/[0.07] p-4 sm:p-5" role="status" aria-live="polite">
+              <div class="flex items-start gap-3">
+                <span class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl border border-emerald-400/25 bg-emerald-400/10 text-emerald-300" aria-hidden="true">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m5 12 4 4L19 6"></path>
+                  </svg>
+                </span>
+                <div class="min-w-0 flex-1">
+                  <p class="text-sm font-bold text-emerald-200">Order berjaya disimpan!</p>
+                  <p id="successText" class="mt-1 text-xs leading-relaxed text-slate-300 sm:text-sm"></p>
+                  <div class="mt-3 flex flex-wrap gap-2">
+                    <a id="waFallback" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-xl border border-emerald-400/30 bg-emerald-400/15 px-3 py-2 text-[11px] font-bold text-emerald-200 transition hover:bg-emerald-400/25 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300/70">
+                      <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.2A8.4 8.4 0 1 1 21 11.5Z"></path>
+                      </svg>
+                      Buka WhatsApp
+                    </a>
+                    <button type="button" id="successTrackBtn" class="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-[11px] font-semibold text-slate-200 transition hover:bg-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/70">
+                      Track Order
+                    </button>
+                    <button type="button" id="successDismiss" class="inline-flex items-center rounded-xl px-3 py-2 text-[11px] font-semibold text-slate-400 transition hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/70">
+                      Tutup
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <form id="orderForm" class="glass-strong rounded-3xl p-4 sm:p-6 lg:p-7" autocomplete="off">
+              <div id="noServiceNotice" class="hidden rounded-2xl border border-amber-400/25 bg-amber-400/[0.07] p-4 text-sm leading-relaxed text-amber-200" role="status">
+                <p class="font-bold">Semua kategori sedang ditutup buat masa ini.</p>
+                <p class="mt-1 text-xs text-amber-200/80">Sila cuba lagi kemudian atau hubungi admin melalui WhatsApp.</p>
+              </div>
+
+              <fieldset id="orderFieldset" class="m-0 min-w-0 space-y-7 border-0 p-0">
+                <div>
+                  <div class="flex items-start justify-between gap-3">
+                    <div>
+                      <p class="eyebrow">01 &middot; Kategori</p>
+                      <h2 class="mt-1.5 text-lg font-bold tracking-tight text-white">Tukar servis</h2>
+                    </div>
+                    <span class="hidden rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 text-[10px] font-semibold text-slate-400 sm:inline-flex">Harga dalam RM</span>
+                  </div>
+                  <p class="mt-1.5 text-xs leading-relaxed text-slate-400">Pilih kategori untuk paparkan medan yang berkaitan.</p>
+                  <div id="categoryGrid" class="mt-4 grid grid-cols-2 gap-3" role="tablist" aria-label="Kategori servis"></div>
+                </div>
+
+                <div class="border-t border-white/5 pt-7">
+                  <p class="eyebrow">02 &middot; Pakej</p>
+                  <h2 class="mt-1.5 text-lg font-bold tracking-tight text-white">Pilih produk</h2>
+                  <p class="mt-1.5 text-xs leading-relaxed text-slate-400">Pilih produk daripada katalog. Nama dan harga akan diisi automatik.</p>
+                  <div id="productCardsWrap" class="mt-4 hidden">
+                    <p class="field-label">Pilih produk dari katalog</p>
+                    <div id="productCards" class="grid grid-cols-2 gap-3 sm:grid-cols-3"></div>
+                  </div>
+                  <div class="mt-4">
+                    <label for="presetSelect" class="field-label">Senarai produk katalog</label>
+                    <select id="presetSelect" class="field"></select>
+                    <p class="mt-1.5 text-[11px] leading-relaxed text-slate-500">Pilih kad atau senarai di atas. Nama dan harga ditetapkan oleh katalog dan tidak boleh diedit secara manual.</p>
+                  </div>
+                  <div class="mt-4 grid gap-3 sm:grid-cols-2">
+                    <div>
+                      <label for="itemNameInput" class="field-label">Nama Produk <span class="text-sky-300">*</span></label>
+                      <input id="itemNameInput" name="itemName" type="text" required minlength="2" maxlength="80" placeholder="Pilih produk dari katalog" readonly aria-readonly="true" class="field cursor-default">
+                    </div>
+                    <div>
+                      <label for="itemPriceInput" class="field-label"><span id="priceLabelText">Harga (RM)</span> <span class="text-sky-300">*</span></label>
+                      <input id="itemPriceInput" name="itemPrice" type="number" required min="0.01" max="100000" step="0.01" inputmode="decimal" placeholder="&mdash;" readonly aria-readonly="true" class="field cursor-default">
+                    </div>
+                  </div>
+                </div>
+
+                <div class="border-t border-white/5 pt-7">
+                  <p class="eyebrow">03 &middot; Detail</p>
+                  <h2 id="dynamicTitle" class="mt-1.5 text-lg font-bold tracking-tight text-white">Detail servis</h2>
+                  <p id="dynamicHint" class="mt-1.5 text-xs leading-relaxed text-slate-400"></p>
+                  <div id="dynamicCategoryDesc" class="mt-3 hidden items-start gap-3 rounded-2xl border border-sky-400/20 bg-sky-400/[0.06] p-3.5">
+                    <img id="dynamicCategoryImage" alt="" class="hidden h-12 w-12 shrink-0 rounded-xl border border-white/10 bg-white/5 object-cover">
+                    <div class="min-w-0 flex-1">
+                      <p id="dynamicCategoryDescTitle" class="text-[10px] font-bold uppercase tracking-[0.16em] text-sky-300">Maklumat &amp; Masa Proses</p>
+                      <p id="dynamicCategoryDescText" class="mt-1 whitespace-pre-line text-xs leading-relaxed text-slate-200"></p>
+                    </div>
+                  </div>
+                  <div id="dynamicFields" class="mt-4 grid gap-3 sm:grid-cols-2"></div>
+                </div>
+
+                <div class="border-t border-white/5 pt-7">
+                  <p class="eyebrow">04 &middot; Pembeli</p>
+                  <h2 class="mt-1.5 text-lg font-bold tracking-tight text-white">Maklumat pembeli</h2>
+                  <p class="mt-1.5 text-xs leading-relaxed text-slate-400">Admin akan menghubungi anda melalui WhatsApp untuk pengesahan.</p>
+                  <div class="mt-4 grid gap-3 sm:grid-cols-2">
+                    <div>
+                      <label for="buyerNameInput" class="field-label">Nama Pembeli <span class="text-sky-300">*</span></label>
+                      <input id="buyerNameInput" name="buyerName" type="text" required minlength="2" maxlength="60" placeholder="Contoh: Ahmad" autocomplete="name" class="field">
+                    </div>
+                    <div>
+                      <label for="buyerWaInput" class="field-label">No. WhatsApp <span class="text-sky-300">*</span></label>
+                      <input id="buyerWaInput" name="buyerWa" type="tel" required maxlength="16" inputmode="tel" placeholder="Contoh: 0123456789" autocomplete="tel" class="field">
+                    </div>
+                  </div>
+                  <p class="mt-2 text-[11px] leading-relaxed text-slate-500">Nombor akan diformat ke format <span class="font-mono text-slate-400">60...</span> secara automatik.</p>
+                </div>
+
+                <div class="border-t border-white/5 pt-7">
+                  <p class="eyebrow">05 &middot; Bayaran</p>
+                  <h2 class="mt-1.5 text-lg font-bold tracking-tight text-white">Kaedah bayaran</h2>
+                  <p class="mt-1.5 text-xs leading-relaxed text-slate-400">Pilih satu kaedah. Butiran pembayaran akan diberikan melalui WhatsApp.</p>
+                  <div class="mt-4 grid gap-3 sm:grid-cols-2">
+                    <label class="relative flex cursor-pointer items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-4 transition hover:border-white/20 has-[:checked]:border-sky-400/60 has-[:checked]:bg-sky-400/[0.08]">
+                      <input type="radio" name="payment" value="TNG" class="peer sr-only" checked>
+                      <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/5 text-transparent transition peer-checked:border-sky-400 peer-checked:bg-sky-400 peer-checked:text-slate-950 peer-focus-visible:ring-2 peer-focus-visible:ring-sky-300/70 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-[#0a1024]" aria-hidden="true">
+                        <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="m5 12 4 4L19 6"></path>
+                        </svg>
+                      </span>
+                      <span class="min-w-0">
+                        <span class="block text-sm font-bold text-white">Touch 'n Go eWallet</span>
+                        <span class="mt-0.5 block text-[11px] leading-relaxed text-slate-400">Pindahan terus ke akaun TNG penjual.</span>
+                      </span>
+                      <span class="ml-auto hidden shrink-0 rounded-lg bg-sky-400/15 px-2 py-1 text-[10px] font-extrabold uppercase tracking-wider text-sky-300 peer-checked:inline-flex">TNG</span>
+                    </label>
+                    <label class="relative flex cursor-pointer items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-4 transition hover:border-white/20 has-[:checked]:border-sky-400/60 has-[:checked]:bg-sky-400/[0.08]">
+                      <input type="radio" name="payment" value="MAE" class="peer sr-only">
+                      <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/5 text-transparent transition peer-checked:border-sky-400 peer-checked:bg-sky-400 peer-checked:text-slate-950 peer-focus-visible:ring-2 peer-focus-visible:ring-sky-300/70 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-[#0a1024]" aria-hidden="true">
+                        <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="m5 12 4 4L19 6"></path>
+                        </svg>
+                      </span>
+                      <span class="min-w-0">
+                        <span class="block text-sm font-bold text-white">Maybank MAE QR</span>
+                        <span class="mt-0.5 block text-[11px] leading-relaxed text-slate-400">Imbas QR MAE yang dihantar melalui WhatsApp.</span>
+                      </span>
+                      <span class="ml-auto hidden shrink-0 rounded-lg bg-sky-400/15 px-2 py-1 text-[10px] font-extrabold uppercase tracking-wider text-sky-300 peer-checked:inline-flex">QR</span>
+                    </label>
+                  </div>
+                  <div id="paymentNote" class="mt-3 rounded-2xl border border-white/5 bg-white/[0.02] px-4 py-3 text-xs leading-relaxed text-slate-400" aria-live="polite"></div>
+                </div>
+
+                <div class="border-t border-white/5 pt-7">
+                  <div id="formError" class="mb-4 hidden rounded-2xl border border-rose-400/25 bg-rose-400/10 px-4 py-3 text-sm leading-relaxed text-rose-200" role="alert"></div>
+                  <button id="submitBtn" type="submit" class="glow-blue group flex w-full items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-blue-500 via-sky-400 to-cyan-300 px-5 py-4 text-sm font-extrabold text-slate-950 transition hover:brightness-110 active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#030817] disabled:cursor-not-allowed disabled:opacity-60">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.2A8.4 8.4 0 1 1 21 11.5Z"></path>
+                    </svg>
+                    <span id="submitLabel">Hantar Order via WhatsApp</span>
+                    <svg class="h-4 w-4 transition group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M5 12h14M13 6l6 6-6 6"></path>
+                    </svg>
+                  </button>
+                  <p class="mt-3 text-center text-[11px] leading-relaxed text-slate-500">Order disimpan dengan status <span class="font-semibold text-slate-300">Menunggu</span> sebelum dihantar ke WhatsApp.</p>
+                </div>
+              </fieldset>
+            </form>
+          </div>
+
+          <aside class="space-y-5 lg:sticky lg:top-24 lg:col-span-5 lg:self-start">
+            <section class="glass-strong overflow-hidden rounded-3xl" aria-labelledby="summaryTitle">
+              <div class="border-b border-sky-400/10 bg-gradient-to-r from-blue-500/[0.14] via-transparent to-sky-400/[0.08] px-5 py-4">
+                <p class="eyebrow">Ringkasan</p>
+                <h2 id="summaryTitle" class="mt-1.5 text-lg font-bold tracking-tight text-white">Order anda</h2>
+              </div>
+              <div class="space-y-3 p-5">
+                <div id="summaryPreview" class="hidden items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-3">
+                  <span id="summaryPreviewMedia" class="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-[#0b1226] text-slate-500" aria-hidden="true"></span>
+                  <div class="min-w-0">
+                    <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-slate-500">Produk dipilih</p>
+                    <p id="summaryPreviewDesc" class="mt-1 break-words text-xs font-semibold leading-snug text-slate-200"></p>
+                  </div>
+                </div>
+                <div class="flex items-start justify-between gap-3 text-xs">
+                  <span class="shrink-0 text-slate-500">Kategori</span>
+                  <span id="summaryCategory" class="text-right font-semibold text-slate-200">Belum dipilih</span>
+                </div>
+                <div class="flex items-start justify-between gap-3 text-xs">
+                  <span class="shrink-0 text-slate-500">Item</span>
+                  <span id="summaryItem" class="break-words text-right font-semibold text-slate-200">Belum dipilih</span>
+                </div>
+                <div class="flex items-start justify-between gap-3 text-xs">
+                  <span class="shrink-0 text-slate-500">Bayaran</span>
+                  <span id="summaryPayment" class="text-right font-semibold text-slate-200">Touch 'n Go eWallet (TNG)</span>
+                </div>
+                <div class="mt-2 rounded-2xl border border-sky-400/15 bg-black/30 p-4">
+                  <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-slate-500">Jumlah</p>
+                  <p id="summaryPrice" class="mt-1.5 text-3xl font-extrabold tracking-tight text-white">RM 0.00</p>
+                  <p class="mt-1.5 text-[11px] leading-relaxed text-slate-500">Harga akhir akan disahkan oleh admin melalui WhatsApp.</p>
+                </div>
+              </div>
+            </section>
+
+            <section class="glass rounded-3xl p-5">
+              <p class="eyebrow">Perlukan bantuan?</p>
+              <p class="mt-2 text-xs leading-relaxed text-slate-400">Ada soalan tentang pakej atau proses? Admin sedia membantu melalui WhatsApp.</p>
+              <a id="asideCs" href="#" target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-emerald-400/25 bg-emerald-400/10 px-4 py-3 text-xs font-bold text-emerald-200 transition hover:bg-emerald-400/20 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300/70">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.2A8.4 8.4 0 1 1 21 11.5Z"></path></svg>
+                WhatsApp Admin
+              </a>
+              <button type="button" data-info="howto" class="mt-2 inline-flex w-full items-center justify-center rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-2.5 text-xs font-semibold text-slate-300 transition hover:bg-white/[0.07] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/70">Baca Cara Order</button>
+            </section>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TRACK VIEW ============ -->
+    <section id="viewTrack" class="hidden">
+      <div class="mx-auto max-w-3xl px-4 pb-16 pt-6 sm:px-6 sm:pt-8">
+        <button type="button" data-nav="home" class="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2 text-xs font-bold text-slate-200 transition hover:border-sky-400/30 hover:bg-sky-400/10 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/70">
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+          Kembali ke Utama
+        </button>
+
+        <div class="mt-4 text-center">
+          <p class="eyebrow">Track Order</p>
+          <h1 class="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Semak status order</h1>
+          <p class="mx-auto mt-2 max-w-lg text-xs leading-relaxed text-slate-400 sm:text-sm">Masukkan ID order anda untuk lihat status terkini: <span class="font-mono text-slate-300">Menunggu</span> &rarr; <span class="font-mono text-slate-300">Dalam Proses</span> &rarr; <span class="font-mono text-slate-300">Siap</span>.</p>
+        </div>
+
+        <section id="trackerCard" class="glass-strong mt-6 rounded-3xl p-5 sm:p-7" aria-labelledby="trackerTitle">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h2 id="trackerTitle" class="text-lg font-bold tracking-tight text-white">ID Order anda</h2>
+              <p class="mt-1 text-xs text-slate-400">Contoh format: <span class="font-mono text-sky-300">#WP-1234</span></p>
+            </div>
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-sky-400/25 bg-sky-400/10 text-sky-300" aria-hidden="true">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="m20 20-3.2-3.2"></path>
+                <path d="M8.5 11h5M11 8.5v5"></path>
+              </svg>
+            </span>
+          </div>
+          <form id="trackForm" class="mt-4 flex flex-col gap-2 sm:flex-row" novalidate>
+            <label for="trackInput" class="sr-only">ID Order</label>
+            <input id="trackInput" name="trackId" type="text" maxlength="10" placeholder="#WP-1234" autocomplete="off" spellcheck="false" class="field min-w-0 flex-1 font-mono uppercase tracking-wide">
+            <button type="submit" class="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-2xl bg-gradient-to-r from-blue-500 to-sky-400 px-5 py-3 text-xs font-extrabold text-slate-950 transition hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/70">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path></svg>
+              Track Order
+            </button>
+          </form>
+          <div id="trackerResult" class="mt-4" aria-live="polite"></div>
+          <p class="mt-4 rounded-2xl border border-sky-400/15 bg-sky-400/[0.05] px-4 py-3 text-[11px] leading-relaxed text-sky-100/80">ID order diberikan selepas anda menghantar order melalui borang. Simpan ID tersebut untuk semakan status pada bila-bila masa.</p>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-sky-400/[0.08] bg-[#020613]/60">
+    <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+      <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="lg:col-span-1">
+          <a href="./" data-nav="home" class="inline-flex items-center gap-2.5">
+            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 via-sky-400 to-cyan-300 text-slate-950">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9l4-6Z"></path><path d="M2 9h20M9 3l3 6 3-6M12 21 9 9M12 21l3-12"></path></svg>
+            </span>
+            <span class="text-sm font-extrabold tracking-tight text-white">Kedai Wapi</span>
+          </a>
+          <p class="mt-3 max-w-xs text-xs leading-relaxed text-slate-500">Top up, akaun &amp; produk digital. Semua urus niaga disahkan secara manual melalui WhatsApp.</p>
+        </div>
+        <div>
+          <h3 class="text-[11px] font-extrabold uppercase tracking-[0.18em] text-sky-300/80">Servis</h3>
+          <div id="footerServices" class="mt-3 grid gap-2 text-xs text-slate-400"></div>
+        </div>
+        <div>
+          <h3 class="text-[11px] font-extrabold uppercase tracking-[0.18em] text-sky-300/80">Bantuan</h3>
+          <div class="mt-3 grid gap-2 text-xs text-slate-400">
+            <button type="button" data-info="faq" class="text-left transition hover:text-sky-300">Soalan Lazim</button>
+            <button type="button" data-info="howto" class="text-left transition hover:text-sky-300">Cara Order</button>
+            <button type="button" data-info="terms" class="text-left transition hover:text-sky-300">Terma &amp; Syarat</button>
+            <button type="button" data-info="privacy" class="text-left transition hover:text-sky-300">Dasar Privasi</button>
+            <button type="button" data-info="refund" class="text-left transition hover:text-sky-300">Polisi Bayaran Balik</button>
+          </div>
+        </div>
+        <div>
+          <h3 class="text-[11px] font-extrabold uppercase tracking-[0.18em] text-sky-300/80">Hubungi</h3>
+          <div class="mt-3 grid gap-2 text-xs text-slate-400">
+            <a id="footerCs" href="#" target="_blank" rel="noopener noreferrer" class="transition hover:text-emerald-300">WhatsApp CS</a>
+            <button type="button" data-nav="track" class="text-left transition hover:text-sky-300">Track Order</button>
+            <a href="./admin.html" class="transition hover:text-sky-300">Admin Panel</a>
+          </div>
+        </div>
+      </div>
+      <div class="mt-8 flex flex-col items-center justify-between gap-2 border-t border-white/5 pt-5 text-center text-[11px] text-slate-500 sm:flex-row sm:text-left">
+        <p>&copy; 2026 Kedai Wapi. Semua urus niaga disahkan secara manual melalui WhatsApp.</p>
+        <p>Harga &amp; ketersediaan boleh berubah mengikut katalog semasa.</p>
+      </div>
+    </div>
+  </footer>
+
+  <a id="floatCs" href="#" target="_blank" rel="noopener noreferrer" aria-label="Hubungi WhatsApp CS" class="fixed bottom-5 left-4 z-40 flex h-12 w-12 items-center justify-center rounded-2xl border border-emerald-300/30 bg-gradient-to-br from-emerald-500 to-teal-500 text-white shadow-[0_18px_40px_-14px_rgba(16,185,129,0.9)] transition hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300/70">
+    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.2A8.4 8.4 0 1 1 21 11.5Z"></path></svg>
+  </a>
+
+  <!-- Just Bought toast -->
+  <div id="justBoughtToast" class="jb-toast fixed bottom-5 right-4 z-40 w-[290px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border border-sky-400/25 bg-[#071126]/95 shadow-[0_26px_70px_-24px_rgba(37,99,235,0.85)] backdrop-blur-xl" role="status" aria-live="polite">
+    <div class="flex items-center gap-3 p-3">
+      <span class="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-sky-400 text-slate-950" aria-hidden="true">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4H6Z"></path><path d="M3 6h18M16 10a4 4 0 0 1-8 0"></path></svg>
+        <span class="absolute -right-1 -top-1 h-3 w-3 rounded-full border-2 border-[#071126] bg-emerald-400"></span>
+      </span>
+      <div class="min-w-0 flex-1">
+        <p class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-sky-300">Just Bought</p>
+        <p id="justBoughtText" class="mt-0.5 truncate text-xs font-bold text-white"></p>
+        <p class="mt-1 flex items-center gap-1 text-[10px] text-emerald-300/90">
+          <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"></path></svg>
+          Disahkan oleh Kedai Wapi
+        </p>
+      </div>
+    </div>
+    <div class="h-0.5 w-full bg-sky-400/10"><div id="justBoughtBar" class="h-full w-0 bg-gradient-to-r from-blue-500 to-sky-400"></div></div>
+  </div>
+
+  <!-- Info modal -->
+  <div id="infoModal" class="modal-backdrop fixed inset-0 z-[60] hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
+    <div class="glass-strong max-h-[85vh] w-full max-w-lg overflow-hidden rounded-3xl">
+      <div class="flex items-center justify-between gap-3 border-b border-sky-400/10 px-5 py-4">
+        <h2 id="infoModalTitle" class="text-base font-extrabold text-white"></h2>
+        <button type="button" id="infoModalClose" aria-label="Tutup" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-slate-300 transition hover:bg-white/[0.09] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/70">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+        </button>
+      </div>
+      <div id="infoModalBody" class="modal-body max-h-[calc(85vh-4.5rem)] overflow-y-auto px-5 py-4"></div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import { getFirestore, collection, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+    (function () {
+      'use strict';
+
+      var firebaseConfig = {
+        apiKey: "AIzaSyC-FHEt0jEi-7lSw6w2qkJFmu0LdGLxvoM",
+        authDomain: "kedai-wapi.firebaseapp.com",
+        projectId: "kedai-wapi",
+        storageBucket: "kedai-wapi.firebasestorage.app",
+        messagingSenderId: "538029423829",
+        appId: "1:538029423829:web:424137a864846acb0a765c"
+      };
+      var fbApp = initializeApp(firebaseConfig);
+      var db = getFirestore(fbApp);
+
+      var ORDERS_KEY = 'kedai_wapi_orders';
+      var SELLER_WA_KEY = 'kedai_wapi_seller_wa';
+      var DEFAULT_SELLER_WA = '60173046518';
+      var ORDER_STATUSES = ['Menunggu', 'Dalam Proses', 'Siap'];
+
+      var DEFAULT_CATEGORY_ICON = '\uD83D\uDCE6';
+      var CATEGORY_TONES = ['sky', 'emerald', 'violet', 'amber', 'rose'];
+
+      var DEFAULT_CATEGORIES = [
+        { id: 'mlbb', label: 'Diamond MLBB', hint: 'Via ID & Server', description: 'Proses biasa 5\u201315 minit selepas bayaran disahkan. Maksimum 1 jam pada waktu puncak.', icon: '\uD83D\uDC8E', tone: 'sky', order: 0 },
+        { id: 'robux', label: 'Robux', hint: 'Via Username', description: 'Proses 1\u201324 jam bergantung pada kaedah penghantaran.', icon: '\uD83D\uDCB0', tone: 'emerald', order: 1 },
+        { id: 'akun', label: 'Beli Akaun', hint: 'Ready Stock', description: 'Penghantaran akaun biasanya 5\u201330 minit selepas bayaran disahkan.', icon: '\uD83C\uDFAE', tone: 'violet', order: 2 },
+        { id: 'jasa', label: 'Jasa Cari Akaun', hint: 'Ikut Bajet & Spec', description: 'Masa carian bergantung pada bajet dan spesifikasi. Admin akan maklumkan anggaran masa melalui WhatsApp.', icon: '\uD83D\uDD0E', tone: 'amber', order: 3 },
+        { id: 'digital', label: 'Produk Digital', hint: 'Netflix, Spotify & lain-lain', description: 'Proses biasa 5\u201330 minit selepas bayaran disahkan.', icon: '\uD83D\uDED2', tone: 'rose', order: 4 }
+      ];
+
+      var CATEGORY_FIELDS = {
+        mlbb: [
+          { key: 'userId', label: 'User ID MLBB', type: 'text', placeholder: 'Contoh: 123456789', required: true, inputmode: 'numeric', pattern: '[0-9]{5,15}', patternMsg: 'User ID mesti 5-15 digit nombor.', maxlength: 15, span: 1 },
+          { key: 'serverId', label: 'Server ID', type: 'text', placeholder: 'Contoh: 1234', required: true, inputmode: 'numeric', pattern: '[0-9]{3,6}', patternMsg: 'Server ID mesti 3-6 digit nombor.', maxlength: 6, span: 1 },
+          { key: 'nickname', label: 'Nickname (Pilihan)', type: 'text', placeholder: 'Untuk sahkan akaun', required: false, maxlength: 40, span: 2 }
+        ],
+        robux: [
+          { key: 'robloxUsername', label: 'Username Roblox', type: 'text', placeholder: 'Contoh: WapiPlayer_01', required: true, pattern: '[A-Za-z0-9_]{3,25}', patternMsg: 'Username mesti 3-25 aksara: huruf, nombor atau _ sahaja.', maxlength: 25, span: 1 },
+          { key: 'robuxNote', label: 'Nota Tambahan (Pilihan)', type: 'text', placeholder: 'Contoh: Gamepass / Group payout', required: false, maxlength: 80, span: 1 }
+        ],
+        akun: [
+          { key: 'platformAkun', label: 'Platform Akaun', type: 'select', required: true, options: ['Mobile Legends', 'Roblox', 'Lain-lain'], span: 1 },
+          { key: 'loginType', label: 'Login / Binding', type: 'select', required: true, options: ['Moonton / Email', 'Google', 'Facebook', 'Apple', 'TikTok', 'Lain-lain'], span: 1 },
+          { key: 'akunExtra', label: 'Rank / Skin / Nota (Pilihan)', type: 'text', placeholder: 'Contoh: Mythic, 50+ skin', required: false, maxlength: 80, span: 2 }
+        ],
+        jasa: [
+          { key: 'platformJasa', label: 'Platform Dicari', type: 'select', required: true, options: ['Mobile Legends', 'Roblox', 'Lain-lain'], span: 1 },
+          { key: 'rankTarget', label: 'Rank / Tier Sasaran (Pilihan)', type: 'text', placeholder: 'Contoh: Mythic Glory', required: false, maxlength: 40, span: 1 },
+          { key: 'spec', label: 'Spesifikasi Akaun', type: 'textarea', placeholder: 'Contoh: Mythic, sekurang-kurangnya 80 skin, hero marksman lengkap.', required: true, minlength: 5, maxlength: 300, rows: 3, span: 2 }
+        ],
+        digital: [
+          { key: 'digitalAccount', label: 'Email / ID Akaun (Pilihan)', type: 'text', placeholder: 'Contoh: email atau ID akaun anda', required: false, maxlength: 80, span: 1 },
+          { key: 'digitalNote', label: 'Nota Pesanan (Pilihan)', type: 'text', placeholder: 'Contoh: 1 profil, 1 bulan', required: false, maxlength: 120, span: 1 }
+        ]
+      };
+
+      var CUSTOM_CATEGORY_FIELDS = [
+        { key: 'customNote', label: 'Nota Pesanan (Pilihan)', type: 'textarea', placeholder: 'Contoh: keperluan, ID akaun atau maklumat tambahan untuk pesanan anda.', required: false, maxlength: 300, rows: 3, span: 2 }
+      ];
+
+      function getCategoryFields(catId) {
+        return CATEGORY_FIELDS[catId] || CUSTOM_CATEGORY_FIELDS;
+      }
+
+      var TONES = {
+        sky: 'border-sky-400/20 bg-sky-400/10 text-sky-300',
+        emerald: 'border-emerald-400/20 bg-emerald-400/10 text-emerald-300',
+        violet: 'border-violet-400/20 bg-violet-400/10 text-violet-300',
+        amber: 'border-amber-400/20 bg-amber-400/10 text-amber-300',
+        rose: 'border-rose-400/20 bg-rose-400/10 text-rose-300'
+      };
+
+      var PRODUCT_PLACEHOLDER_ICON = '<svg class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"></rect><circle cx="8.5" cy="9.5" r="1.5"></circle><path d="m21 15-4.5-4.5L7 20"></path></svg>';
+      var PRODUCT_PREVIEW_ICON = '<svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"></rect><circle cx="8.5" cy="9.5" r="1.5"></circle><path d="m21 15-4.5-4.5L7 20"></path></svg>';
+      var CHECK_ICON = '<svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"></path></svg>';
+
+      var STATUS_BADGE = {
+        'Menunggu': 'border-amber-400/25 bg-amber-400/10 text-amber-300',
+        'Dalam Proses': 'border-sky-400/25 bg-sky-400/10 text-sky-300',
+        'Siap': 'border-emerald-400/25 bg-emerald-400/10 text-emerald-300'
+      };
+
+      var PAYMENT_LABELS = {
+        TNG: "Touch 'n Go eWallet (TNG)",
+        MAE: 'Maybank MAE QR'
+      };
+
+      var PAYMENT_NOTES = {
+        TNG: "Pindahkan bayaran ke akaun Touch 'n Go eWallet penjual. Butiran pembayaran akan dihantar melalui WhatsApp selepas order dibuat.",
+        MAE: 'QR Maybank MAE akan dihantar melalui WhatsApp selepas order dibuat. Simpan resit bayaran untuk rujukan.'
+      };
+
+      var MONTHS = ['Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun', 'Jul', 'Ogo', 'Sep', 'Okt', 'Nov', 'Dis'];
+
+      function byId(id) {
+        return document.getElementById(id);
+      }
+
+      function esc(value) {
+        return String(value == null ? '' : value)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function pad2(n) {
+        return n < 10 ? '0' + n : String(n);
+      }
+
+      function formatRM(value) {
+        var n = Number(value);
+        if (!isFinite(n)) return 'RM 0.00';
+        return 'RM ' + n.toFixed(2);
+      }
+
+      function formatDate(value) {
+        var d = new Date(value);
+        if (!value || isNaN(d.getTime())) return 'Tarikh tidak diketahui';
+        return pad2(d.getDate()) + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear() + ', ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+      }
+
+      function formatPhoneMY(value) {
+        var digits = String(value == null ? '' : value).replace(/\D/g, '');
+        if (!digits) return '';
+        if (digits.indexOf('00') === 0) digits = digits.slice(2);
+        digits = digits.replace(/^0+/, '');
+        if (!digits) return '';
+        if (digits.indexOf('60') === 0) return digits;
+        return '60' + digits;
+      }
+
+      function normalizeOrderId(raw) {
+        var v = String(raw == null ? '' : raw).trim().toUpperCase().replace(/\s+/g, '');
+        if (!v) return '';
+        if (/^\d{4}$/.test(v)) return 'WP-' + v;
+        var m = v.match(/^#?WP-?(\d{4})$/);
+        if (m) return 'WP-' + m[1];
+        return v.replace(/^#/, '');
+      }
+
+      function paymentLabel(code) {
+        if (code === 'TNG') return PAYMENT_LABELS.TNG;
+        if (code === 'MAE') return PAYMENT_LABELS.MAE;
+        return String(code || '-');
+      }
+
+      function getCategory(catId) {
+        for (var i = 0; i < categories.length; i++) {
+          if (categories[i].id === catId) return categories[i];
+        }
+        return null;
+      }
+
+      function defaultCategoryRows(settings) {
+        var availability = settings && settings.availability && typeof settings.availability === 'object' ? settings.availability : {};
+        return DEFAULT_CATEGORIES.slice().sort(function (a, b) { return a.order - b.order; }).map(function (c) {
+          return {
+            id: c.id,
+            label: c.label,
+            hint: c.hint,
+            description: c.description,
+            image: '',
+            icon: c.icon,
+            tone: c.tone,
+            order: c.order,
+            available: typeof availability[c.id] === 'boolean' ? availability[c.id] : true
+          };
+        });
+      }
+
+      function sortCategories(list) {
+        return list.slice().sort(function (a, b) {
+          if (a.order !== b.order) return a.order - b.order;
+          return String(a.label).localeCompare(String(b.label));
+        });
+      }
+
+      function normalizeCategoryDoc(snapDoc) {
+        if (!snapDoc) return null;
+        var data = typeof snapDoc.data === 'function' ? snapDoc.data() : snapDoc;
+        if (!data || typeof data !== 'object') return null;
+        var label = String(data.label == null ? '' : data.label).trim();
+        if (!label) return null;
+        var order = Number(data.order);
+        if (!isFinite(order)) order = 0;
+        var def = null;
+        for (var i = 0; i < DEFAULT_CATEGORIES.length; i++) {
+          if (DEFAULT_CATEGORIES[i].id === snapDoc.id) { def = DEFAULT_CATEGORIES[i]; break; }
+        }
+        var rawIcon = typeof data.icon === 'string' ? data.icon.trim() : '';
+        var icon = rawIcon ? rawIcon.slice(0, 8) : (def ? def.icon : DEFAULT_CATEGORY_ICON);
+        var tone = typeof data.tone === 'string' && TONES[data.tone] ? data.tone : CATEGORY_TONES[Math.abs(Math.round(order)) % CATEGORY_TONES.length];
+        return {
+          id: snapDoc.id,
+          label: label.slice(0, 60),
+          hint: String(data.hint == null ? '' : data.hint).trim().slice(0, 80),
+          description: String(data.description == null ? '' : data.description).replace(/\r\n/g, '\n').trim().slice(0, 600),
+          image: cleanProductImage(data.image),
+          icon: icon,
+          tone: tone,
+          order: order,
+          available: typeof data.available === 'boolean' ? data.available : true
+        };
+      }
+
+      function storageGet(key) {
+        try { return window.localStorage.getItem(key); } catch (err) { return null; }
+      }
+
+      function storageSet(key, value) {
+        try { window.localStorage.setItem(key, value); return true; } catch (err) { return false; }
+      }
+
+      function newProductId() {
+        return 'p-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
+      }
+
+      function defaultCatalog() {
+        return {
+          mlbb: {
+            available: true,
+            products: [
+              { id: 'mlbb-86', name: '86 Diamond', price: 20 },
+              { id: 'mlbb-172', name: '172 Diamond', price: 38 },
+              { id: 'mlbb-257', name: '257 Diamond', price: 55 },
+              { id: 'mlbb-344', name: '344 Diamond', price: 72 },
+              { id: 'mlbb-706', name: '706 Diamond', price: 140 }
+            ]
+          },
+          robux: {
+            available: true,
+            products: [
+              { id: 'robux-400', name: '400 Robux', price: 25 },
+              { id: 'robux-800', name: '800 Robux', price: 48 },
+              { id: 'robux-1700', name: '1,700 Robux', price: 98 }
+            ]
+          },
+          akun: {
+            available: true,
+            products: [
+              { id: 'akun-mythic', name: 'Akaun Mythic 50+ Skin', price: 180 },
+              { id: 'akun-collector', name: 'Akaun Collector Starlight', price: 250 }
+            ]
+          },
+          jasa: {
+            available: true,
+            products: [
+              { id: 'jasa-50', name: 'Cari Akaun Bajet RM50', price: 50, desc: '', image: '' },
+              { id: 'jasa-100', name: 'Cari Akaun Bajet RM100', price: 100, desc: '', image: '' },
+              { id: 'jasa-200', name: 'Cari Akaun Bajet RM200', price: 200, desc: '', image: '' }
+            ]
+          },
+          digital: {
+            available: true,
+            products: [
+              { id: 'digital-netflix-1m', name: 'Netflix 1 Bulan', price: 35, desc: '1 Profil \u00B7 HD \u00B7 30 Hari', image: '' },
+              { id: 'digital-spotify-1m', name: 'Spotify Premium 1 Bulan', price: 15, desc: 'Akaun Individu \u00B7 30 Hari', image: '' }
+            ]
+          }
+        };
+      }
+
+      function cleanProductImage(value) {
+        var raw = String(value == null ? '' : value).trim();
+        if (!raw) return '';
+        if (/^data:image\/(?:png|jpe?g|webp|gif);base64,[A-Za-z0-9+/=\s]+$/i.test(raw)) {
+          return raw.length <= 600000 ? raw : '';
+        }
+        if (/^https:\/\/[^\s"'<>]+$/i.test(raw)) {
+          return raw.length <= 500 ? raw : '';
+        }
+        return '';
+      }
+
+      function sanitizeProducts(list) {
+        if (!Array.isArray(list)) return [];
+        var out = [];
+        var seen = {};
+        list.forEach(function (item) {
+          if (!item || typeof item !== 'object') return;
+          var name = String(item.name == null ? '' : item.name).trim();
+          var price = Number(item.price);
+          if (!name || !isFinite(price) || price < 0) return;
+          var id = String(item.id == null ? '' : item.id).trim() || newProductId();
+          while (seen[id]) { id = newProductId(); }
+          seen[id] = true;
+          out.push({
+            id: id,
+            name: name.slice(0, 80),
+            price: Math.round(price * 100) / 100,
+            desc: String(item.desc == null ? '' : item.desc).trim().slice(0, 140),
+            image: cleanProductImage(item.image)
+          });
+        });
+        return out;
+      }
+
+      function normalizeCatalog(raw) {
+        var fallback = defaultCatalog();
+        var out = {};
+        DEFAULT_CATEGORIES.forEach(function (cat) {
+          var fb = fallback[cat.id];
+          var saved = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw[cat.id] : null;
+          var available = saved && typeof saved.available === 'boolean' ? saved.available : fb.available;
+          var products = saved && Array.isArray(saved.products)
+            ? sanitizeProducts(saved.products)
+            : sanitizeProducts(fb.products);
+          out[cat.id] = { available: available, products: products };
+        });
+        return out;
+      }
+
+      function normalizeProductDoc(snapDoc) {
+        if (!snapDoc) return null;
+        var data = typeof snapDoc.data === 'function' ? snapDoc.data() : snapDoc;
+        if (!data || typeof data !== 'object') return null;
+        var name = String(data.name == null ? '' : data.name).trim();
+        var price = Number(data.price);
+        if (!name || !isFinite(price) || price < 0) return null;
+        var order = Number(data.order);
+        return {
+          id: snapDoc.id,
+          cat: typeof data.cat === 'string' ? data.cat : '',
+          order: isFinite(order) ? order : 0,
+          name: name.slice(0, 80),
+          price: Math.round(price * 100) / 100,
+          desc: String(data.desc == null ? '' : data.desc).trim().slice(0, 140),
+          image: cleanProductImage(data.image)
+        };
+      }
+
+      function buildCatalogFromCloud(productDocs, categoryRows) {
+        var out = {};
+        (categoryRows || []).forEach(function (cat) {
+          out[cat.id] = {
+            available: typeof cat.available === 'boolean' ? cat.available : true,
+            products: []
+          };
+        });
+        var rows = productDocs.slice().sort(function (a, b) {
+          if (a.order !== b.order) return a.order - b.order;
+          return String(a.name).localeCompare(String(b.name));
+        });
+        rows.forEach(function (p) {
+          if (!out[p.cat]) return;
+          out[p.cat].products.push({ id: p.id, name: p.name, price: p.price, desc: p.desc, image: p.image });
+        });
+        return out;
+      }
+
+      function readOrders() {
+        var text = storageGet(ORDERS_KEY);
+        if (!text) return [];
+        var parsed;
+        try { parsed = JSON.parse(text); } catch (err) { return []; }
+        if (!Array.isArray(parsed)) return [];
+        var out = [];
+        parsed.forEach(function (o) {
+          if (!o || typeof o !== 'object' || o.id == null) return;
+          var price = Number(o.price);
+          out.push({
+            _docId: typeof o._docId === 'string' ? o._docId : '',
+            id: normalizeOrderId(o.id),
+            status: ORDER_STATUSES.indexOf(o.status) >= 0 ? o.status : 'Menunggu',
+            category: typeof o.category === 'string' ? o.category : '',
+            categoryLabel: typeof o.categoryLabel === 'string' ? o.categoryLabel : '',
+            itemName: typeof o.itemName === 'string' ? o.itemName : '',
+            price: isFinite(price) ? price : 0,
+            fields: o.fields && typeof o.fields === 'object' && !Array.isArray(o.fields) ? o.fields : {},
+            buyerName: typeof o.buyerName === 'string' ? o.buyerName : '',
+            buyerWa: typeof o.buyerWa === 'string' ? o.buyerWa : '',
+            payment: typeof o.payment === 'string' ? o.payment : 'TNG',
+            createdAt: typeof o.createdAt === 'string' ? o.createdAt : '',
+            updatedAt: typeof o.updatedAt === 'string' ? o.updatedAt : ''
+          });
+        });
+        return out;
+      }
+
+      function saveOrders(list) {
+        return storageSet(ORDERS_KEY, JSON.stringify(list));
+      }
+
+      function getSellerWa() {
+        if (/^60\d{8,12}$/.test(cloudSellerWa)) return cloudSellerWa;
+        var stored = formatPhoneMY(storageGet(SELLER_WA_KEY) || '');
+        return /^60\d{8,12}$/.test(stored) ? stored : DEFAULT_SELLER_WA;
+      }
+
+      function generateOrderId(list) {
+        var used = {};
+        list.forEach(function (o) { used[normalizeOrderId(o.id)] = true; });
+        for (var attempt = 0; attempt < 120; attempt++) {
+          var n;
+          if (window.crypto && typeof window.crypto.getRandomValues === 'function') {
+            var arr = new Uint32Array(1);
+            window.crypto.getRandomValues(arr);
+            n = 1000 + (arr[0] % 9000);
+          } else {
+            n = Math.floor(1000 + Math.random() * 9000);
+          }
+          var candidate = 'WP-' + n;
+          if (!used[candidate]) return candidate;
+        }
+        for (var fallback = 1000; fallback <= 9999; fallback++) {
+          var alt = 'WP-' + fallback;
+          if (!used[alt]) return alt;
+        }
+        return 'WP-' + (Date.now() % 10000);
+      }
+
+      var cloudProducts = [];
+      var cloudCategories = [];
+      var cloudSettings = null;
+      var cloudSettingsExists = false;
+      var cloudProductsLoaded = false;
+      var cloudSettingsLoaded = false;
+      var categoriesLoaded = false;
+      var cloudSellerWa = '';
+      var orderUnsubs = {};
+      var categories = defaultCategoryRows(null);
+      var catalog = normalizeCatalog(defaultCatalog());
+      var orders = readOrders();
+      var currentCategory = '';
+      var selectedPresetId = '';
+      var selectedPayment = 'TNG';
+      var lastTrackedId = '';
+      var trackNotice = '';
+      var isSubmitting = false;
+
+      var currentView = 'home';
+      var activeFilter = 'all';
+      var searchQuery = '';
+      var showAllServices = false;
+      var bannerIndex = 0;
+      var bannerTimer = null;
+      var bannerDefaultHtml = '';
+      var bannersApplied = false;
+      var bannersKey = '';
+      var jbConfig = { enabled: true, phone: '', interval: 20 };
+      var jbTimer = null;
+      var jbHideTimer = null;
+      var jbIndex = 0;
+      var jbShowing = false;
+      var jbResumeTimer = null;
+
+      var heroServiceList = byId('heroServiceList');
+      var heroCategoryCount = byId('heroCategoryCount');
+      var categoryGrid = byId('categoryGrid');
+      var productCardsWrap = byId('productCardsWrap');
+      var productCards = byId('productCards');
+      var presetSelect = byId('presetSelect');
+      var itemNameInput = byId('itemNameInput');
+      var itemPriceInput = byId('itemPriceInput');
+      var priceLabelText = byId('priceLabelText');
+      var dynamicTitle = byId('dynamicTitle');
+      var dynamicHint = byId('dynamicHint');
+      var dynamicCategoryDesc = byId('dynamicCategoryDesc');
+      var dynamicCategoryImage = byId('dynamicCategoryImage');
+      var dynamicCategoryDescTitle = byId('dynamicCategoryDescTitle');
+      var dynamicCategoryDescText = byId('dynamicCategoryDescText');
+      var dynamicFields = byId('dynamicFields');
+      var buyerNameInput = byId('buyerNameInput');
+      var buyerWaInput = byId('buyerWaInput');
+      var paymentNote = byId('paymentNote');
+      var orderForm = byId('orderForm');
+      var orderFieldset = byId('orderFieldset');
+      var noServiceNotice = byId('noServiceNotice');
+      var formError = byId('formError');
+      var submitBtn = byId('submitBtn');
+      var submitLabel = byId('submitLabel');
+      var successBanner = byId('successBanner');
+      var successText = byId('successText');
+      var waFallback = byId('waFallback');
+      var successTrackBtn = byId('successTrackBtn');
+      var successDismiss = byId('successDismiss');
+      var summaryCategory = byId('summaryCategory');
+      var summaryPreview = byId('summaryPreview');
+      var summaryPreviewMedia = byId('summaryPreviewMedia');
+      var summaryPreviewDesc = byId('summaryPreviewDesc');
+      var summaryItem = byId('summaryItem');
+      var summaryPayment = byId('summaryPayment');
+      var summaryPrice = byId('summaryPrice');
+      var trackerCard = byId('trackerCard');
+      var trackForm = byId('trackForm');
+      var trackInput = byId('trackInput');
+      var trackerResult = byId('trackerResult');
+
+      var viewHome = byId('viewHome');
+      var viewOrder = byId('viewOrder');
+      var viewTrack = byId('viewTrack');
+      var globalSearch = byId('globalSearch');
+      var heroSearchForm = byId('heroSearchForm');
+      var heroSearchInput = byId('heroSearchInput');
+      var heroSearchBtn = byId('heroSearchBtn');
+      var popularGrid = byId('popularGrid');
+      var filterChips = byId('filterChips');
+      var serviceGrid = byId('serviceGrid');
+      var serviceEmpty = byId('serviceEmpty');
+      var servicesCount = byId('servicesCount');
+      var showMoreBtn = byId('showMoreBtn');
+      var orderBackBtn = byId('orderBackBtn');
+      var orderHeroMedia = byId('orderHeroMedia');
+      var orderHeroTitle = byId('orderHeroTitle');
+      var orderHeroHint = byId('orderHeroHint');
+      var orderHeroDesc = byId('orderHeroDesc');
+      var orderHeroMeta = byId('orderHeroMeta');
+      var bannerTrack = byId('bannerTrack');
+      var bannerDots = byId('bannerDots');
+      var bannerPrev = byId('bannerPrev');
+      var bannerNext = byId('bannerNext');
+      var headerCs = byId('headerCs');
+      var footerCs = byId('footerCs');
+      var floatCs = byId('floatCs');
+      var asideCs = byId('asideCs');
+      var footerServices = byId('footerServices');
+      var justBoughtToast = byId('justBoughtToast');
+      var justBoughtText = byId('justBoughtText');
+      var justBoughtBar = byId('justBoughtBar');
+      var infoModal = byId('infoModal');
+      var infoModalTitle = byId('infoModalTitle');
+      var infoModalBody = byId('infoModalBody');
+      var infoModalClose = byId('infoModalClose');
+
+      function firstAvailableCategory() {
+        for (var i = 0; i < categories.length; i++) {
+          var id = categories[i].id;
+          if (catalog[id] && catalog[id].available) return id;
+        }
+        return '';
+      }
+
+      function categoryMediaHtml(cat, sizeCls, iconTextCls) {
+        if (cat.image) {
+          return '<span class="flex ' + sizeCls + ' shrink-0 overflow-hidden rounded-xl border border-white/10 bg-white/5"><img src="' + esc(cat.image) + '" alt="" class="h-full w-full object-cover" loading="lazy" decoding="async"></span>';
+        }
+        return '<span class="flex ' + sizeCls + ' shrink-0 items-center justify-center rounded-xl border ' + iconTextCls + ' ' + (TONES[cat.tone] || TONES.sky) + '" aria-hidden="true">' + esc(cat.icon) + '</span>';
+      }
+
+      function renderHeroServices() {
+        heroCategoryCount.textContent = categories.length + ' kategori servis';
+        if (!categories.length) {
+          heroServiceList.innerHTML = '<p class="rounded-full border border-dashed border-white/10 bg-white/[0.02] px-3 py-1.5 text-[11px] text-slate-500">Tiada kategori tersedia buat masa ini.</p>';
+          return;
+        }
+        heroServiceList.innerHTML = categories.map(function (cat) {
+          var entry = catalog[cat.id] || { available: false, products: [] };
+          var on = !!entry.available;
+          return '<button type="button" data-open-cat="' + esc(cat.id) + '"' + (on ? '' : ' disabled') + ' class="inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/70 ' +
+            (on ? 'border-sky-400/20 bg-sky-400/[0.07] text-sky-100 hover:border-sky-300/50 hover:bg-sky-400/15 hover:text-white' : 'cursor-not-allowed border-white/5 bg-white/[0.02] text-slate-500 opacity-60') + '">' +
+            '<span aria-hidden="true">' + esc(cat.icon || DEFAULT_CATEGORY_ICON) + '</span>' +
+            esc(cat.label) +
+            (on ? '' : ' (Tutup)') +
+          '</button>';
+        }).join('');
+      }
+
+      function renderCategories() {
+        if (!categories.length) {
+          categoryGrid.innerHTML = '<div class="col-span-2 rounded-2xl border border-dashed border-white/10 bg-white/[0.02] px-4 py-6 text-center">' +
+            '<p class="text-sm font-semibold text-slate-300">Tiada kategori tersedia</p>' +
+            '<p class="mt-1 text-xs leading-relaxed text-slate-500">Admin sedang mengemas kini senarai servis. Sila cuba lagi sebentar lagi.</p>' +
+          '</div>';
+          return;
+        }
+        categoryGrid.innerHTML = categories.map(function (cat, catIndex) {
+          var entry = catalog[cat.id] || { available: false, products: [] };
+          var available = !!entry.available;
+          var active = cat.id === currentCategory && available;
+          var spanCls = (catIndex === categories.length - 1 && categories.length % 2 === 1) ? ' col-span-2' : '';
+          var cls = active
+            ? 'border-sky-400/60 bg-sky-400/[0.10] shadow-[0_18px_45px_-28px_rgba(56,189,248,0.9)]'
+            : (available ? 'border-white/10 bg-white/[0.03] hover:border-white/20 hover:bg-white/[0.06]' : 'cursor-not-allowed border-white/5 bg-white/[0.015] opacity-50');
+          var badge = '';
+          if (!available) {
+            badge = '<span class="rounded-full border border-rose-400/20 bg-rose-400/10 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-rose-300">Tutup</span>';
+          } else if (active) {
+            badge = '<span class="flex h-5 w-5 items-center justify-center rounded-full bg-sky-400 text-slate-950" aria-hidden="true"><svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"></path></svg></span>';
+          }
+          return '<button type="button" role="tab" aria-selected="' + (active ? 'true' : 'false') + '" data-category="' + esc(cat.id) + '"' + (available ? '' : ' disabled') + ' class="group relative flex w-full flex-col gap-3 rounded-2xl border p-3.5 text-left transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/70 sm:p-4' + spanCls + ' ' + cls + '">' +
+            '<span class="flex items-center gap-2.5">' +
+              categoryMediaHtml(cat, 'h-10 w-10', 'text-lg') +
+              '<span class="min-w-0 flex-1">' +
+                '<span class="block text-sm font-bold leading-tight text-white">' + esc(cat.label) + '</span>' +
+                (cat.hint ? '<span class="mt-1 block text-[11px] leading-snug text-slate-400">' + esc(cat.hint) + '</span>' : '') +
+              '</span>' +
+            '</span>' +
+            '<span class="flex items-center justify-between gap-2">' +
+              '<span class="text-[10px] font-medium text-slate-500">' + (available ? esc(entry.products.length) + ' pakej' : 'Tiada') + '</span>' +
+              badge +
+            '</span>' +
+          '</button>';
+        }).join('');
+      }
+
+      function availableCategories() {
+        return categories.filter(function (cat) {
+          var entry = catalog[cat.id];
+          return !!(entry && entry.available);
+        });
+      }
+
+      function closestAttr(node, attr) {
+        while (node && node !== document) {
+          if (node.getAttribute && node.getAttribute(attr) !== null) return node;
+          node = node.parentNode;
+        }
+        return null;
+      }
+
+      function categoryCardHtml(cat, compact) {
+        var entry = catalog[cat.id] || { available: false, products: [] };
+        var prices = (entry.products || []).map(function (p) { return Number(p.price); }).filter(function (n) { return isFinite(n); });
+        var minPrice = prices.length ? Math.min.apply(null, prices) : null;
+        var media = cat.image
+          ? '<img src="' + esc(cat.image) + '" alt="" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" loading="lazy" decoding="async">'
+          : '<span class="flex h-full w-full items-center justify-center bg-gradient-to-br from-blue-600/50 via-sky-500/15 to-slate-950 text-5xl" aria-hidden="true">' + esc(cat.icon || DEFAULT_CATEGORY_ICON) + '</span>';
+        return '<button type="button" data-open-cat="' + esc(cat.id) + '" class="service-card group relative flex w-full flex-col overflow-hidden rounded-3xl border border-sky-400/15 bg-white/[0.035] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/70">' +
+          '<span class="relative block aspect-[16/10] w-full overflow-hidden bg-gradient-to-br from-blue-950 to-slate-950">' +
+            media +
+            '<span class="absolute left-3 top-3 rounded-full border border-white/10 bg-slate-950/70 px-2.5 py-1 text-[10px] font-bold text-sky-200 backdrop-blur">' + esc(entry.products.length) + ' pakej</span>' +
+          '</span>' +
+          '<span class="flex flex-1 flex-col p-4">' +
+            '<span class="text-sm font-extrabold tracking-tight text-white">' + esc(cat.label) + '</span>' +
+            (cat.hint ? '<span class="mt-1 line-clamp-1 text-[11px] leading-relaxed text-slate-400">' + esc(cat.hint) + '</span>' : '') +
+            '<span class="mt-3 flex items-center justify-between gap-2">' +
+              '<span class="text-xs font-extrabold text-sky-300">' + (minPrice !== null ? 'Mulai ' + esc(formatRM(minPrice)) : 'Lihat pakej') + '</span>' +
+              '<span class="flex h-8 w-8 items-center justify-center rounded-full border border-sky-400/25 bg-sky-400/10 text-sky-200 transition group-hover:bg-sky-400 group-hover:text-slate-950" aria-hidden="true">' +
+                '<svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>' +
+              '</span>' +
+            '</span>' +
+          '</span>' +
+        '</button>';
+      }
+
+      function renderPopularServices() {
+        var list = availableCategories().slice(0, 4);
+        if (!list.length) {
+          popularGrid.innerHTML = '<div class="rounded-3xl border border-dashed border-sky-400/20 bg-white/[0.02] px-5 py-8 text-center sm:col-span-2 lg:col-span-4">' +
+            '<p class="text-sm font-bold text-slate-200">Tiada servis dibuka buat masa ini</p>' +
+            '<p class="mt-1 text-xs text-slate-500">Admin sedang mengemas kini katalog. Sila cuba lagi sebentar lagi.</p>' +
+          '</div>';
+          return;
+        }
+        popularGrid.innerHTML = list.map(function (cat) { return categoryCardHtml(cat); }).join('');
+      }
+
+      function renderFilterChips() {
+        if (activeFilter !== 'all' && !getCategory(activeFilter)) activeFilter = 'all';
+        var html = '<button type="button" role="tab" aria-selected="' + (activeFilter === 'all' ? 'true' : 'false') + '" data-filter="all" class="chip' + (activeFilter === 'all' ? ' is-active' : '') + '">Semua</button>';
+        categories.forEach(function (cat) {
+          var on = !!(catalog[cat.id] && catalog[cat.id].available);
+          html += '<button type="button" role="tab" aria-selected="' + (activeFilter === cat.id ? 'true' : 'false') + '" data-filter="' + esc(cat.id) + '" class="chip' + (activeFilter === cat.id ? ' is-active' : '') + '">' +
+            '<span aria-hidden="true">' + esc(cat.icon || DEFAULT_CATEGORY_ICON) + '</span>' + esc(cat.label) +
+            (on ? '' : ' (Tutup)') +
+          '</button>';
+        });
+        filterChips.innerHTML = html;
+      }
+
+      function collectServiceProducts() {
+        var out = [];
+        categories.forEach(function (cat) {
+          var entry = catalog[cat.id];
+          if (!entry || !entry.available) return;
+          (entry.products || []).forEach(function (p) {
+            out.push({ product: p, cat: cat });
+          });
+        });
+        return out;
+      }
+
+      function serviceProductCardHtml(item) {
+        var p = item.product;
+        var cat = item.cat;
+        var q = searchQuery.toLowerCase();
+        var media = p.image
+          ? '<img src="' + esc(p.image) + '" alt="' + esc(p.name) + '" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" loading="lazy" decoding="async">'
+          : '<span class="flex h-full w-full items-center justify-center bg-gradient-to-br from-blue-700/45 via-sky-500/10 to-slate-950 text-4xl" aria-hidden="true">' + esc(cat.icon || DEFAULT_CATEGORY_ICON) + '</span>';
+        var descHtml = p.desc ? '<span class="mt-1 line-clamp-2 text-[10px] leading-snug text-slate-400 sm:text-[11px]">' + esc(p.desc) + '</span>' : '';
+        return '<button type="button" data-open-cat="' + esc(cat.id) + '" data-open-product="' + esc(p.id) + '" class="service-card group flex w-full flex-col overflow-hidden rounded-2xl border border-sky-400/15 bg-white/[0.035] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/70">' +
+          '<span class="relative block aspect-[16/10] w-full overflow-hidden bg-[#081226]">' +
+            media +
+            '<span class="absolute left-2 top-2 rounded-full border border-white/10 bg-slate-950/70 px-2 py-0.5 text-[9px] font-bold text-sky-200 backdrop-blur">' + esc(cat.label) + '</span>' +
+          '</span>' +
+          '<span class="flex flex-1 flex-col p-3">' +
+            '<span class="line-clamp-2 text-xs font-extrabold leading-snug text-white sm:text-[13px]">' + esc(p.name) + '</span>' +
+            descHtml +
+            '<span class="mt-auto flex items-end justify-between gap-2 pt-3">' +
+              '<span class="text-sm font-extrabold tracking-tight text-sky-300">' + esc(formatRM(p.price)) + '</span>' +
+              '<span class="rounded-lg border border-sky-400/25 bg-sky-400/10 px-2 py-1 text-[10px] font-extrabold text-sky-100 transition group-hover:bg-sky-400 group-hover:text-slate-950">Order</span>' +
+            '</span>' +
+          '</span>' +
+        '</button>';
+      }
+
+      function renderServiceGrid() {
+        if (activeFilter !== 'all') {
+          var activeEntry = catalog[activeFilter];
+          if (!activeEntry || !activeEntry.available) activeFilter = 'all';
+        }
+        var q = searchQuery.toLowerCase();
+        var items = collectServiceProducts().filter(function (item) {
+          if (activeFilter !== 'all' && item.cat.id !== activeFilter) return false;
+          if (!q) return true;
+          var haystack = (item.product.name + ' ' + (item.product.desc || '') + ' ' + item.cat.label + ' ' + (item.cat.hint || '')).toLowerCase();
+          return haystack.indexOf(q) !== -1;
+        });
+        servicesCount.textContent = items.length + ' servis' + (q ? ' sepadan' : '');
+        if (!items.length) {
+          serviceGrid.innerHTML = '';
+          serviceGrid.classList.add('hidden');
+          serviceEmpty.classList.remove('hidden');
+          showMoreBtn.classList.add('hidden');
+          showMoreBtn.classList.remove('inline-flex');
+          return;
+        }
+        serviceEmpty.classList.add('hidden');
+        serviceGrid.classList.remove('hidden');
+        var limit = (showAllServices || q) ? items.length : Math.min(items.length, 8);
+        serviceGrid.innerHTML = items.slice(0, limit).map(serviceProductCardHtml).join('');
+        if (items.length > 8 && !q) {
+          showMoreBtn.classList.remove('hidden');
+          showMoreBtn.classList.add('inline-flex');
+          showMoreBtn.innerHTML = showAllServices
+            ? 'Tunjuk Kurang <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"></path></svg>'
+            : 'Lihat Semua Servis (' + items.length + ') <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>';
+        } else {
+          showMoreBtn.classList.add('hidden');
+          showMoreBtn.classList.remove('inline-flex');
+        }
+      }
+
+      function renderFooterServices() {
+        if (!categories.length) {
+          footerServices.innerHTML = '<span class="text-slate-600">Tiada servis</span>';
+          return;
+        }
+        footerServices.innerHTML = categories.map(function (cat) {
+          var on = !!(catalog[cat.id] && catalog[cat.id].available);
+          return '<button type="button" data-open-cat="' + esc(cat.id) + '"' + (on ? '' : ' disabled') + ' class="text-left transition hover:text-sky-300 disabled:cursor-not-allowed disabled:opacity-40">' + esc(cat.label) + '</button>';
+        }).join('');
+      }
+
+      function renderHomeServices() {
+        renderPopularServices();
+        renderFilterChips();
+        renderServiceGrid();
+        renderFooterServices();
+      }
+
+      function syncContactLinks() {
+        var wa = getSellerWa();
+        var url = 'https://wa.me/' + encodeURIComponent(wa) + '?text=' + encodeURIComponent('Hai Admin Kedai Wapi, saya ingin bertanya tentang servis anda.');
+        [headerCs, footerCs, floatCs, asideCs].forEach(function (el) {
+          if (el) el.href = url;
+        });
+      }
+
+      function maskPhone(value) {
+        var digits = String(value == null ? '' : value).replace(/\D/g, '');
+        if (digits.length <= 4) return digits;
+        return digits.slice(0, 4) + '****' + digits.slice(-2);
+      }
+
+      function normalizeJustBought(raw) {
+        var obj = raw && typeof raw === 'object' ? raw : {};
+        var enabled = typeof obj.enabled === 'boolean' ? obj.enabled : true;
+        var phone = String(obj.phone == null ? '' : obj.phone).trim().slice(0, 24);
+        var interval = Number(obj.interval);
+        if (!isFinite(interval)) interval = 20;
+        interval = Math.min(120, Math.max(8, Math.round(interval)));
+        return { enabled: enabled, phone: phone, interval: interval };
+      }
+
+      function justBoughtPool() {
+        var names = [];
+        var seen = {};
+        collectServiceProducts().forEach(function (item) {
+          if (item.product && item.product.name && !seen[item.product.name]) {
+            seen[item.product.name] = true;
+            names.push(item.product.name);
+          }
+        });
+        if (!names.length) {
+          categories.forEach(function (cat) { if (catalog[cat.id] && catalog[cat.id].available) names.push(cat.label); });
+        }
+        if (!names.length) names.push('Servis Kedai Wapi');
+        return names;
+      }
+
+      function hideJustBought() {
+        jbShowing = false;
+        if (justBoughtToast) justBoughtToast.classList.remove('is-show');
+        if (jbHideTimer) { clearTimeout(jbHideTimer); jbHideTimer = null; }
+      }
+
+      function pauseJustBought() {
+        if (jbTimer) { clearTimeout(jbTimer); jbTimer = null; }
+        if (jbResumeTimer) { clearTimeout(jbResumeTimer); jbResumeTimer = null; }
+        hideJustBought();
+      }
+
+      function scheduleJustBought(delay) {
+        if (!jbConfig.enabled) return;
+        if (jbTimer) clearTimeout(jbTimer);
+        jbTimer = window.setTimeout(showJustBoughtNow, delay);
+      }
+
+      function showJustBoughtNow() {
+        jbTimer = null;
+        if (!jbConfig.enabled) return;
+        if (document.hidden || currentView !== 'home' || !infoModal.classList.contains('hidden')) {
+          scheduleJustBought(4000);
+          return;
+        }
+        var pool = justBoughtPool();
+        var name = pool[jbIndex % pool.length];
+        jbIndex += 1;
+        var display = jbConfig.phone || maskPhone(getSellerWa());
+        justBoughtText.textContent = display + ' \u2014 ' + name;
+        jbShowing = true;
+        justBoughtToast.classList.add('is-show');
+        if (justBoughtBar) {
+          justBoughtBar.style.transition = 'none';
+          justBoughtBar.style.width = '0%';
+          void justBoughtBar.offsetWidth;
+          justBoughtBar.style.transition = 'width 6s linear';
+          justBoughtBar.style.width = '100%';
+        }
+        if (jbHideTimer) clearTimeout(jbHideTimer);
+        jbHideTimer = window.setTimeout(function () {
+          jbShowing = false;
+          justBoughtToast.classList.remove('is-show');
+          jbHideTimer = null;
+        }, 6000);
+        scheduleJustBought(jbConfig.interval * 1000);
+      }
+
+      function applyJustBoughtConfig(raw) {
+        var prev = jbConfig;
+        jbConfig = normalizeJustBought(raw);
+        if (!jbConfig.enabled) {
+          pauseJustBought();
+          return;
+        }
+        if (!prev.enabled || prev.phone !== jbConfig.phone || prev.interval !== jbConfig.interval || !jbTimer) {
+          pauseJustBought();
+          scheduleJustBought(2600);
+        }
+      }
+
+      function cleanBannerImage(value) {
+        var raw = String(value == null ? '' : value).trim();
+        if (!raw) return '';
+        if (/^data:image\/(?:png|jpe?g|webp|gif);base64,[A-Za-z0-9+/=\s]+$/i.test(raw)) {
+          return raw.length <= 600000 ? raw : '';
+        }
+        if (/^https:\/\/[^\s"'<>]+$/i.test(raw)) {
+          return raw.length <= 500 ? raw : '';
+        }
+        return '';
+      }
+
+      function normalizeBanners(raw) {
+        if (!Array.isArray(raw)) return [];
+        var out = [];
+        raw.forEach(function (item) {
+          if (out.length >= 4 || !item || typeof item !== 'object') return;
+          var title = String(item.title == null ? '' : item.title).trim().slice(0, 80);
+          if (!title) return;
+          out.push({
+            title: title,
+            badge: String(item.badge == null ? '' : item.badge).trim().slice(0, 32),
+            subtitle: String(item.subtitle == null ? '' : item.subtitle).trim().slice(0, 180),
+            image: cleanBannerImage(item.image)
+          });
+        });
+        return out;
+      }
+
+      function bannerSlideHtml(b) {
+        var media = b.image
+          ? '<img src="' + esc(b.image) + '" alt="" class="absolute inset-0 h-full w-full object-cover" loading="lazy" decoding="async">' +
+            '<div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/50 to-blue-950/10" aria-hidden="true"></div>'
+          : '';
+        var badge = b.badge
+          ? '<span class="inline-flex items-center rounded-full bg-slate-950/40 px-3 py-1 text-[10px] font-extrabold uppercase tracking-[0.18em] text-sky-100">' + esc(b.badge) + '</span>'
+          : '';
+        var subtitle = b.subtitle
+          ? '<p class="mt-2 max-w-lg text-xs leading-relaxed text-sky-100/90 sm:text-sm">' + esc(b.subtitle) + '</p>'
+          : '';
+        return '<div class="banner-slide">' +
+          '<div class="relative flex min-h-[270px] flex-col justify-end overflow-hidden rounded-[1.25rem] bg-gradient-to-br from-blue-800 via-blue-700 to-sky-500 p-6 sm:min-h-[310px] sm:p-7">' +
+            media +
+            '<div class="relative">' + badge +
+              '<h2 class="mt-3 max-w-lg text-2xl font-extrabold leading-tight tracking-tight text-white sm:text-3xl">' + esc(b.title) + '</h2>' +
+              subtitle +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      }
+
+      function applyBanners(raw) {
+        if (!bannerTrack) return;
+        if (!bannerDefaultHtml) bannerDefaultHtml = bannerTrack.innerHTML;
+        var list = normalizeBanners(raw);
+        var key = JSON.stringify(list);
+        if (bannersApplied && key === bannersKey) return;
+        bannersApplied = true;
+        bannersKey = key;
+        bannerTrack.innerHTML = list.length
+          ? list.map(bannerSlideHtml).join('')
+          : bannerDefaultHtml;
+        bannerIndex = 0;
+        goBanner(0);
+        startBanner();
+      }
+
+      var INFO_PAGES = {
+        faq: {
+          title: 'Soalan Lazim',
+          html: '<h3>Bagaimana cara membuat order?</h3>' +
+            '<p>Pilih servis atau produk di halaman utama, lengkapkan borang order pada halaman servis, pilih kaedah bayaran dan klik Hantar Order via WhatsApp. Order akan disimpan dengan ID unik sebelum diteruskan ke WhatsApp admin.</p>' +
+            '<h3>Kaedah bayaran apa yang diterima?</h3>' +
+            '<p>Kami menerima Touch \'n Go eWallet (TNG) dan Maybank MAE QR. Butiran pembayaran akan diberikan melalui WhatsApp selepas order dibuat. Sila simpan resit bayaran untuk rujukan.</p>' +
+            '<h3>Berapa lama proses order?</h3>' +
+            '<p>Masa proses bergantung pada kategori dan dipaparkan pada halaman setiap servis. Waktu puncak mungkin mengambil masa lebih lama. Admin akan memaklumkan anggaran masa melalui WhatsApp.</p>' +
+            '<h3>Bagaimana nak semak status order?</h3>' +
+            '<p>Buka halaman Track Order dan masukkan ID order seperti #WP-1234. Status akan dipaparkan: Menunggu, Dalam Proses atau Siap.</p>' +
+            '<h3>Perlu bantuan?</h3>' +
+            '<p>Hubungi admin melalui butang WhatsApp CS. Sertakan ID order anda supaya admin boleh semak dengan lebih cepat.</p>'
+        },
+        howto: {
+          title: 'Cara Order',
+          html: '<h3>1. Pilih servis</h3>' +
+            '<p>Pilih kategori di bahagian Servis Popular, atau tapis dan pilih produk terus di bahagian Semua Servis. Anda juga boleh menggunakan carian.</p>' +
+            '<h3>2. Pilih pakej &amp; isi detail</h3>' +
+            '<p>Pada halaman order, pilih pakej daripada katalog. Isi medan yang berkaitan mengikut kategori (contoh: User ID dan Server ID untuk Diamond MLBB) serta maklumat pembeli.</p>' +
+            '<h3>3. Pilih kaedah bayaran</h3>' +
+            '<p>Pilih Touch \'n Go eWallet atau Maybank MAE QR. Semak ringkasan order di sebelah sebelum menghantar.</p>' +
+            '<h3>4. Hantar ke WhatsApp admin</h3>' +
+            '<p>Klik Hantar Order via WhatsApp. Order disimpan dengan status Menunggu dan butang WhatsApp akan membuka chat bersama admin dengan butiran order anda.</p>' +
+            '<h3>5. Bayar &amp; track status</h3>' +
+            '<p>Admin akan memberikan butiran pembayaran dan mengesahkan bayaran anda. Gunakan ID order pada halaman Track Order untuk memantau status terkini.</p>'
+        },
+        terms: {
+          title: 'Terma & Syarat',
+          html: '<p>Dengan menggunakan laman Kedai Wapi, anda bersetuju dengan terma berikut:</p>' +
+            '<ul>' +
+              '<li>Semua order tertakluk kepada pengesahan dan ketersediaan stok atau servis.</li>' +
+              '<li>Harga yang dipaparkan boleh berubah mengikut katalog semasa. Harga akhir akan disahkan oleh admin melalui WhatsApp sebelum pembayaran.</li>' +
+              '<li>Pembeli bertanggungjawab memberikan maklumat yang tepat (ID akaun, username, server dan sebagainya). Kesilapan maklumat boleh menyebabkan order tidak dapat diproses.</li>' +
+              '<li>Order yang telah diproses tidak boleh dibatalkan secara automatik.</li>' +
+              '<li>Kedai Wapi berhak menolak atau membatalkan order yang meragukan atau melanggar terma.</li>' +
+            '</ul>'
+        },
+        privacy: {
+          title: 'Dasar Privasi',
+          html: '<p>Kami menghormati privasi anda dan hanya mengumpul maklumat yang diperlukan untuk memproses order:</p>' +
+            '<ul>' +
+              '<li>Nama pembeli, nombor WhatsApp dan maklumat detail servis (contoh: ID akaun) digunakan untuk pemprosesan order dan komunikasi pengesahan.</li>' +
+              '<li>Maklumat order disimpan dalam pangkalan data Firebase Firestore untuk tujuan rekod dan semakan status.</li>' +
+              '<li>Maklumat anda tidak dijual atau dikongsi kepada pihak ketiga untuk tujuan pemasaran.</li>' +
+              '<li>Untuk pertanyaan berkaitan data anda, sila hubungi admin melalui WhatsApp.</li>' +
+            '</ul>'
+        },
+        refund: {
+          title: 'Polisi Bayaran Balik',
+          html: '<p>Setiap order disemak secara manual sebelum diproses.</p>' +
+            '<ul>' +
+              '<li>Bayaran balik boleh dipertimbangkan jika servis tidak dapat dipenuhi atas sebab daripada pihak kami.</li>' +
+              '<li>Bayaran balik tidak diberikan untuk kesilapan maklumat yang diberikan oleh pembeli (contoh: ID akaun salah) atau perubahan fikiran selepas order diproses.</li>' +
+              '<li>Semua permintaan bayaran balik perlu disertakan dengan ID order dan bukti pembayaran melalui WhatsApp admin.</li>' +
+              '<li>Keputusan akhir adalah tertakluk kepada semakan admin.</li>' +
+            '</ul>'
+        }
+      };
+
+      function openInfo(key) {
+        var page = INFO_PAGES[key];
+        if (!page) return;
+        infoModalTitle.textContent = page.title;
+        infoModalBody.innerHTML = page.html;
+        infoModal.classList.remove('hidden');
+        infoModal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeInfo() {
+        infoModal.classList.add('hidden');
+        infoModal.classList.remove('flex');
+        document.body.style.overflow = '';
+        if (currentView === 'home' && jbConfig.enabled && !jbTimer) scheduleJustBought(1800);
+      }
+
+      function renderOrderHero() {
+        var cat = getCategory(currentCategory);
+        if (!cat) {
+          orderHeroMedia.innerHTML = '';
+          orderHeroTitle.textContent = 'Pilih servis';
+          orderHeroHint.textContent = '';
+          orderHeroDesc.textContent = '';
+          orderHeroDesc.classList.add('hidden');
+          orderHeroMeta.innerHTML = '';
+          return;
+        }
+        orderHeroMedia.innerHTML = cat.image
+          ? '<img src="' + esc(cat.image) + '" alt="" class="h-full w-full object-cover">'
+          : '<span aria-hidden="true">' + esc(cat.icon || DEFAULT_CATEGORY_ICON) + '</span>';
+        orderHeroTitle.textContent = cat.label;
+        orderHeroHint.textContent = cat.hint || '';
+        orderHeroDesc.textContent = cat.description || '';
+        orderHeroDesc.classList.toggle('hidden', !cat.description);
+        var entry = catalog[cat.id] || { available: false, products: [] };
+        var metaHtml = '<span class="rounded-full border px-2.5 py-1 text-[10px] font-bold ' +
+          (entry.available ? 'border-emerald-400/25 bg-emerald-400/10 text-emerald-300' : 'border-rose-400/25 bg-rose-400/10 text-rose-300') + '">' +
+          (entry.available ? esc(entry.products.length) + ' pakej' : 'Ditutup') + '</span>';
+        if (entry.available && entry.products && entry.products.length) {
+          var prices = entry.products.map(function (p) { return Number(p.price); }).filter(function (n) { return isFinite(n); });
+          if (prices.length) {
+            metaHtml += '<span class="rounded-full border border-sky-400/25 bg-sky-400/10 px-2.5 py-1 text-[10px] font-bold text-sky-200">Mulai ' + esc(formatRM(Math.min.apply(null, prices))) + '</span>';
+          }
+        }
+        orderHeroMeta.innerHTML = metaHtml;
+      }
+
+      function openView(name, opts) {
+        currentView = name;
+        viewHome.classList.toggle('hidden', name !== 'home');
+        viewOrder.classList.toggle('hidden', name !== 'order');
+        viewTrack.classList.toggle('hidden', name !== 'track');
+        var pills = document.querySelectorAll('.nav-pill[data-nav]');
+        for (var i = 0; i < pills.length; i++) {
+          var navName = pills[i].getAttribute('data-nav');
+          pills[i].classList.toggle('is-active', (navName === 'home' && name === 'home') || (navName === 'track' && name === 'track'));
+        }
+        if (!opts || opts.scroll !== false) {
+          try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (err) { window.scrollTo(0, 0); }
+        }
+        if (name === 'track') {
+          window.setTimeout(function () {
+            if (typeof trackInput.focus === 'function') trackInput.focus();
+          }, 320);
+        }
+        if (name === 'home' && jbConfig.enabled && !jbShowing) scheduleJustBought(1800);
+      }
+
+      function scrollToId(id) {
+        var el = byId(id);
+        if (el && typeof el.scrollIntoView === 'function') {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      function openOrder(catId, productId) {
+        var entry = catId ? catalog[catId] : null;
+        if (!entry || !entry.available) return;
+        if (currentCategory !== catId) {
+          currentCategory = catId;
+          selectedPresetId = '';
+          itemNameInput.value = '';
+          itemPriceInput.value = '';
+        }
+        if (productId) {
+          var list = entry.products || [];
+          for (var i = 0; i < list.length; i++) {
+            if (list[i].id === productId) {
+              selectedPresetId = list[i].id;
+              break;
+            }
+          }
+        }
+        renderCategories();
+        renderPresets();
+        renderProductCards();
+        renderDynamicFields();
+        syncPriceLabel();
+        updateSummary();
+        updateFormAvailability();
+        clearFormError();
+        renderOrderHero();
+        openView('order');
+      }
+
+      function setSearchQuery(value, source, shouldScroll) {
+        var raw = String(value == null ? '' : value);
+        searchQuery = raw.trim();
+        if (source !== 'global' && globalSearch) globalSearch.value = raw;
+        if (source !== 'hero' && heroSearchInput) heroSearchInput.value = raw;
+        showAllServices = false;
+        if (searchQuery) {
+          activeFilter = 'all';
+          renderFilterChips();
+        }
+        if (currentView !== 'home') openView('home', { scroll: false });
+        renderServiceGrid();
+        if (shouldScroll) scrollToId('servis');
+      }
+
+      function renderBannerDots() {
+        if (!bannerTrack || !bannerDots) return;
+        var slides = bannerTrack.children.length;
+        var html = '';
+        for (var i = 0; i < slides; i++) {
+          html += '<button type="button" data-banner="' + i + '" aria-label="Banner ' + (i + 1) + '" class="banner-dot' + (i === bannerIndex ? ' is-active' : '') + '"></button>';
+        }
+        bannerDots.innerHTML = html;
+      }
+
+      function goBanner(index) {
+        if (!bannerTrack) return;
+        var slides = bannerTrack.children.length;
+        if (!slides) return;
+        bannerIndex = ((index % slides) + slides) % slides;
+        bannerTrack.style.transform = 'translateX(-' + (bannerIndex * 100) + '%)';
+        renderBannerDots();
+      }
+
+      function startBanner() {
+        if (bannerTimer) clearInterval(bannerTimer);
+        bannerTimer = window.setInterval(function () {
+          if (!document.hidden) goBanner(bannerIndex + 1);
+        }, 5500);
+      }
+
+      function getSelectedProduct() {
+        if (!selectedPresetId) return null;
+        var entry = catalog[currentCategory];
+        var list = entry && Array.isArray(entry.products) ? entry.products : [];
+        for (var i = 0; i < list.length; i++) {
+          if (list[i].id === selectedPresetId) return list[i];
+        }
+        return null;
+      }
+
+      function syncPresetInputs() {
+        var found = getSelectedProduct();
+        if (found) {
+          itemNameInput.value = found.name;
+          itemPriceInput.value = String(found.price);
+        } else {
+          selectedPresetId = '';
+          itemNameInput.value = '';
+          itemPriceInput.value = '';
+        }
+      }
+
+      function renderPresets() {
+        syncPresetInputs();
+        var entry = catalog[currentCategory];
+        var products = entry && Array.isArray(entry.products) ? entry.products : [];
+        var html = '<option value="">' + (products.length ? '\u2014 Pilih produk dari katalog \u2014' : '\u2014 Tiada produk tersedia \u2014') + '</option>';
+        var found = false;
+        products.forEach(function (p) {
+          if (p.id === selectedPresetId) found = true;
+          html += '<option value="' + esc(p.id) + '">' + esc(p.name) + ' \u2014 ' + esc(formatRM(p.price)) + '</option>';
+        });
+        presetSelect.innerHTML = html;
+        if (found) {
+          presetSelect.value = selectedPresetId;
+        } else {
+          presetSelect.value = '';
+          selectedPresetId = '';
+        }
+        presetSelect.disabled = products.length === 0;
+      }
+
+      function productCardMediaHtml(product) {
+        if (product.image) {
+          return '<img src="' + esc(product.image) + '" alt="' + esc(product.name) + '" class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.04]" loading="lazy" decoding="async">';
+        }
+        return '<span class="flex h-full w-full items-center justify-center bg-gradient-to-br from-slate-800/80 via-slate-900 to-slate-950 text-slate-600" aria-hidden="true">' + PRODUCT_PLACEHOLDER_ICON + '</span>';
+      }
+
+      function renderProductCards() {
+        var entry = catalog[currentCategory];
+        var products = entry && entry.available && Array.isArray(entry.products) ? entry.products : [];
+        if (!products.length) {
+          productCardsWrap.classList.add('hidden');
+          productCards.innerHTML = '';
+          return;
+        }
+        productCardsWrap.classList.remove('hidden');
+        productCards.innerHTML = products.map(function (p) {
+          var active = selectedPresetId === p.id;
+          var cardCls = active
+            ? 'border-sky-400/70 bg-sky-400/[0.10] shadow-[0_18px_40px_-26px_rgba(56,189,248,0.85)]'
+            : 'border-white/10 bg-white/[0.03] hover:border-white/20 hover:bg-white/[0.06]';
+          var activeBadge = active
+            ? '<span class="absolute right-2 top-2 flex h-6 w-6 items-center justify-center rounded-full bg-sky-400 text-slate-950 shadow-lg" aria-hidden="true">' + CHECK_ICON + '</span>'
+            : '';
+          return '<button type="button" data-product-id="' + esc(p.id) + '" aria-pressed="' + (active ? 'true' : 'false') + '" class="group flex w-full flex-col overflow-hidden rounded-2xl border text-left transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/70 ' + cardCls + '">' +
+            '<span class="relative block aspect-[16/10] w-full overflow-hidden bg-[#0b1226]">' +
+              productCardMediaHtml(p) +
+              activeBadge +
+            '</span>' +
+            '<span class="flex flex-1 flex-col p-2.5 sm:p-3">' +
+              '<span class="line-clamp-2 text-xs font-bold leading-snug text-white sm:text-[13px]">' + esc(p.name) + '</span>' +
+              (p.desc ? '<span class="mt-1 line-clamp-2 text-[10px] leading-snug text-slate-400 sm:text-[11px]">' + esc(p.desc) + '</span>' : '') +
+              '<span class="mt-2 block text-xs font-extrabold text-sky-300 sm:text-sm">' + esc(formatRM(p.price)) + '</span>' +
+            '</span>' +
+          '</button>';
+        }).join('');
+      }
+
+      function renderField(f) {
+        var id = 'field-' + f.key;
+        var spanClass = f.span === 2 ? 'sm:col-span-2' : '';
+        var reqAttr = f.required ? ' required' : '';
+        var common = ' id="' + esc(id) + '" name="' + esc(f.key) + '"' + reqAttr + ' class="field"';
+        var label = '<label for="' + esc(id) + '" class="field-label">' + esc(f.label) + (f.required ? ' <span class="text-sky-300">*</span>' : '') + '</label>';
+        var control = '';
+        if (f.type === 'select') {
+          var opts = '<option value="">Pilih ' + esc(f.label) + '</option>';
+          (f.options || []).forEach(function (o) {
+            opts += '<option value="' + esc(o) + '">' + esc(o) + '</option>';
+          });
+          control = '<select' + common + '>' + opts + '</select>';
+        } else if (f.type === 'textarea') {
+          control = '<textarea' + common + ' rows="' + esc(f.rows || 3) + '" placeholder="' + esc(f.placeholder || '') + '"' +
+            (f.minlength ? ' minlength="' + esc(f.minlength) + '"' : '') +
+            (f.maxlength ? ' maxlength="' + esc(f.maxlength) + '"' : '') + '></textarea>';
+        } else {
+          control = '<input type="' + esc(f.type || 'text') + '"' + common +
+            ' placeholder="' + esc(f.placeholder || '') + '"' +
+            (f.inputmode ? ' inputmode="' + esc(f.inputmode) + '"' : '') +
+            (f.pattern ? ' pattern="' + esc(f.pattern) + '" title="' + esc(f.patternMsg || '') + '"' : '') +
+            (f.maxlength ? ' maxlength="' + esc(f.maxlength) + '"' : '') +
+            ' autocomplete="off">';
+        }
+        return '<div class="' + spanClass + '">' + label + control + '</div>';
+      }
+
+      function renderDynamicFields() {
+        var cat = getCategory(currentCategory);
+        var fields = getCategoryFields(currentCategory);
+        if (!cat) {
+          dynamicTitle.textContent = 'Detail servis';
+          dynamicHint.textContent = '';
+          dynamicCategoryDesc.classList.add('hidden');
+          dynamicCategoryDesc.classList.remove('flex');
+          dynamicCategoryImage.removeAttribute('src');
+          dynamicCategoryImage.classList.add('hidden');
+          dynamicCategoryDescTitle.classList.add('hidden');
+          dynamicCategoryDescText.textContent = '';
+          dynamicFields.innerHTML = '';
+          return;
+        }
+        dynamicTitle.textContent = 'Detail ' + cat.label;
+        if (cat.id === 'jasa') {
+          dynamicHint.textContent = 'Pilih pakej bajet pada ruangan Bajet (RM) di atas dan nyatakan spesifikasi akaun yang dicari.';
+        } else if (cat.id === 'digital') {
+          dynamicHint.textContent = 'Pilih produk dari katalog di atas. Medan di bawah adalah pilihan sahaja.';
+        } else {
+          dynamicHint.textContent = 'Medan berubah mengikut kategori yang dipilih.';
+        }
+        var showDesc = !!(cat.description || cat.image);
+        dynamicCategoryDesc.classList.toggle('hidden', !showDesc);
+        dynamicCategoryDesc.classList.toggle('flex', showDesc);
+        if (cat.image) {
+          dynamicCategoryImage.src = cat.image;
+          dynamicCategoryImage.classList.remove('hidden');
+        } else {
+          dynamicCategoryImage.removeAttribute('src');
+          dynamicCategoryImage.classList.add('hidden');
+        }
+        var hasText = !!cat.description;
+        dynamicCategoryDescTitle.classList.toggle('hidden', !hasText);
+        dynamicCategoryDescText.textContent = cat.description || '';
+        dynamicCategoryDescText.classList.toggle('hidden', !hasText);
+        dynamicFields.innerHTML = fields.map(renderField).join('');
+      }
+
+      function syncPriceLabel() {
+        priceLabelText.textContent = currentCategory === 'jasa' ? 'Bajet (RM)' : 'Harga (RM)';
+        itemNameInput.placeholder = 'Pilih produk dari katalog';
+        itemPriceInput.placeholder = '\u2014';
+      }
+
+      function updateSummary() {
+        var cat = getCategory(currentCategory);
+        var name = itemNameInput.value.trim();
+        summaryCategory.textContent = cat ? (cat.hint ? cat.label + ' \u00B7 ' + cat.hint : cat.label) : '\u2014';
+        summaryItem.textContent = name || 'Belum dipilih';
+        summaryPrice.textContent = formatRM(itemPriceInput.value);
+        summaryPayment.textContent = paymentLabel(selectedPayment);
+        var previewProduct = getSelectedProduct();
+        var showPreview = !!(previewProduct && (previewProduct.image || previewProduct.desc));
+        summaryPreview.classList.toggle('hidden', !showPreview);
+        summaryPreview.classList.toggle('flex', showPreview);
+        if (showPreview) {
+          summaryPreviewMedia.innerHTML = previewProduct.image
+            ? '<img src="' + esc(previewProduct.image) + '" alt="' + esc(previewProduct.name) + '" class="h-full w-full object-cover">'
+            : PRODUCT_PREVIEW_ICON;
+          summaryPreviewDesc.textContent = previewProduct.desc || previewProduct.name;
+        } else {
+          summaryPreviewMedia.innerHTML = '';
+          summaryPreviewDesc.textContent = '';
+        }
+      }
+
+      function syncPaymentUI() {
+        paymentNote.textContent = PAYMENT_NOTES[selectedPayment] || '';
+      }
+
+      function updateFormAvailability() {
+        var availableNow = !!(currentCategory && catalog[currentCategory] && catalog[currentCategory].available);
+        orderFieldset.disabled = !availableNow;
+        noServiceNotice.classList.toggle('hidden', availableNow);
+      }
+
+      function ensureValidCategorySelection() {
+        if (currentCategory && catalog[currentCategory] && catalog[currentCategory].available) return false;
+        var next = firstAvailableCategory();
+        currentCategory = next;
+        selectedPresetId = '';
+        itemNameInput.value = '';
+        itemPriceInput.value = '';
+        return true;
+      }
+
+      function refreshStoreUI() {
+        ensureValidCategorySelection();
+        renderHeroServices();
+        renderCategories();
+        renderHomeServices();
+        renderPresets();
+        renderProductCards();
+        renderDynamicFields();
+        syncPriceLabel();
+        updateSummary();
+        updateFormAvailability();
+        renderOrderHero();
+      }
+
+      function applyCloudCatalog() {
+        if (!cloudProductsLoaded || !cloudSettingsLoaded || !categoriesLoaded) return;
+        var rows = cloudCategories.slice();
+        if (!rows.length && !(cloudSettings && cloudSettings.categoriesInitialized)) {
+          rows = defaultCategoryRows(cloudSettings);
+        }
+        categories = sortCategories(rows);
+        if (!cloudProducts.length && !cloudSettingsExists && !cloudCategories.length) {
+          catalog = normalizeCatalog(defaultCatalog());
+        } else {
+          catalog = buildCatalogFromCloud(cloudProducts, categories);
+        }
+        refreshStoreUI();
+        syncContactLinks();
+        applyJustBoughtConfig(cloudSettings && cloudSettings.justBought);
+        applyBanners(cloudSettings && cloudSettings.banners);
+        if (lastTrackedId) renderTracker();
+      }
+
+      function orderSubmitError(err) {
+        var code = err && (err.code || err.message) ? String(err.code || err.message) : '';
+        if (/timeout/i.test(code)) return 'Maaf, pelayan mengambil masa terlalu lama untuk dihubungi. Semak internet anda dan cuba lagi.';
+        if (/permission-denied/i.test(code)) return 'Maaf, order tidak dapat dihantar ke pelayan kerana kebenaran Firestore ditolak. Sila hubungi admin.';
+        if (/unavailable|network|offline|failed to get document/i.test(code)) return 'Maaf, tiada sambungan ke pelayan. Semak internet anda dan cuba lagi.';
+        return 'Maaf, order tidak dapat dihantar ke pelayan. Sila cuba lagi.';
+      }
+
+      function withTimeout(promise, ms) {
+        return new Promise(function (resolve, reject) {
+          var timer = window.setTimeout(function () {
+            reject(new Error('timeout'));
+          }, ms);
+          promise.then(function (value) {
+            window.clearTimeout(timer);
+            resolve(value);
+          }, function (err) {
+            window.clearTimeout(timer);
+            reject(err);
+          });
+        });
+      }
+
+      function subscribeOrderDoc(docId) {
+        if (!docId || orderUnsubs[docId]) return;
+        var unsub = onSnapshot(doc(db, 'orders', docId), function (snap) {
+          if (!snap.exists()) return;
+          var data = snap.data() || {};
+          var index = -1;
+          for (var i = 0; i < orders.length; i++) {
+            if (orders[i]._docId === docId) { index = i; break; }
+          }
+          if (index < 0) return;
+          var prev = orders[index];
+          var nextStatus = ORDER_STATUSES.indexOf(data.status) >= 0 ? data.status : prev.status;
+          var nextUpdated = typeof data.updatedAt === 'string' ? data.updatedAt : prev.updatedAt;
+          if (nextStatus === prev.status && nextUpdated === prev.updatedAt) return;
+          orders[index] = Object.assign({}, prev, { status: nextStatus, updatedAt: nextUpdated });
+          saveOrders(orders);
+          if (lastTrackedId && normalizeOrderId(prev.id) === lastTrackedId) renderTracker();
+        }, function () {
+          delete orderUnsubs[docId];
+        });
+        orderUnsubs[docId] = unsub;
+      }
+
+      function subscribeLocalOrderDocs() {
+        orders.forEach(function (o) {
+          if (o._docId) subscribeOrderDoc(o._docId);
+        });
+      }
+
+      function startCloudListeners() {
+        onSnapshot(collection(db, 'products'), function (snap) {
+          var list = [];
+          snap.forEach(function (d) {
+            var p = normalizeProductDoc(d);
+            if (p) list.push(p);
+          });
+          cloudProducts = list;
+          cloudProductsLoaded = true;
+          applyCloudCatalog();
+        }, function () {
+          cloudProductsLoaded = true;
+          applyCloudCatalog();
+        });
+        onSnapshot(doc(db, 'settings', 'app'), function (snap) {
+          cloudSettingsExists = snap.exists();
+          cloudSettings = cloudSettingsExists && snap.data() ? snap.data() : null;
+          var wa = cloudSettings ? formatPhoneMY(cloudSettings.sellerWa || '') : '';
+          cloudSellerWa = /^60\d{8,12}$/.test(wa) ? wa : '';
+          cloudSettingsLoaded = true;
+          applyCloudCatalog();
+        }, function () {
+          cloudSettingsLoaded = true;
+          applyCloudCatalog();
+        });
+        onSnapshot(collection(db, 'categories'), function (snap) {
+          var list = [];
+          snap.forEach(function (d) {
+            var c = normalizeCategoryDoc(d);
+            if (c) list.push(c);
+          });
+          cloudCategories = list;
+          categoriesLoaded = true;
+          applyCloudCatalog();
+        }, function () {
+          categoriesLoaded = true;
+          applyCloudCatalog();
+        });
+        subscribeLocalOrderDocs();
+      }
+
+      function clearFormError() {
+        formError.textContent = '';
+        formError.classList.add('hidden');
+      }
+
+      function failForm(message, element) {
+        formError.textContent = message;
+        formError.classList.remove('hidden');
+        if (element && typeof element.focus === 'function') {
+          try { element.focus({ preventScroll: true }); } catch (err) { element.focus(); }
+          if (typeof element.scrollIntoView === 'function') {
+            element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        } else if (typeof formError.scrollIntoView === 'function') {
+          formError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        return { ok: false };
+      }
+
+      function buildOrder() {
+        clearFormError();
+        var cat = getCategory(currentCategory);
+        var entry = currentCategory ? catalog[currentCategory] : null;
+        if (!cat || !entry || !entry.available) {
+          return failForm('Kategori yang dipilih tidak tersedia. Sila pilih kategori lain.', null);
+        }
+        var product = getSelectedProduct();
+        if (!product) {
+          return failForm('Sila pilih produk daripada katalog terlebih dahulu.', presetSelect.disabled ? null : presetSelect);
+        }
+        var itemName = String(product.name == null ? '' : product.name).trim();
+        if (itemName.length < 2) {
+          return failForm('Produk yang dipilih tidak sah. Sila pilih produk lain daripada katalog.', null);
+        }
+        var price = Number(product.price);
+        if (!isFinite(price) || price <= 0 || price > 100000) {
+          return failForm('Harga produk yang dipilih tidak sah. Sila pilih produk lain daripada katalog.', null);
+        }
+        var buyerName = buyerNameInput.value.trim();
+        if (buyerName.length < 2) {
+          return failForm('Nama pembeli wajib diisi (sekurang-kurangnya 2 aksara).', buyerNameInput);
+        }
+        var buyerWa = formatPhoneMY(buyerWaInput.value);
+        if (!/^60\d{8,12}$/.test(buyerWa)) {
+          return failForm('Nombor WhatsApp tidak sah. Contoh: 0123456789.', buyerWaInput);
+        }
+        if (selectedPayment !== 'TNG' && selectedPayment !== 'MAE') {
+          return failForm('Sila pilih kaedah bayaran TNG atau Maybank MAE QR.', null);
+        }
+        var fields = {};
+        var defs = getCategoryFields(currentCategory);
+        for (var i = 0; i < defs.length; i++) {
+          var def = defs[i];
+          var el = orderForm.elements[def.key];
+          var raw = el ? String(el.value == null ? '' : el.value).trim() : '';
+          if (def.required && !raw) {
+            return failForm(def.label.replace(' (Pilihan)', '') + ' wajib diisi.', el);
+          }
+          if (raw && def.minlength && raw.length < def.minlength) {
+            return failForm(def.label + ' terlalu pendek (minimum ' + def.minlength + ' aksara).', el);
+          }
+          if (raw && def.pattern) {
+            var re = new RegExp('^(?:' + def.pattern + ')$');
+            if (!re.test(raw)) {
+              return failForm(def.patternMsg || (def.label + ' tidak sah.'), el);
+            }
+          }
+          if (raw && def.type === 'select' && def.options && def.options.indexOf(raw) === -1) {
+            return failForm('Pilihan ' + def.label + ' tidak sah.', el);
+          }
+          fields[def.key] = raw;
+        }
+        return {
+          ok: true,
+          data: {
+            cat: cat,
+            itemName: itemName,
+            price: Math.round(price * 100) / 100,
+            buyerName: buyerName,
+            buyerWa: buyerWa,
+            fields: fields
+          }
+        };
+      }
+
+      function buildWaMessage(order) {
+        var lines = [
+          'Hai Admin Kedai Wapi! Saya ingin membuat order.',
+          '',
+          'ID Order: #' + order.id,
+          'Kategori: ' + order.categoryLabel,
+          'Item: ' + order.itemName,
+          'Harga: ' + formatRM(order.price),
+          'Bayaran: ' + paymentLabel(order.payment),
+          '',
+          'Maklumat Pembeli',
+          'Nama: ' + order.buyerName,
+          'WhatsApp: ' + order.buyerWa
+        ];
+        var defs = getCategoryFields(order.category);
+        if (defs.length) {
+          lines.push('', 'Detail ' + order.categoryLabel);
+          defs.forEach(function (def) {
+            var val = order.fields && order.fields[def.key] != null ? String(order.fields[def.key]).trim() : '';
+            if (val) {
+              lines.push(def.label.replace(' (Pilihan)', '') + ': ' + val);
+            }
+          });
+        }
+        lines.push('', 'Status: ' + order.status);
+        lines.push('', 'Mohon semakan dan maklumkan langkah seterusnya. Terima kasih!');
+        return lines.join('\n');
+      }
+
+      function buildWaUrl(order) {
+        return 'https://wa.me/' + encodeURIComponent(getSellerWa()) + '?text=' + encodeURIComponent(buildWaMessage(order));
+      }
+
+      function resetItemFields() {
+        selectedPresetId = '';
+        presetSelect.value = '';
+        itemNameInput.value = '';
+        itemPriceInput.value = '';
+        renderProductCards();
+        renderDynamicFields();
+        updateSummary();
+        clearFormError();
+      }
+
+      function showSuccess(order, waUrl) {
+        successText.textContent = 'Order #' + order.id + ' telah disimpan dengan status Menunggu. Jika WhatsApp tidak terbuka secara automatik, klik butang di bawah.';
+        waFallback.href = waUrl;
+        successBanner.classList.remove('hidden');
+        if (typeof successBanner.scrollIntoView === 'function') {
+          successBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }
+
+      function trackerOrderHtml(order) {
+        var status = ORDER_STATUSES.indexOf(order.status) >= 0 ? order.status : 'Menunggu';
+        var statusIndex = ORDER_STATUSES.indexOf(status);
+        if (statusIndex < 0) statusIndex = 0;
+        var cat = getCategory(order.category);
+        var catLabel = order.categoryLabel || (cat ? cat.label : 'Lain-lain');
+        var badgeCls = STATUS_BADGE[status] || STATUS_BADGE['Menunggu'];
+        var detailRows = '';
+        var defs = getCategoryFields(order.category);
+        defs.forEach(function (def) {
+          var val = order.fields && order.fields[def.key] != null ? String(order.fields[def.key]).trim() : '';
+          if (val) {
+            detailRows += '<div class="flex items-start justify-between gap-3 py-1.5">' +
+              '<dt class="shrink-0 text-[11px] text-slate-500">' + esc(def.label.replace(' (Pilihan)', '')) + '</dt>' +
+              '<dd class="break-words text-right text-[11px] font-medium text-slate-200">' + esc(val) + '</dd>' +
+            '</div>';
+          }
+        });
+        var stepsHtml = ORDER_STATUSES.map(function (step, i) {
+          var done = i <= statusIndex;
+          var current = i === statusIndex;
+          var dotCls = done ? 'border-sky-400 bg-sky-400 text-slate-950' : 'border-white/15 bg-[#0a1024] text-slate-600';
+          var ringCls = current ? ' ring-4 ring-sky-400/15' : '';
+          return '<li class="relative z-10 flex flex-col items-center gap-2 text-center">' +
+            '<span class="flex h-[18px] w-[18px] items-center justify-center rounded-full border text-[9px] font-black ' + dotCls + ringCls + '">' + (done ? '&#10003;' : '') + '</span>' +
+            '<span class="text-[10px] font-semibold ' + (done ? 'text-slate-200' : 'text-slate-500') + '">' + esc(step) + '</span>' +
+          '</li>';
+        }).join('');
+        var fillWidth = statusIndex <= 0 ? '0%' : (statusIndex === 1 ? '33.3333%' : '66.6667%');
+        var timeline = '<div class="relative mt-4">' +
+          '<div class="absolute top-[8px] h-0.5 rounded-full bg-white/10" style="left:16.6667%;right:16.6667%"></div>' +
+          '<div class="absolute top-[8px] h-0.5 rounded-full bg-sky-400 transition-all duration-500" style="left:16.6667%;width:' + fillWidth + '"></div>' +
+          '<ol class="relative grid grid-cols-3">' + stepsHtml + '</ol>' +
+        '</div>';
+
+        return '<div class="overflow-hidden rounded-2xl border border-white/10 bg-black/25">' +
+          '<div class="flex items-start justify-between gap-3 border-b border-white/5 p-4">' +
+            '<div class="min-w-0">' +
+              '<p class="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500">ID Order</p>' +
+              '<p class="mt-1 truncate font-mono text-lg font-extrabold tracking-tight text-white">#' + esc(order.id) + '</p>' +
+            '</div>' +
+            '<span class="shrink-0 rounded-full border px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider ' + badgeCls + '">' + esc(status) + '</span>' +
+          '</div>' +
+          '<div class="space-y-4 p-4">' +
+            '<div class="flex items-start justify-between gap-3">' +
+              '<div class="min-w-0">' +
+                '<p class="break-words text-sm font-bold leading-snug text-white">' + esc(order.itemName || 'Item') + '</p>' +
+                '<p class="mt-1 text-[11px] text-slate-400">' + esc(catLabel) + '</p>' +
+              '</div>' +
+              '<p class="shrink-0 text-sm font-extrabold text-sky-300">' + esc(formatRM(order.price)) + '</p>' +
+            '</div>' +
+            '<dl class="grid grid-cols-2 gap-x-3 gap-y-2 rounded-xl border border-white/5 bg-white/[0.02] p-3 text-[11px]">' +
+              '<div><dt class="text-slate-500">Pembeli</dt><dd class="mt-0.5 truncate font-semibold text-slate-200">' + esc(order.buyerName || '-') + '</dd></div>' +
+              '<div><dt class="text-slate-500">Bayaran</dt><dd class="mt-0.5 font-semibold text-slate-200">' + esc(paymentLabel(order.payment)) + '</dd></div>' +
+              '<div class="col-span-2"><dt class="text-slate-500">Dibuat</dt><dd class="mt-0.5 font-medium text-slate-300">' + esc(formatDate(order.createdAt)) + '</dd></div>' +
+            '</dl>' +
+            (detailRows ? '<dl class="divide-y divide-white/5 rounded-xl border border-white/5 bg-white/[0.02] px-3">' + detailRows + '</dl>' : '') +
+            '<div>' +
+              '<p class="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500">Status Perjalanan</p>' +
+              timeline +
+              '<p class="mt-3 text-[10px] text-slate-500">Dikemas kini: ' + esc(formatDate(order.updatedAt || order.createdAt)) + '</p>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      }
+
+      function renderTracker() {
+        if (!lastTrackedId) {
+          var notice = trackNotice || 'Masukkan ID order seperti #WP-1234 untuk melihat status semasa.';
+          var tone = trackNotice
+            ? 'border-amber-400/25 bg-amber-400/[0.06] text-amber-200'
+            : 'border-white/10 bg-white/[0.02] text-slate-400';
+          trackerResult.innerHTML = '<div class="rounded-2xl border border-dashed px-4 py-5 text-center text-xs leading-relaxed ' + tone + '">' + esc(notice) + '</div>';
+          return;
+        }
+        var order = null;
+        for (var i = 0; i < orders.length; i++) {
+          if (normalizeOrderId(orders[i].id) === lastTrackedId) { order = orders[i]; break; }
+        }
+        if (!order) {
+          trackerResult.innerHTML = '<div class="rounded-2xl border border-rose-400/20 bg-rose-400/[0.06] p-4">' +
+            '<p class="text-sm font-semibold text-rose-200">Order tidak dijumpai</p>' +
+            '<p class="mt-1 text-xs leading-relaxed text-slate-400">Tiada rekod untuk <span class="font-mono font-semibold text-slate-200">#' + esc(lastTrackedId) + '</span>. Semak semula ID order anda.</p>' +
+          '</div>';
+          return;
+        }
+        trackerResult.innerHTML = trackerOrderHtml(order);
+      }
+
+      categoryGrid.addEventListener('click', function (event) {
+        var el = event.target;
+        while (el && el !== categoryGrid && !(el.getAttribute && el.getAttribute('data-category'))) {
+          el = el.parentNode;
+        }
+        if (!el || el === categoryGrid) return;
+        var catId = el.getAttribute('data-category');
+        var entry = catId ? catalog[catId] : null;
+        if (!entry || !entry.available || currentCategory === catId) return;
+        currentCategory = catId;
+        selectedPresetId = '';
+        itemNameInput.value = '';
+        itemPriceInput.value = '';
+        renderCategories();
+        renderPresets();
+        renderProductCards();
+        renderDynamicFields();
+        syncPriceLabel();
+        updateSummary();
+        updateFormAvailability();
+        renderOrderHero();
+        clearFormError();
+      });
+
+      productCards.addEventListener('click', function (event) {
+        var el = event.target;
+        while (el && el !== productCards && !(el.getAttribute && el.getAttribute('data-product-id'))) {
+          el = el.parentNode;
+        }
+        if (!el || el === productCards) return;
+        var productId = el.getAttribute('data-product-id');
+        var entry = catalog[currentCategory];
+        var list = entry && entry.available && Array.isArray(entry.products) ? entry.products : [];
+        var found = null;
+        for (var i = 0; i < list.length; i++) {
+          if (list[i].id === productId) { found = list[i]; break; }
+        }
+        if (!found) return;
+        selectedPresetId = found.id;
+        itemNameInput.value = found.name;
+        itemPriceInput.value = String(found.price);
+        presetSelect.value = found.id;
+        clearFormError();
+        renderProductCards();
+        updateSummary();
+      });
+
+      presetSelect.addEventListener('change', function () {
+        var val = presetSelect.value;
+        clearFormError();
+        var entry = catalog[currentCategory];
+        var list = entry && Array.isArray(entry.products) ? entry.products : [];
+        var found = null;
+        for (var i = 0; i < list.length; i++) {
+          if (list[i].id === val) { found = list[i]; break; }
+        }
+        if (found) {
+          selectedPresetId = found.id;
+          itemNameInput.value = found.name;
+          itemPriceInput.value = String(found.price);
+        } else {
+          selectedPresetId = '';
+          itemNameInput.value = '';
+          itemPriceInput.value = '';
+        }
+        renderProductCards();
+        updateSummary();
+      });
+
+      orderForm.addEventListener('input', function (event) {
+        var target = event.target;
+        clearFormError();
+        if (target === itemNameInput || target === itemPriceInput) {
+          syncPresetInputs();
+        }
+        updateSummary();
+      });
+
+      orderForm.addEventListener('change', function (event) {
+        var target = event.target;
+        if (target && target.name === 'payment') {
+          selectedPayment = target.value === 'MAE' ? 'MAE' : 'TNG';
+          syncPaymentUI();
+          updateSummary();
+          clearFormError();
+        }
+      });
+
+      buyerWaInput.addEventListener('blur', function () {
+        if (buyerWaInput.value.trim()) {
+          buyerWaInput.value = formatPhoneMY(buyerWaInput.value);
+        }
+      });
+
+      orderForm.addEventListener('submit', async function (event) {
+        event.preventDefault();
+        if (isSubmitting) return;
+        var result = buildOrder();
+        if (!result.ok) return;
+        isSubmitting = true;
+        submitBtn.disabled = true;
+        submitLabel.textContent = 'Menghantar order...';
+        var waWindow = null;
+        try { waWindow = window.open('about:blank', '_blank'); } catch (err) { waWindow = null; }
+        try {
+          var data = result.data;
+          var now = new Date().toISOString();
+          var orderId = generateOrderId(orders);
+          var orderRef = doc(collection(db, 'orders'));
+          var orderData = {
+            id: orderId,
+            status: 'Menunggu',
+            category: data.cat.id,
+            categoryLabel: data.cat.label,
+            itemName: data.itemName,
+            price: data.price,
+            fields: data.fields,
+            buyerName: data.buyerName,
+            buyerWa: data.buyerWa,
+            payment: selectedPayment,
+            createdAt: now,
+            updatedAt: now
+          };
+          await withTimeout(setDoc(orderRef, orderData), 20000);
+          var order = Object.assign({}, orderData, { _docId: orderRef.id });
+          orders = [order].concat(orders);
+          saveOrders(orders);
+          subscribeOrderDoc(orderRef.id);
+          lastTrackedId = order.id;
+          trackNotice = '';
+          trackInput.value = '#' + order.id;
+          renderTracker();
+          var waUrl = buildWaUrl(order);
+          showSuccess(order, waUrl);
+          resetItemFields();
+          if (waWindow && !waWindow.closed) {
+            try {
+              waWindow.opener = null;
+              waWindow.location.href = waUrl;
+            } catch (err) {
+              waWindow = null;
+            }
+          }
+          if (!waWindow) {
+            try { window.open(waUrl, '_blank', 'noopener'); } catch (err) {}
+          }
+        } catch (err) {
+          if (waWindow && !waWindow.closed) {
+            try { waWindow.close(); } catch (e) {}
+          }
+          failForm(orderSubmitError(err), null);
+        } finally {
+          isSubmitting = false;
+          submitLabel.textContent = 'Hantar Order via WhatsApp';
+          submitBtn.disabled = false;
+          updateFormAvailability();
+        }
+      });
+
+      successDismiss.addEventListener('click', function () {
+        successBanner.classList.add('hidden');
+      });
+
+      successTrackBtn.addEventListener('click', function () {
+        openView('track');
+        window.setTimeout(function () {
+          trackInput.focus();
+          if (typeof trackInput.select === 'function') trackInput.select();
+        }, 360);
+      });
+
+      trackInput.addEventListener('input', function () {
+        var cleaned = trackInput.value.toUpperCase().replace(/[^A-Z0-9#\-]/g, '').slice(0, 10);
+        if (trackInput.value !== cleaned) trackInput.value = cleaned;
+      });
+
+      trackForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        trackNotice = '';
+        var raw = trackInput.value.trim();
+        if (!raw) {
+          lastTrackedId = '';
+          trackNotice = 'Sila masukkan ID order terlebih dahulu.';
+          renderTracker();
+          trackInput.focus();
+          return;
+        }
+        lastTrackedId = normalizeOrderId(raw);
+        trackInput.value = '#' + lastTrackedId;
+        renderTracker();
+      });
+
+      window.addEventListener('storage', function (event) {
+        if (event.key === null || event.key === ORDERS_KEY) {
+          orders = readOrders();
+          subscribeLocalOrderDocs();
+          if (lastTrackedId) renderTracker();
+        }
+      });
+
+      document.addEventListener('click', function (event) {
+        var navEl = closestAttr(event.target, 'data-nav');
+        if (navEl) {
+          event.preventDefault();
+          var target = navEl.getAttribute('data-nav');
+          if (target === 'track') {
+            openView('track');
+          } else if (target === 'services') {
+            if (currentView !== 'home') openView('home', { scroll: false });
+            scrollToId('servis');
+          } else if (target === 'faq') {
+            if (currentView !== 'home') openView('home', { scroll: false });
+            scrollToId('faq');
+          } else {
+            openView('home');
+          }
+          return;
+        }
+        var infoEl = closestAttr(event.target, 'data-info');
+        if (infoEl) {
+          openInfo(infoEl.getAttribute('data-info'));
+          return;
+        }
+        var openCatEl = closestAttr(event.target, 'data-open-cat');
+        if (openCatEl) {
+          openOrder(openCatEl.getAttribute('data-open-cat'), openCatEl.getAttribute('data-open-product'));
+          return;
+        }
+        var filterEl = closestAttr(event.target, 'data-filter');
+        if (filterEl) {
+          activeFilter = filterEl.getAttribute('data-filter') || 'all';
+          showAllServices = false;
+          searchQuery = '';
+          if (globalSearch) globalSearch.value = '';
+          if (heroSearchInput) heroSearchInput.value = '';
+          renderFilterChips();
+          renderServiceGrid();
+          return;
+        }
+        var bannerEl = closestAttr(event.target, 'data-banner');
+        if (bannerEl) {
+          goBanner(Number(bannerEl.getAttribute('data-banner')) || 0);
+          startBanner();
+        }
+      });
+
+      orderBackBtn.addEventListener('click', function () {
+        openView('home');
+      });
+
+      showMoreBtn.addEventListener('click', function () {
+        showAllServices = !showAllServices;
+        renderServiceGrid();
+      });
+
+      bannerPrev.addEventListener('click', function () {
+        goBanner(bannerIndex - 1);
+        startBanner();
+      });
+
+      bannerNext.addEventListener('click', function () {
+        goBanner(bannerIndex + 1);
+        startBanner();
+      });
+
+      globalSearch.addEventListener('input', function () {
+        setSearchQuery(globalSearch.value, 'global', false);
+      });
+
+      heroSearchInput.addEventListener('input', function () {
+        setSearchQuery(heroSearchInput.value, 'hero', false);
+      });
+
+      heroSearchForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        setSearchQuery(heroSearchInput.value, 'hero', true);
+      });
+
+      infoModalClose.addEventListener('click', closeInfo);
+
+      infoModal.addEventListener('click', function (event) {
+        if (event.target === infoModal) closeInfo();
+      });
+
+      document.addEventListener('keydown', function (event) {
+        if ((event.key === 'Escape' || event.key === 'Esc') && !infoModal.classList.contains('hidden')) {
+          closeInfo();
+        }
+      });
+
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) {
+          pauseJustBought();
+        } else if (currentView === 'home' && jbConfig.enabled && !jbShowing) {
+          scheduleJustBought(2200);
+        }
+      });
+
+      goBanner(0);
+      startBanner();
+      syncContactLinks();
+      applyJustBoughtConfig(null);
+      var checkedPayment = orderForm.querySelector('input[name="payment"]:checked');
+      selectedPayment = checkedPayment && checkedPayment.value === 'MAE' ? 'MAE' : 'TNG';
+      refreshStoreUI();
+      renderOrderHero();
+      syncPaymentUI();
+      renderTracker();
+      startCloudListeners();
+    })();
+  </script>
+</body>
+</html>
