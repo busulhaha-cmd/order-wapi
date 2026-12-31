@@ -3,21 +3,35 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#030817">
+  <meta name="theme-color" content="#0b0716">
   <meta name="description" content="Kedai Wapi - Top up Diamond MLBB, Robux, beli akaun dan produk digital. Harga telus, order melalui WhatsApp dan track status secara langsung.">
   <title>Kedai Wapi | Top Up &amp; Servis Digital</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23070d20'/%3E%3Cpath d='M22 16h20l8 10-18 22-18-22z' fill='%2338bdf8'/%3E%3Cpath d='M22 16h20l-5 10H17z' fill='%237dd3fc'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23120c20'/%3E%3Cpath d='M22 16h20l8 10-18 22-18-22z' fill='%23e879f9'/%3E%3Cpath d='M22 16h20l-5 10H17z' fill='%23fbcfe8'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sky: { 50: '#faf5ff', 100: '#f3e8ff', 200: '#e9d5ff', 300: '#d8b4fe', 400: '#c084fc', 500: '#a855f7', 600: '#9333ea', 700: '#7e22ce', 800: '#6b21a8', 900: '#581c87', 950: '#3b0764' },
+            blue: { 50: '#fdf2f8', 100: '#fce7f3', 200: '#fbcfe8', 300: '#f9a8d4', 400: '#f472b6', 500: '#ec4899', 600: '#db2777', 700: '#be185d', 800: '#9d174d', 900: '#831843', 950: '#500724' },
+            cyan: { 50: '#fdf4ff', 100: '#fae8ff', 200: '#f5d0fe', 300: '#f0abfc', 400: '#e879f9', 500: '#d946ef', 600: '#c026d3', 700: '#a21caf', 800: '#86198f', 900: '#701a75', 950: '#4a044e' },
+            indigo: { 50: '#f5f3ff', 100: '#ede9fe', 200: '#ddd6fe', 300: '#c4b5fd', 400: '#a78bfa', 500: '#8b5cf6', 600: '#7c3aed', 700: '#6d28d9', 800: '#5b21b6', 900: '#4c1d95', 950: '#2e1065' }
+          }
+        }
+      }
+    };
+  </script>
   <style>
     :root { color-scheme: dark; }
     html { scroll-behavior: smooth; }
     body {
       min-height: 100vh;
-      background-color: #030817;
-      color: #e2e8f0;
+      background-color: #0b0716;
+      color: #e6e0f0;
       font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
@@ -29,10 +43,10 @@
       inset: 0;
       z-index: -2;
       background:
-        radial-gradient(64rem 38rem at 12% -10%, rgba(37, 99, 235, 0.30), transparent 62%),
-        radial-gradient(52rem 32rem at 95% 0%, rgba(14, 165, 233, 0.20), transparent 64%),
-        radial-gradient(50rem 36rem at 50% 112%, rgba(29, 78, 216, 0.16), transparent 62%),
-        #030817;
+        radial-gradient(64rem 38rem at 12% -10%, rgba(147, 51, 234, 0.28), transparent 62%),
+        radial-gradient(52rem 32rem at 95% 0%, rgba(236, 72, 153, 0.17), transparent 64%),
+        radial-gradient(50rem 36rem at 50% 112%, rgba(168, 85, 247, 0.16), transparent 62%),
+        #0b0716;
     }
     body::after {
       content: "";
@@ -41,22 +55,30 @@
       z-index: -1;
       pointer-events: none;
       background-image:
-        linear-gradient(rgba(147, 197, 253, 0.045) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(147, 197, 253, 0.045) 1px, transparent 1px);
+        linear-gradient(rgba(192, 132, 252, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(192, 132, 252, 0.045) 1px, transparent 1px);
       background-size: 52px 52px;
       -webkit-mask-image: radial-gradient(ellipse 85% 58% at 50% 0%, black 18%, transparent 76%);
       mask-image: radial-gradient(ellipse 85% 58% at 50% 0%, black 18%, transparent 76%);
     }
+    #bgFx {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 30;
+    }
     .glass {
-      background: rgba(8, 15, 36, 0.62);
-      border: 1px solid rgba(147, 197, 253, 0.10);
+      background: rgba(20, 14, 35, 0.62);
+      border: 1px solid rgba(192, 132, 252, 0.10);
       -webkit-backdrop-filter: blur(18px);
       backdrop-filter: blur(18px);
       box-shadow: 0 24px 70px -38px rgba(0, 0, 0, 0.95);
     }
     .glass-strong {
-      background: linear-gradient(180deg, rgba(13, 22, 48, 0.86), rgba(4, 9, 24, 0.82));
-      border: 1px solid rgba(147, 197, 253, 0.12);
+      background: linear-gradient(180deg, rgba(28, 19, 50, 0.88), rgba(11, 7, 22, 0.86));
+      border: 1px solid rgba(192, 132, 252, 0.12);
       -webkit-backdrop-filter: blur(22px);
       backdrop-filter: blur(22px);
       box-shadow: 0 30px 90px -44px rgba(0, 0, 0, 0.98), inset 0 1px 0 rgba(255, 255, 255, 0.05);
@@ -67,19 +89,19 @@
       font-weight: 800;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: #7dd3fc;
+      color: #d8b4fe;
     }
     .field-label {
       display: block;
       margin-bottom: 0.45rem;
       font-size: 0.74rem;
       font-weight: 600;
-      color: #cbd5e1;
+      color: #d4cbe4;
     }
     .field {
       width: 100%;
       border-radius: 0.9rem;
-      border: 1px solid rgba(147, 197, 253, 0.14);
+      border: 1px solid rgba(192, 132, 252, 0.14);
       background-color: rgba(255, 255, 255, 0.04);
       padding: 0.78rem 0.95rem;
       color: #f8fafc;
@@ -88,12 +110,12 @@
       outline: none;
       transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
     }
-    .field::placeholder { color: #5b6880; }
-    .field:hover { border-color: rgba(147, 197, 253, 0.26); }
+    .field::placeholder { color: #7d7696; }
+    .field:hover { border-color: rgba(192, 132, 252, 0.26); }
     .field:focus {
-      border-color: rgba(56, 189, 248, 0.7);
+      border-color: rgba(192, 132, 252, 0.7);
       background-color: rgba(255, 255, 255, 0.06);
-      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.13);
+      box-shadow: 0 0 0 4px rgba(192, 132, 252, 0.13);
     }
     select.field {
       appearance: none;
@@ -104,23 +126,23 @@
       background-position: right 0.85rem center;
       background-size: 1rem 1rem;
     }
-    select.field option { background-color: #0b1226; color: #e2e8f0; }
+    select.field option { background-color: #171226; color: #e6e0f0; }
     textarea.field { resize: vertical; min-height: 96px; }
     .field:disabled { opacity: 0.55; cursor: not-allowed; }
     #successBanner, #trackerCard, #orderForm { scroll-margin-top: 7rem; }
     #servis, #faq, #track { scroll-margin-top: 4.75rem; }
-    ::selection { background: rgba(56, 189, 248, 0.3); color: #ffffff; }
+    ::selection { background: rgba(192, 132, 252, 0.3); color: #ffffff; }
 
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
     .gradient-text {
-      background: linear-gradient(92deg, #93c5fd 0%, #38bdf8 42%, #60a5fa 72%, #a5b4fc 100%);
+      background: linear-gradient(92deg, #c084fc 0%, #d96bf5 40%, #f254a2 74%, #fb7185 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
     }
-    .glow-blue { box-shadow: 0 22px 55px -22px rgba(37, 99, 235, 0.85); }
+    .glow-blue { box-shadow: 0 22px 55px -22px rgba(217, 70, 239, 0.7); }
 
     .nav-pill {
       position: relative;
@@ -131,41 +153,45 @@
       padding: 0.5rem 0.85rem;
       font-size: 0.75rem;
       font-weight: 700;
-      color: #94a3b8;
+      color: #b8b2cc;
       white-space: nowrap;
       transition: color 0.18s ease, background-color 0.18s ease;
     }
-    .nav-pill:hover { color: #ffffff; background: rgba(59, 130, 246, 0.12); }
-    .nav-pill.is-active { color: #ffffff; background: rgba(59, 130, 246, 0.18); box-shadow: inset 0 0 0 1px rgba(96, 165, 250, 0.35); }
+    .nav-pill:hover { color: #ffffff; background: rgba(168, 85, 247, 0.14); }
+    .nav-pill.is-active {
+      color: #ffffff;
+      background: linear-gradient(135deg, #9333ea 0%, #c084fc 100%);
+      box-shadow: 0 10px 26px -12px rgba(168, 85, 247, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
 
     .chip {
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
       border-radius: 9999px;
-      border: 1px solid rgba(147, 197, 253, 0.14);
+      border: 1px solid rgba(192, 132, 252, 0.16);
       background: rgba(255, 255, 255, 0.035);
       padding: 0.5rem 0.9rem;
       font-size: 0.72rem;
       font-weight: 700;
-      color: #cbd5e1;
+      color: #d4cbe4;
       white-space: nowrap;
       cursor: pointer;
       transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
     }
-    .chip:hover { border-color: rgba(96, 165, 250, 0.45); color: #ffffff; }
+    .chip:hover { border-color: rgba(216, 180, 254, 0.5); color: #ffffff; }
     .chip.is-active {
-      border-color: rgba(96, 165, 250, 0.70);
-      background: linear-gradient(135deg, rgba(37, 99, 235, 0.45), rgba(14, 165, 233, 0.30));
+      border-color: rgba(192, 132, 252, 0.7);
+      background: linear-gradient(135deg, rgba(147, 51, 234, 0.55), rgba(236, 72, 153, 0.4));
       color: #ffffff;
-      box-shadow: 0 12px 32px -18px rgba(37, 99, 235, 0.9);
+      box-shadow: 0 12px 32px -18px rgba(217, 70, 239, 0.85);
     }
 
     .service-card { transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease; }
     .service-card:hover {
       transform: translateY(-4px);
-      border-color: rgba(96, 165, 250, 0.42);
-      box-shadow: 0 26px 60px -34px rgba(37, 99, 235, 0.75);
+      border-color: rgba(192, 132, 252, 0.45);
+      box-shadow: 0 26px 60px -34px rgba(168, 85, 247, 0.6);
     }
 
     .banner-viewport { overflow: hidden; border-radius: 1.5rem; }
@@ -178,7 +204,7 @@
       background: rgba(255, 255, 255, 0.28);
       transition: width 0.25s ease, background-color 0.25s ease;
     }
-    .banner-dot.is-active { width: 1.4rem; background: #60a5fa; }
+    .banner-dot.is-active { width: 1.4rem; background: #e879f9; }
 
     .faq-item summary { list-style: none; cursor: pointer; }
     .faq-item summary::-webkit-details-marker { display: none; }
@@ -193,9 +219,9 @@
     }
     .jb-toast.is-show { transform: translateY(0) scale(1); opacity: 1; }
 
-    .modal-backdrop { background: rgba(2, 6, 20, 0.78); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+    .modal-backdrop { background: rgba(7, 4, 18, 0.8); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
     .modal-body h3 { color: #ffffff; font-weight: 700; font-size: 0.9rem; margin-top: 1.1rem; }
-    .modal-body p, .modal-body li { color: #cbd5e1; font-size: 0.8rem; line-height: 1.7; }
+    .modal-body p, .modal-body li { color: #d4cbe4; font-size: 0.8rem; line-height: 1.7; }
     .modal-body ul { list-style: disc; padding-left: 1.1rem; margin-top: 0.45rem; display: grid; gap: 0.3rem; }
 
     .fade-up { animation: fadeUp 0.55s ease both; }
@@ -209,11 +235,11 @@
   </style>
 </head>
 <body>
-  <header class="sticky top-0 z-50 border-b border-sky-400/[0.08] bg-[#030817]/85 backdrop-blur-2xl">
+  <header class="sticky top-0 z-50 border-b border-sky-400/[0.08] bg-[#0b0716]/85 backdrop-blur-2xl">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
       <div class="flex items-center gap-x-3 py-3 lg:h-16 lg:py-0">
         <a href="./" data-nav="home" class="order-1 inline-flex shrink-0 items-center gap-2.5 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/70">
-          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 via-sky-400 to-cyan-300 text-slate-950 shadow-[0_10px_30px_-10px_rgba(56,189,248,0.95)]">
+          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 via-sky-400 to-cyan-300 text-white shadow-[0_10px_30px_-10px_rgba(236,72,153,0.85)]">
             <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
               <path d="M6 3h12l4 6-10 12L2 9l4-6Z"></path>
               <path d="M2 9h20M9 3l3 6 3-6M12 21 9 9M12 21l3-12"></path>
@@ -221,7 +247,7 @@
           </span>
           <span class="leading-tight">
             <span class="block text-sm font-extrabold tracking-tight text-white">Kedai Wapi</span>
-            <span class="block text-[10px] font-semibold uppercase tracking-[0.18em] text-sky-300/70">Top Up &amp; Servis Digital</span>
+            <span class="block text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-400/80">Top Up &amp; Servis Digital</span>
           </span>
         </a>
 
@@ -239,11 +265,11 @@
         </nav>
 
         <div class="order-3 ml-auto flex items-center gap-2 lg:order-4 lg:ml-0">
-          <a id="headerAdmin" href="./admin.html" aria-label="Buka Admin Panel" title="Admin Panel" class="inline-flex items-center gap-1.5 rounded-xl border border-sky-400/20 bg-sky-400/[0.06] px-2.5 py-2 text-xs font-bold text-sky-200 transition hover:bg-sky-400/15 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/70">
+          <a id="headerAdmin" href="./admin.html" aria-label="Buka Admin Panel" title="Admin Panel" class="inline-flex items-center gap-1.5 rounded-xl border border-sky-400/20 bg-white/[0.03] px-2.5 py-2 text-xs font-bold text-slate-100 transition hover:bg-sky-400/15 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/70">
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.4 3.4 8.3 8 9 4.6-.7 8-4.6 8-9V6l-8-3Z"></path><path d="M9.5 12.5 11 14l3.5-3.5"></path></svg>
             <span class="hidden sm:inline">Admin</span>
           </a>
-          <a id="headerCs" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-xl border border-emerald-400/25 bg-emerald-400/10 px-3 py-2 text-xs font-bold text-emerald-200 transition hover:bg-emerald-400/20 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300/70">
+          <a id="headerCs" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-xl border border-pink-400/25 bg-pink-500/10 px-3 py-2 text-xs font-bold text-pink-300 transition hover:bg-pink-500/20 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-300/70">
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.2A8.4 8.4 0 1 1 21 11.5Z"></path></svg>
             <span class="hidden sm:inline">WhatsApp CS</span>
             <span class="sm:hidden">CS</span>
@@ -260,7 +286,7 @@
   </header>
 
   <!-- Mobile search + nav: scrolls with page (not sticky) -->
-  <div class="border-b border-sky-400/[0.08] bg-[#030817]/70 backdrop-blur-xl lg:hidden">
+  <div class="border-b border-sky-400/[0.08] bg-[#0b0716]/70 backdrop-blur-xl lg:hidden">
     <div class="mx-auto max-w-7xl px-4 pb-3 pt-2.5 sm:px-6">
       <form id="mobileSearchForm" class="relative w-full" novalidate>
         <label for="mobileSearch" class="sr-only">Cari servis atau produk</label>
@@ -281,12 +307,12 @@
     <!-- ============ HOME VIEW ============ -->
     <section id="viewHome">
       <div class="mx-auto max-w-7xl px-4 pt-8 sm:px-6 lg:pt-12">
-        <div class="grid gap-8 lg:grid-cols-12 lg:items-center">
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
           <div class="fade-up lg:col-span-6 xl:col-span-6">
-            <div class="inline-flex items-center gap-2 rounded-full border border-sky-400/25 bg-sky-400/[0.08] px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.18em] text-sky-300">
+            <div class="inline-flex items-center gap-2 rounded-full border border-pink-400/30 bg-pink-500/[0.08] px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.18em] text-pink-300">
               <span class="relative flex h-2 w-2" aria-hidden="true">
-                <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-sky-400 opacity-60"></span>
-                <span class="relative inline-flex h-2 w-2 rounded-full bg-sky-400"></span>
+                <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-pink-400 opacity-60"></span>
+                <span class="relative inline-flex h-2 w-2 rounded-full bg-pink-400"></span>
               </span>
               Top Up, Akaun &amp; Produk Digital
             </div>
@@ -299,11 +325,11 @@
               Pilih servis, lengkapkan detail, dan hantar order terus ke WhatsApp kami. Setiap order mendapat ID unik untuk semakan status bila-bila masa.
             </p>
 
-            <form id="heroSearchForm" class="mt-6 flex max-w-xl items-center gap-2 rounded-2xl border border-sky-400/20 bg-white/[0.05] p-1.5 shadow-[0_24px_60px_-36px_rgba(37,99,235,0.9)] backdrop-blur-xl" novalidate>
+            <form id="heroSearchForm" class="mt-6 flex max-w-xl items-center gap-2 rounded-2xl border border-sky-400/20 bg-white/[0.05] p-1.5 shadow-[0_24px_60px_-36px_rgba(168,85,247,0.55)] backdrop-blur-xl" novalidate>
               <svg class="ml-2.5 h-4 w-4 shrink-0 text-sky-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path></svg>
               <label for="heroSearchInput" class="sr-only">Cari servis atau produk</label>
               <input id="heroSearchInput" type="search" autocomplete="off" placeholder="Cari Diamond MLBB, Robux, Netflix..." class="min-w-0 flex-1 bg-transparent px-1 py-2.5 text-sm text-white outline-none placeholder:text-slate-500">
-              <button id="heroSearchBtn" type="submit" class="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-gradient-to-r from-blue-500 to-sky-400 px-3.5 py-2 text-[11px] font-extrabold sm:px-4 sm:py-2.5 sm:text-xs text-slate-950 transition hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/70">
+              <button id="heroSearchBtn" type="submit" class="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-gradient-to-r from-fuchsia-500 to-pink-500 px-3.5 py-2 text-[11px] font-extrabold text-white sm:px-4 sm:py-2.5 sm:text-xs transition hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-300/70">
                 Cari
               </button>
             </form>
@@ -683,7 +709,7 @@
                   <div class="mt-4 grid gap-3 sm:grid-cols-2">
                     <label class="relative flex cursor-pointer items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-4 transition hover:border-white/20 has-[:checked]:border-sky-400/60 has-[:checked]:bg-sky-400/[0.08]">
                       <input type="radio" name="payment" value="TNG" class="peer sr-only" checked>
-                      <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/5 text-transparent transition peer-checked:border-sky-400 peer-checked:bg-sky-400 peer-checked:text-slate-950 peer-focus-visible:ring-2 peer-focus-visible:ring-sky-300/70 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-[#0a1024]" aria-hidden="true">
+                      <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/5 text-transparent transition peer-checked:border-sky-400 peer-checked:bg-sky-400 peer-checked:text-slate-950 peer-focus-visible:ring-2 peer-focus-visible:ring-sky-300/70 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-[#120c20]" aria-hidden="true">
                         <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
                           <path d="m5 12 4 4L19 6"></path>
                         </svg>
@@ -696,7 +722,7 @@
                     </label>
                     <label class="relative flex cursor-pointer items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-4 transition hover:border-white/20 has-[:checked]:border-sky-400/60 has-[:checked]:bg-sky-400/[0.08]">
                       <input type="radio" name="payment" value="MAE" class="peer sr-only">
-                      <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/5 text-transparent transition peer-checked:border-sky-400 peer-checked:bg-sky-400 peer-checked:text-slate-950 peer-focus-visible:ring-2 peer-focus-visible:ring-sky-300/70 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-[#0a1024]" aria-hidden="true">
+                      <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/5 text-transparent transition peer-checked:border-sky-400 peer-checked:bg-sky-400 peer-checked:text-slate-950 peer-focus-visible:ring-2 peer-focus-visible:ring-sky-300/70 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-[#120c20]" aria-hidden="true">
                         <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
                           <path d="m5 12 4 4L19 6"></path>
                         </svg>
@@ -713,7 +739,7 @@
 
                 <div class="border-t border-white/5 pt-7">
                   <div id="formError" class="mb-4 hidden rounded-2xl border border-rose-400/25 bg-rose-400/10 px-4 py-3 text-sm leading-relaxed text-rose-200" role="alert"></div>
-                  <button id="submitBtn" type="submit" class="glow-blue group flex w-full items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-blue-500 via-sky-400 to-cyan-300 px-5 py-4 text-sm font-extrabold text-slate-950 transition hover:brightness-110 active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#030817] disabled:cursor-not-allowed disabled:opacity-60">
+                  <button id="submitBtn" type="submit" class="glow-blue group flex w-full items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-purple-600 via-fuchsia-500 to-pink-500 px-5 py-4 text-sm font-extrabold text-white transition hover:brightness-110 active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b0716] disabled:cursor-not-allowed disabled:opacity-60">
                     <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.2A8.4 8.4 0 1 1 21 11.5Z"></path>
                     </svg>
@@ -736,7 +762,7 @@
               </div>
               <div class="space-y-3 p-5">
                 <div id="summaryPreview" class="hidden items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-3">
-                  <span id="summaryPreviewMedia" class="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-[#0b1226] text-slate-500" aria-hidden="true"></span>
+                  <span id="summaryPreviewMedia" class="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-[#171226] text-slate-500" aria-hidden="true"></span>
                   <div class="min-w-0">
                     <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-slate-500">Produk dipilih</p>
                     <p id="summaryPreviewDesc" class="mt-1 break-words text-xs font-semibold leading-snug text-slate-200"></p>
@@ -765,7 +791,7 @@
             <section class="glass rounded-3xl p-5">
               <p class="eyebrow">Perlukan bantuan?</p>
               <p class="mt-2 text-xs leading-relaxed text-slate-400">Ada soalan tentang pakej atau proses? Admin sedia membantu melalui WhatsApp.</p>
-              <a id="asideCs" href="#" target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-emerald-400/25 bg-emerald-400/10 px-4 py-3 text-xs font-bold text-emerald-200 transition hover:bg-emerald-400/20 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300/70">
+              <a id="asideCs" href="#" target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-pink-400/25 bg-pink-500/10 px-4 py-3 text-xs font-bold text-pink-300 transition hover:bg-pink-500/20 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-300/70">
                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.2A8.4 8.4 0 1 1 21 11.5Z"></path></svg>
                 WhatsApp Admin
               </a>
@@ -807,7 +833,7 @@
           <form id="trackForm" class="mt-4 flex flex-col gap-2 sm:flex-row" novalidate>
             <label for="trackInput" class="sr-only">ID Order</label>
             <input id="trackInput" name="trackId" type="text" maxlength="10" placeholder="#WP-1234" autocomplete="off" spellcheck="false" class="field min-w-0 flex-1 font-mono uppercase tracking-wide">
-            <button type="submit" class="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-2xl bg-gradient-to-r from-blue-500 to-sky-400 px-5 py-3 text-xs font-extrabold text-slate-950 transition hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/70">
+            <button type="submit" class="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-2xl bg-gradient-to-r from-purple-600 to-pink-500 px-5 py-3 text-xs font-extrabold text-white transition hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-300/70">
               <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path></svg>
               Track Order
             </button>
@@ -819,12 +845,12 @@
     </section>
   </main>
 
-  <footer class="border-t border-sky-400/[0.08] bg-[#020613]/60">
+  <footer class="border-t border-sky-400/[0.08] bg-[#070412]/70">
     <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6">
       <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
         <div class="lg:col-span-1">
           <a href="./" data-nav="home" class="inline-flex items-center gap-2.5">
-            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 via-sky-400 to-cyan-300 text-slate-950">
+            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 via-sky-400 to-cyan-300 text-white">
               <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9l4-6Z"></path><path d="M2 9h20M9 3l3 6 3-6M12 21 9 9M12 21l3-12"></path></svg>
             </span>
             <span class="text-sm font-extrabold tracking-tight text-white">Kedai Wapi</span>
@@ -848,7 +874,7 @@
         <div>
           <h3 class="text-[11px] font-extrabold uppercase tracking-[0.18em] text-sky-300/80">Hubungi</h3>
           <div class="mt-3 grid gap-2 text-xs text-slate-400">
-            <a id="footerCs" href="#" target="_blank" rel="noopener noreferrer" class="transition hover:text-emerald-300">WhatsApp CS</a>
+            <a id="footerCs" href="#" target="_blank" rel="noopener noreferrer" class="transition hover:text-pink-300">WhatsApp CS</a>
             <button type="button" data-nav="track" class="text-left transition hover:text-sky-300">Track Order</button>
             <a href="./admin.html" class="transition hover:text-sky-300">Admin Panel</a>
           </div>
@@ -861,16 +887,19 @@
     </div>
   </footer>
 
-  <a id="floatCs" href="#" target="_blank" rel="noopener noreferrer" aria-label="Hubungi WhatsApp CS" class="fixed bottom-5 left-4 z-40 flex h-12 w-12 items-center justify-center rounded-2xl border border-emerald-300/30 bg-gradient-to-br from-emerald-500 to-teal-500 text-white shadow-[0_18px_40px_-14px_rgba(16,185,129,0.9)] transition hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300/70">
+  <a id="floatCs" href="#" target="_blank" rel="noopener noreferrer" aria-label="Hubungi WhatsApp CS" class="fixed bottom-5 left-4 z-40 flex h-12 w-12 items-center justify-center rounded-2xl border border-pink-300/30 bg-gradient-to-br from-pink-500 to-fuchsia-500 text-white shadow-[0_18px_40px_-14px_rgba(236,72,153,0.85)] transition hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-300/70">
     <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.2A8.4 8.4 0 1 1 21 11.5Z"></path></svg>
   </a>
 
+  <!-- Background animation (sakura / rain) -->
+  <canvas id="bgFx" class="hidden" aria-hidden="true"></canvas>
+
   <!-- Just Bought toast -->
-  <div id="justBoughtToast" class="jb-toast fixed bottom-5 right-4 z-40 w-[290px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border border-sky-400/25 bg-[#071126]/95 shadow-[0_26px_70px_-24px_rgba(37,99,235,0.85)] backdrop-blur-xl" role="status" aria-live="polite">
+  <div id="justBoughtToast" class="jb-toast fixed bottom-5 right-4 z-40 w-[290px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border border-sky-400/25 bg-[#140e24]/95 shadow-[0_26px_70px_-24px_rgba(217,70,239,0.65)] backdrop-blur-xl" role="status" aria-live="polite">
     <div class="flex items-center gap-3 p-3">
-      <span class="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-sky-400 text-slate-950" aria-hidden="true">
+      <span class="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-sky-400 text-white" aria-hidden="true">
         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4H6Z"></path><path d="M3 6h18M16 10a4 4 0 0 1-8 0"></path></svg>
-        <span class="absolute -right-1 -top-1 h-3 w-3 rounded-full border-2 border-[#071126] bg-emerald-400"></span>
+        <span class="absolute -right-1 -top-1 h-3 w-3 rounded-full border-2 border-[#140e24] bg-emerald-400"></span>
       </span>
       <div class="min-w-0 flex-1">
         <p class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-sky-300">Just Bought</p>
@@ -1345,7 +1374,8 @@
       var jbConfig = { enabled: true, phone: '', interval: 20 };
       var jbTimer = null;
       var jbHideTimer = null;
-      var jbIndex = 0;
+      var jbLastPhone = '';
+      var jbLastItem = '';
       var jbShowing = false;
       var jbResumeTimer = null;
 
@@ -1476,7 +1506,7 @@
           var active = cat.id === currentCategory && available;
           var spanCls = (catIndex === categories.length - 1 && categories.length % 2 === 1) ? ' col-span-2' : '';
           var cls = active
-            ? 'border-sky-400/60 bg-sky-400/[0.10] shadow-[0_18px_45px_-28px_rgba(56,189,248,0.9)]'
+            ? 'border-sky-400/60 bg-sky-400/[0.10] shadow-[0_18px_45px_-28px_rgba(192,132,252,0.55)]'
             : (available ? 'border-white/10 bg-white/[0.03] hover:border-white/20 hover:bg-white/[0.06]' : 'cursor-not-allowed border-white/5 bg-white/[0.015] opacity-50');
           var badge = '';
           if (!available) {
@@ -1586,7 +1616,7 @@
           : '<span class="flex h-full w-full items-center justify-center bg-gradient-to-br from-blue-700/45 via-sky-500/10 to-slate-950 text-4xl" aria-hidden="true">' + esc(cat.icon || DEFAULT_CATEGORY_ICON) + '</span>';
         var descHtml = p.desc ? '<span class="mt-1 line-clamp-2 text-[10px] leading-snug text-slate-400 sm:text-[11px]">' + esc(p.desc) + '</span>' : '';
         return '<button type="button" data-open-cat="' + esc(cat.id) + '" data-open-product="' + esc(p.id) + '" class="service-card group flex w-full flex-col overflow-hidden rounded-2xl border border-sky-400/15 bg-white/[0.035] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/70">' +
-          '<span class="relative block aspect-[16/10] w-full overflow-hidden bg-[#081226]">' +
+          '<span class="relative block aspect-[16/10] w-full overflow-hidden bg-[#130d22]">' +
             media +
             '<span class="absolute left-2 top-2 rounded-full border border-white/10 bg-slate-950/70 px-2 py-0.5 text-[9px] font-bold text-sky-200 backdrop-blur">' + esc(cat.label) + '</span>' +
           '</span>' +
@@ -1670,6 +1700,33 @@
         return digits.slice(0, 4) + '****' + digits.slice(-2);
       }
 
+      var JB_PREFIXES = ['6010', '6011', '6012', '6013', '6014', '6016', '6017', '6018', '6019'];
+
+      function randomJbPhone() {
+        var raw = String(jbConfig.phone || '').replace(/\D/g, '');
+        var fixed = raw.length >= 4 && raw.slice(0, 2) === '60' ? raw.slice(0, 4) : '';
+        var head = '';
+        var digits = '';
+        for (var attempt = 0; attempt < 12; attempt++) {
+          head = fixed || JB_PREFIXES[Math.floor(Math.random() * JB_PREFIXES.length)];
+          digits = '';
+          for (var i = 0; i < 7; i++) digits += String(Math.floor(Math.random() * 10));
+          if (head + digits !== jbLastPhone) break;
+        }
+        jbLastPhone = head + digits;
+        return maskPhone(jbLastPhone);
+      }
+
+      function pickJustBoughtName(pool) {
+        if (!pool.length) return 'Servis Kedai Wapi';
+        var name = pool[Math.floor(Math.random() * pool.length)];
+        for (var attempt = 0; attempt < 6 && pool.length > 1 && name === jbLastItem; attempt++) {
+          name = pool[Math.floor(Math.random() * pool.length)];
+        }
+        jbLastItem = name;
+        return name;
+      }
+
       function normalizeJustBought(raw) {
         var obj = raw && typeof raw === 'object' ? raw : {};
         var enabled = typeof obj.enabled === 'boolean' ? obj.enabled : true;
@@ -1722,9 +1779,8 @@
           return;
         }
         var pool = justBoughtPool();
-        var name = pool[jbIndex % pool.length];
-        jbIndex += 1;
-        var display = jbConfig.phone || maskPhone(getSellerWa());
+        var name = pickJustBoughtName(pool);
+        var display = randomJbPhone();
         justBoughtText.textContent = display + ' \u2014 ' + name;
         jbShowing = true;
         justBoughtToast.classList.add('is-show');
@@ -2033,6 +2089,178 @@
         }, 5500);
       }
 
+      var animMode = '';
+      var animApplied = null;
+      var animFrame = 0;
+      var animParticles = [];
+      var animLastTime = 0;
+      var animCanvas = byId('bgFx');
+      var animCtx = animCanvas && animCanvas.getContext ? animCanvas.getContext('2d') : null;
+      var animWidth = 0;
+      var animHeight = 0;
+      var ANIM_PETAL_COLORS = ['#f9a8d4', '#f472b6', '#fbcfe8', '#f0abfc', '#fda4af'];
+
+      function normalizeAnimation(raw) {
+        var val = String(raw == null ? '' : raw).trim().toLowerCase();
+        if (val === 'off' || val === 'none' || val === 'tiada') return 'off';
+        if (val === 'rain' || val === 'hujan') return 'rain';
+        return 'sakura';
+      }
+
+      function animCountFor(mode, width) {
+        if (mode === 'rain') return Math.max(36, Math.min(90, Math.round(width / 14)));
+        return Math.max(10, Math.min(28, Math.round(width / 46)));
+      }
+
+      function makePetal(initial) {
+        return {
+          x: Math.random() * animWidth,
+          y: initial ? Math.random() * animHeight : -20 - Math.random() * 40,
+          size: 6 + Math.random() * 7,
+          vy: 26 + Math.random() * 34,
+          vx: -14 + Math.random() * 28,
+          sway: 0.6 + Math.random() * 1.4,
+          phase: Math.random() * Math.PI * 2,
+          spin: (-1 + Math.random() * 2) * 1.6,
+          angle: Math.random() * Math.PI * 2,
+          color: ANIM_PETAL_COLORS[Math.floor(Math.random() * ANIM_PETAL_COLORS.length)],
+          alpha: 0.45 + Math.random() * 0.4
+        };
+      }
+
+      function makeDrop(initial) {
+        return {
+          x: Math.random() * (animWidth + 160) - 60,
+          y: initial ? Math.random() * animHeight : -30 - Math.random() * 80,
+          len: 12 + Math.random() * 16,
+          vy: 380 + Math.random() * 240,
+          vx: -55 - Math.random() * 45,
+          alpha: 0.14 + Math.random() * 0.22
+        };
+      }
+
+      function drawPetal(p) {
+        animCtx.save();
+        animCtx.translate(p.x, p.y);
+        animCtx.rotate(p.angle);
+        animCtx.scale(1, 0.62 + 0.3 * Math.sin(p.angle * 1.7));
+        animCtx.globalAlpha = p.alpha;
+        animCtx.fillStyle = p.color;
+        animCtx.beginPath();
+        animCtx.moveTo(0, -p.size);
+        animCtx.bezierCurveTo(p.size * 0.9, -p.size * 0.55, p.size * 0.8, p.size * 0.55, 0, p.size);
+        animCtx.bezierCurveTo(-p.size * 0.8, p.size * 0.55, -p.size * 0.9, -p.size * 0.55, 0, -p.size);
+        animCtx.fill();
+        animCtx.restore();
+      }
+
+      function drawDrop(d) {
+        var tailX = d.x - (d.vx / d.vy) * d.len;
+        var tailY = d.y - d.len;
+        animCtx.globalAlpha = d.alpha;
+        animCtx.strokeStyle = '#ddd6fe';
+        animCtx.lineWidth = 1.4;
+        animCtx.lineCap = 'round';
+        animCtx.beginPath();
+        animCtx.moveTo(tailX, tailY);
+        animCtx.lineTo(d.x, d.y);
+        animCtx.stroke();
+      }
+
+      function stepAnim(time) {
+        if (!animCtx || !animMode) return;
+        if (!animLastTime) animLastTime = time;
+        var dt = Math.min(0.05, Math.max(0, (time - animLastTime) / 1000));
+        animLastTime = time;
+        animCtx.clearRect(0, 0, animWidth, animHeight);
+        var i, p;
+        if (animMode === 'rain') {
+          for (i = 0; i < animParticles.length; i++) {
+            p = animParticles[i];
+            p.x += p.vx * dt;
+            p.y += p.vy * dt;
+            if (p.y - p.len > animHeight || p.x < -100) {
+              p.x = Math.random() * (animWidth + 180) - 40;
+              p.y = -30 - Math.random() * 80;
+            }
+          }
+          for (i = 0; i < animParticles.length; i++) drawDrop(animParticles[i]);
+        } else {
+          for (i = 0; i < animParticles.length; i++) {
+            p = animParticles[i];
+            p.phase += dt * p.sway;
+            p.x += (p.vx + Math.sin(p.phase) * 26) * dt;
+            p.y += p.vy * dt;
+            p.angle += p.spin * dt;
+            if (p.y > animHeight + 24) {
+              p.y = -20 - Math.random() * 40;
+              p.x = Math.random() * animWidth;
+            }
+            if (p.x < -30) p.x = animWidth + 20;
+            else if (p.x > animWidth + 30) p.x = -20;
+          }
+          for (i = 0; i < animParticles.length; i++) drawPetal(animParticles[i]);
+        }
+        animFrame = window.requestAnimationFrame(stepAnim);
+      }
+
+      function resizeAnimCanvas() {
+        if (!animCanvas || !animCtx) return;
+        var dpr = Math.min(2, window.devicePixelRatio || 1);
+        animWidth = window.innerWidth || document.documentElement.clientWidth || 320;
+        animHeight = window.innerHeight || document.documentElement.clientHeight || 480;
+        animCanvas.width = Math.round(animWidth * dpr);
+        animCanvas.height = Math.round(animHeight * dpr);
+        animCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function buildAnimParticles() {
+        animParticles = [];
+        var count = animCountFor(animMode, animWidth);
+        var maker = animMode === 'rain' ? makeDrop : makePetal;
+        for (var i = 0; i < count; i++) animParticles.push(maker(true));
+      }
+
+      function stopAnimation() {
+        if (animFrame) { window.cancelAnimationFrame(animFrame); animFrame = 0; }
+        animLastTime = 0;
+        animParticles = [];
+        if (animCtx) animCtx.clearRect(0, 0, animWidth, animHeight);
+      }
+
+      function startAnimation(mode) {
+        if (!animCanvas || !animCtx) return;
+        animMode = mode;
+        animCanvas.classList.remove('hidden');
+        resizeAnimCanvas();
+        buildAnimParticles();
+        animLastTime = 0;
+        animFrame = window.requestAnimationFrame(stepAnim);
+      }
+
+      function applyAnimation(raw) {
+        var mode = normalizeAnimation(raw);
+        try {
+          if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) mode = 'off';
+        } catch (e) {}
+        if (mode === animApplied) return;
+        animApplied = mode;
+        stopAnimation();
+        animMode = '';
+        if (!animCanvas) return;
+        if (mode === 'off') {
+          animCanvas.classList.add('hidden');
+          return;
+        }
+        startAnimation(mode);
+      }
+
+      window.addEventListener('resize', function () {
+        if (!animMode) return;
+        resizeAnimCanvas();
+        buildAnimParticles();
+      });
+
       function getSelectedProduct() {
         if (!selectedPresetId) return null;
         var entry = catalog[currentCategory];
@@ -2094,13 +2322,13 @@
         productCards.innerHTML = products.map(function (p) {
           var active = selectedPresetId === p.id;
           var cardCls = active
-            ? 'border-sky-400/70 bg-sky-400/[0.10] shadow-[0_18px_40px_-26px_rgba(56,189,248,0.85)]'
+            ? 'border-sky-400/70 bg-sky-400/[0.10] shadow-[0_18px_40px_-26px_rgba(192,132,252,0.5)]'
             : 'border-white/10 bg-white/[0.03] hover:border-white/20 hover:bg-white/[0.06]';
           var activeBadge = active
             ? '<span class="absolute right-2 top-2 flex h-6 w-6 items-center justify-center rounded-full bg-sky-400 text-slate-950 shadow-lg" aria-hidden="true">' + CHECK_ICON + '</span>'
             : '';
           return '<button type="button" data-product-id="' + esc(p.id) + '" aria-pressed="' + (active ? 'true' : 'false') + '" class="group flex w-full flex-col overflow-hidden rounded-2xl border text-left transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/70 ' + cardCls + '">' +
-            '<span class="relative block aspect-[16/10] w-full overflow-hidden bg-[#0b1226]">' +
+            '<span class="relative block aspect-[16/10] w-full overflow-hidden bg-[#171226]">' +
               productCardMediaHtml(p) +
               activeBadge +
             '</span>' +
@@ -2259,6 +2487,7 @@
         syncContactLinks();
         applyJustBoughtConfig(cloudSettings && cloudSettings.justBought);
         applyBanners(cloudSettings && cloudSettings.banners);
+        applyAnimation(cloudSettings && cloudSettings.animation);
         if (lastTrackedId) renderTracker();
       }
 
@@ -2898,6 +3127,7 @@
       startBanner();
       syncContactLinks();
       applyJustBoughtConfig(null);
+      applyAnimation(null);
       var checkedPayment = orderForm.querySelector('input[name="payment"]:checked');
       selectedPayment = checkedPayment && checkedPayment.value === 'MAE' ? 'MAE' : 'TNG';
       refreshStoreUI();

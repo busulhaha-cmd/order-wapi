@@ -406,7 +406,7 @@
               </span>
               <div class="min-w-0">
                 <h2 id="jbTitle" class="text-base font-bold text-white">Notifikasi Just Bought</h2>
-                <p class="mt-1 text-xs leading-relaxed text-slate-400">Toast pop-up di bahagian bawah kanan halaman pembeli. Tetapkan nombor yang dipaparkan dan selang masa.</p>
+                <p class="mt-1 text-xs leading-relaxed text-slate-400">Toast pop-up di bahagian bawah kanan halaman pembeli. Tetapkan awalan nombor dan selang masa; 7 digit terakhir diacak setiap kali notifikasi muncul.</p>
               </div>
             </div>
             <form id="jbForm" class="mt-4" novalidate>
@@ -420,15 +420,15 @@
               </label>
               <div class="mt-3 grid gap-3 sm:grid-cols-2">
                 <div>
-                  <label for="jbPhone" class="field-label">Nombor Dipaparkan <span class="font-normal text-slate-500">(Pilihan)</span></label>
-                  <input id="jbPhone" type="text" maxlength="24" autocomplete="off" placeholder="Contoh: 6011****21" class="field font-mono">
+                  <label for="jbPhone" class="field-label">Awalan Nombor <span class="font-normal text-slate-500">(Pilihan)</span></label>
+                  <input id="jbPhone" type="text" maxlength="24" autocomplete="off" placeholder="Contoh: 6017" class="field font-mono">
                 </div>
                 <div>
                   <label for="jbInterval" class="field-label">Selang (saat)</label>
                   <input id="jbInterval" type="number" min="8" max="120" step="1" inputmode="numeric" placeholder="20" class="field">
                 </div>
               </div>
-              <p class="mt-2 text-[11px] leading-relaxed text-slate-500">Kosongkan nombor untuk guna nombor WhatsApp penjual bertopeng. Selang dibenarkan antara 8 hingga 120 saat.</p>
+              <p class="mt-2 text-[11px] leading-relaxed text-slate-500">Masukkan 4 digit awalan (contoh 6017). 7 digit selebihnya akan diacak setiap notifikasi supaya nombor tidak berulang. Kosongkan untuk guna awalan rawak. Selang dibenarkan antara 8 hingga 120 saat.</p>
               <div class="mt-3 rounded-xl border border-sky-400/15 bg-sky-400/[0.05] px-3 py-2 text-[11px] leading-relaxed text-sky-100/80">
                 <span class="font-bold text-sky-200">Pratonton:</span>
                 <span id="jbPreview" class="font-mono">6017****18 &mdash; 86 Diamond</span>
@@ -497,11 +497,41 @@
                   <input id="bannerSubtitle" type="text" maxlength="180" autocomplete="off" placeholder="Contoh: Harga khas untuk semua pakej MLBB minggu ini." class="field">
                 </div>
               </div>
-              <p class="mt-2 text-[11px] leading-relaxed text-slate-500">Gambar akan dimampatkan secara automatik semasa dimuat naik. Tanpa gambar, banner guna latar gradient biru.</p>
+              <p class="mt-2 text-[11px] leading-relaxed text-slate-500">Gambar akan dimampatkan secara automatik semasa dimuat naik. Tanpa gambar, banner guna latar gradient ungu.</p>
               <p id="bannerError" class="mt-2 hidden text-xs font-semibold leading-relaxed text-rose-300" role="alert"></p>
               <p id="bannerSaved" class="mt-2 hidden text-xs font-semibold leading-relaxed text-emerald-300" role="status"></p>
               <button type="submit" class="mt-3 inline-flex w-full items-center justify-center rounded-2xl bg-gradient-to-r from-sky-400 to-blue-500 px-4 py-2.5 text-xs font-extrabold text-slate-950 transition hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/70">
                 <span id="bannerSubmitLabel">Tambah Banner</span>
+              </button>
+            </form>
+          </section>
+
+          <section class="glass rounded-3xl p-5" aria-labelledby="animTitle">
+            <div class="flex items-start gap-3">
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-sky-400/20 bg-sky-400/10 text-sky-300" aria-hidden="true">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3v3M12 18v3M3 12h3M18 12h3"></path>
+                  <path d="m5.6 5.6 2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"></path>
+                  <circle cx="12" cy="12" r="2.5"></circle>
+                </svg>
+              </span>
+              <div class="min-w-0">
+                <h2 id="animTitle" class="text-base font-bold text-white">Animasi Latar</h2>
+                <p class="mt-1 text-xs leading-relaxed text-slate-400">Kesan animasi bergerak di latar halaman pembeli. Pilih "Tiada" untuk matikan sepenuhnya.</p>
+              </div>
+            </div>
+            <form id="animForm" class="mt-4" novalidate>
+              <label for="animMode" class="field-label">Jenis Animasi</label>
+              <select id="animMode" class="field">
+                <option value="sakura">Sakura &mdash; kelopak bunga jatuh</option>
+                <option value="rain">Hujan &mdash; titisan perlahan</option>
+                <option value="off">Tiada &mdash; matikan animasi</option>
+              </select>
+              <p class="mt-2 text-[11px] leading-relaxed text-slate-500">Animasi tidak menghalang klik atau borang. Pengunjung yang mengaktifkan tetapan "kurangkan gerakan" pada peranti akan melihat latar tanpa animasi.</p>
+              <p id="animError" class="mt-2 hidden text-xs font-semibold leading-relaxed text-rose-300" role="alert"></p>
+              <p id="animSaved" class="mt-2 hidden text-xs font-semibold leading-relaxed text-emerald-300" role="status"></p>
+              <button type="submit" class="mt-3 inline-flex w-full items-center justify-center rounded-2xl bg-gradient-to-r from-sky-400 to-blue-500 px-4 py-2.5 text-xs font-extrabold text-slate-950 transition hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/70">
+                Simpan Animasi
               </button>
             </form>
           </section>
@@ -1063,6 +1093,7 @@
       var sellerSaving = false;
       var jbSaving = false;
       var bannerSaving = false;
+      var animSaving = false;
       var editingBannerId = '';
       var bannerImageData = '';
       var productSaving = false;
@@ -1110,6 +1141,10 @@
       var jbPreview = byId('jbPreview');
       var jbError = byId('jbError');
       var jbSaved = byId('jbSaved');
+      var animForm = byId('animForm');
+      var animMode = byId('animMode');
+      var animError = byId('animError');
+      var animSaved = byId('animSaved');
       var bannerForm = byId('bannerForm');
       var bannerList = byId('bannerList');
       var bannerFormTitle = byId('bannerFormTitle');
@@ -1219,10 +1254,15 @@
         });
       }
 
-      function maskWa(value) {
-        var digits = String(value == null ? '' : value).replace(/\D/g, '');
-        if (digits.length <= 4) return digits;
-        return digits.slice(0, 4) + '****' + digits.slice(-2);
+      var JB_PREFIXES = ['6010', '6011', '6012', '6013', '6014', '6016', '6017', '6018', '6019'];
+
+      function sampleJbPhone(value) {
+        var raw = String(value == null ? '' : value).replace(/\D/g, '');
+        var head = raw.length >= 4 && raw.slice(0, 2) === '60'
+          ? raw.slice(0, 4)
+          : JB_PREFIXES[Math.floor(Math.random() * JB_PREFIXES.length)];
+        var tail = ('0' + Math.floor(Math.random() * 100)).slice(-2);
+        return head + '****' + tail;
       }
 
       function normalizeJb(raw) {
@@ -1259,8 +1299,7 @@
       }
 
       function updateJbPreview() {
-        var phone = String(jbPhone.value || '').trim();
-        var shown = phone || maskWa(getSellerWa());
+        var shown = sampleJbPhone(jbPhone.value);
         jbPreview.textContent = shown + ' \u2014 ' + jbPreviewProductName();
       }
 
@@ -1293,6 +1332,45 @@
           return { ok: true, invalid: false, config: cfg };
         }, function (err) {
           return { ok: false, invalid: false, error: err };
+        });
+      }
+
+      var ANIM_LABELS = { sakura: 'Sakura', rain: 'Hujan', off: 'Tiada' };
+
+      function normalizeAnim(raw) {
+        var val = String(raw == null ? '' : raw).trim().toLowerCase();
+        if (val === 'off' || val === 'none' || val === 'tiada') return 'off';
+        if (val === 'rain' || val === 'hujan') return 'rain';
+        return 'sakura';
+      }
+
+      function getAnimMode() {
+        return normalizeAnim(cloudSettings && cloudSettings.animation);
+      }
+
+      function hideAnimMessages() {
+        animError.textContent = '';
+        animError.classList.add('hidden');
+        animSaved.textContent = '';
+        animSaved.classList.add('hidden');
+      }
+
+      function renderAnimSetting(keepMessages) {
+        animMode.value = getAnimMode();
+        if (!keepMessages) hideAnimMessages();
+      }
+
+      function persistAnim() {
+        var mode = normalizeAnim(animMode.value);
+        animMode.value = mode;
+        return setDoc(doc(db, 'settings', 'app'), {
+          animation: mode,
+          updatedAt: new Date().toISOString()
+        }, { merge: true }).then(function () {
+          cloudSettings = Object.assign({}, cloudSettings || {}, { animation: mode });
+          return { ok: true, mode: mode };
+        }, function (err) {
+          return { ok: false, error: err };
         });
       }
 
@@ -1995,6 +2073,7 @@
         renderSellerSetting();
         renderJbSetting();
         renderBannerSetting();
+        renderAnimSetting();
         renderCategoryList();
         renderCategoryForm();
         renderProductTabs();
@@ -2175,6 +2254,9 @@
           }
           if (!bannerSaving) {
             renderBannerSetting();
+          }
+          if (!animSaving && document.activeElement !== animMode) {
+            renderAnimSetting(true);
           }
         }, function (err) {
           settingsSnapLoaded = true;
@@ -2473,6 +2555,28 @@
         }
         jbSaved.textContent = 'Notifikasi Just Bought berjaya disimpan (' + (res.config.enabled ? 'aktif' : 'tidak aktif') + ').';
         jbSaved.classList.remove('hidden');
+      });
+
+      animMode.addEventListener('change', function () {
+        hideAnimMessages();
+      });
+
+      animForm.addEventListener('submit', async function (event) {
+        event.preventDefault();
+        if (animSaving) return;
+        hideAnimMessages();
+        animSaving = true;
+        var res = await persistAnim();
+        animSaving = false;
+        if (!res.ok) {
+          animError.textContent = 'Gagal menyimpan tetapan ke Firebase: ' + fbErrorMessage(res.error);
+          animError.classList.remove('hidden');
+          return;
+        }
+        animSaved.textContent = res.mode === 'off'
+          ? 'Animasi latar berjaya dimatikan.'
+          : 'Animasi latar berjaya disimpan (' + ANIM_LABELS[res.mode] + ').';
+        animSaved.classList.remove('hidden');
       });
 
       bannerImageFile.addEventListener('change', function () {
