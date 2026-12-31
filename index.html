@@ -108,6 +108,7 @@
     textarea.field { resize: vertical; min-height: 96px; }
     .field:disabled { opacity: 0.55; cursor: not-allowed; }
     #successBanner, #trackerCard, #orderForm { scroll-margin-top: 7rem; }
+    #servis, #faq, #track { scroll-margin-top: 4.75rem; }
     ::selection { background: rgba(56, 189, 248, 0.3); color: #ffffff; }
 
     .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -210,7 +211,7 @@
 <body>
   <header class="sticky top-0 z-50 border-b border-sky-400/[0.08] bg-[#030817]/85 backdrop-blur-2xl">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
-      <div class="flex flex-wrap items-center gap-x-3 gap-y-2 py-3 lg:h-16 lg:flex-nowrap lg:py-0">
+      <div class="flex items-center gap-x-3 py-3 lg:h-16 lg:py-0">
         <a href="./" data-nav="home" class="order-1 inline-flex shrink-0 items-center gap-2.5 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/70">
           <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 via-sky-400 to-cyan-300 text-slate-950 shadow-[0_10px_30px_-10px_rgba(56,189,248,0.95)]">
             <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
@@ -249,22 +250,32 @@
           </a>
         </div>
 
-        <div class="order-4 relative w-full lg:order-3 lg:ml-auto lg:w-64 xl:w-80">
+        <div class="relative order-4 hidden w-full lg:order-3 lg:ml-auto lg:block lg:w-64 xl:w-80">
           <label for="globalSearch" class="sr-only">Cari servis atau produk</label>
           <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path></svg>
           <input id="globalSearch" type="search" autocomplete="off" placeholder="Cari servis atau produk..." class="w-full rounded-2xl border border-sky-400/15 bg-white/[0.04] py-2.5 pl-10 pr-3 text-xs text-white outline-none transition placeholder:text-slate-500 focus:border-sky-400/60 focus:bg-white/[0.06] focus:ring-4 focus:ring-sky-400/10">
         </div>
-
-        <nav class="no-scrollbar order-5 flex w-full items-center gap-1 overflow-x-auto pb-0.5 lg:hidden" aria-label="Navigasi mudah alih">
-          <a href="./" data-nav="home" class="nav-pill is-active">Utama</a>
-          <a href="#servis" data-nav="services" class="nav-pill">Servis</a>
-          <a href="#track" data-nav="track" class="nav-pill">Track Order</a>
-          <a href="#faq" data-nav="faq" class="nav-pill">FAQ</a>
-          <a href="./admin.html" class="nav-pill ml-auto">Admin</a>
-        </nav>
       </div>
     </div>
   </header>
+
+  <!-- Mobile search + nav: scrolls with page (not sticky) -->
+  <div class="border-b border-sky-400/[0.08] bg-[#030817]/70 backdrop-blur-xl lg:hidden">
+    <div class="mx-auto max-w-7xl px-4 pb-3 pt-2.5 sm:px-6">
+      <form id="mobileSearchForm" class="relative w-full" novalidate>
+        <label for="mobileSearch" class="sr-only">Cari servis atau produk</label>
+        <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path></svg>
+        <input id="mobileSearch" type="search" autocomplete="off" enterkeyhint="search" placeholder="Cari servis atau produk..." class="w-full rounded-2xl border border-sky-400/15 bg-white/[0.04] py-2.5 pl-10 pr-3 text-xs text-white outline-none transition placeholder:text-slate-500 focus:border-sky-400/60 focus:bg-white/[0.06] focus:ring-4 focus:ring-sky-400/10">
+      </form>
+      <nav class="no-scrollbar mt-2 flex w-full items-center gap-1 overflow-x-auto pb-0.5" aria-label="Navigasi mudah alih">
+        <a href="./" data-nav="home" class="nav-pill is-active">Utama</a>
+        <a href="#servis" data-nav="services" class="nav-pill">Servis</a>
+        <a href="#track" data-nav="track" class="nav-pill">Track Order</a>
+        <a href="#faq" data-nav="faq" class="nav-pill">FAQ</a>
+        <a href="./admin.html" class="nav-pill ml-auto">Admin</a>
+      </nav>
+    </div>
+  </div>
 
   <main>
     <!-- ============ HOME VIEW ============ -->
@@ -1384,6 +1395,8 @@
       var viewOrder = byId('viewOrder');
       var viewTrack = byId('viewTrack');
       var globalSearch = byId('globalSearch');
+      var mobileSearch = byId('mobileSearch');
+      var mobileSearchForm = byId('mobileSearchForm');
       var heroSearchForm = byId('heroSearchForm');
       var heroSearchInput = byId('heroSearchInput');
       var heroSearchBtn = byId('heroSearchBtn');
@@ -1982,6 +1995,7 @@
         var raw = String(value == null ? '' : value);
         searchQuery = raw.trim();
         if (source !== 'global' && globalSearch) globalSearch.value = raw;
+        if (source !== 'mobile' && mobileSearch) mobileSearch.value = raw;
         if (source !== 'hero' && heroSearchInput) heroSearchInput.value = raw;
         showAllServices = false;
         if (searchQuery) {
@@ -2802,6 +2816,7 @@
           showAllServices = false;
           searchQuery = '';
           if (globalSearch) globalSearch.value = '';
+          if (mobileSearch) mobileSearch.value = '';
           if (heroSearchInput) heroSearchInput.value = '';
           renderFilterChips();
           renderServiceGrid();
@@ -2836,6 +2851,19 @@
       globalSearch.addEventListener('input', function () {
         setSearchQuery(globalSearch.value, 'global', false);
       });
+
+      if (mobileSearch) {
+        mobileSearch.addEventListener('input', function () {
+          setSearchQuery(mobileSearch.value, 'mobile', false);
+        });
+      }
+
+      if (mobileSearchForm) {
+        mobileSearchForm.addEventListener('submit', function (event) {
+          event.preventDefault();
+          setSearchQuery(mobileSearch ? mobileSearch.value : '', 'mobile', true);
+        });
+      }
 
       heroSearchInput.addEventListener('input', function () {
         setSearchQuery(heroSearchInput.value, 'hero', false);
