@@ -127,8 +127,12 @@
     select.field option { background-color: #fff; color: var(--ink); }
     textarea.field { resize: vertical; min-height: 96px; }
     .field:disabled { opacity: 0.55; cursor: not-allowed; background-color: #F3F6FA; }
-    #successBanner, #trackerCard, #orderForm { scroll-margin-top: 7rem; }
-    #servis, #faq, #track { scroll-margin-top: 5rem; }
+    #successBanner, #trackerCard, #orderForm { scroll-margin-top: 1.5rem; }
+    #servis, #faq, #track { scroll-margin-top: 1.25rem; }
+    @media (min-width: 1024px) {
+      #successBanner, #trackerCard, #orderForm { scroll-margin-top: 7rem; }
+      #servis, #faq, #track { scroll-margin-top: 5rem; }
+    }
     ::selection { background: rgba(47, 128, 255, 0.25); color: var(--ink); }
 
     .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -463,7 +467,7 @@
   </style>
 </head>
 <body>
-  <header id="siteHeader" class="sticky top-0 z-40 border-b border-[#E4E9F2]/80 bg-[#F5F7FB]/88 backdrop-blur-xl">
+  <header id="siteHeader" class="border-b border-[#E4E9F2] bg-[#F5F7FB] lg:sticky lg:top-0 lg:z-40 lg:border-[#E4E9F2]/80 lg:bg-[#F5F7FB]/90 lg:backdrop-blur-xl">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
       <div class="flex h-16 items-center gap-3">
         <a href="./" data-nav="home" class="inline-flex shrink-0 items-center gap-2.5 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2F80FF]/60">
@@ -1173,7 +1177,7 @@
   </div>
 
   <!-- Mobile bottom navigation -->
-  <nav id="bottomNav" class="fixed inset-x-0 bottom-0 z-50 border-t border-[#E4E9F2] bg-[#FFFFFF]/95 backdrop-blur-xl lg:hidden" aria-label="Navigasi bawah">
+  <nav id="bottomNav" class="fixed inset-x-0 bottom-0 z-50 border-t border-[#E4E9F2] bg-white shadow-[0_-10px_30px_-20px_rgba(16,24,40,0.35)] lg:hidden" aria-label="Navigasi bawah">
     <div class="mx-auto grid max-w-md grid-cols-5 px-2 pt-1">
       <button type="button" data-nav="home" data-bottom="home" class="bnav-item is-active" aria-label="Utama">
         <span class="bnav-orb" aria-hidden="true"><svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2h-4v-6H9v6H5a2 2 0 0 1-2-2v-9Z"></path></svg></span>
@@ -1298,7 +1302,7 @@
           <div id="cartItems" class="space-y-3"></div>
         </div>
 
-        <div id="cartFooter" class="hidden shrink-0 border-t border-[#EDF1F7] bg-white/85 px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-4">
+        <div id="cartFooter" class="hidden shrink-0 border-t border-[#EDF1F7] bg-white px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-4">
           <div class="grid grid-cols-2 gap-2.5">
             <div>
               <label for="cartBuyerName" class="sr-only">Nama pembeli</label>
@@ -2029,7 +2033,7 @@
           '<button type="button" data-open-cat="' + esc(cat.id) + '" class="relative z-[1] flex w-full flex-1 flex-col text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2F80FF]/60 rounded-[1.75rem]" aria-label="Buka ' + esc(cat.label) + '">' +
             '<span class="relative m-2 mb-0 block aspect-[16/11] w-full overflow-hidden rounded-[1.35rem] bg-[#EEF3FA]">' +
               media +
-              '<span class="absolute left-2.5 top-2.5 rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-extrabold text-[#101828] shadow-sm backdrop-blur">' + esc(entry.products.length) + ' pakej</span>' +
+              '<span class="absolute left-2.5 top-2.5 rounded-full bg-white px-2.5 py-1 text-[10px] font-extrabold text-[#101828] shadow-sm">' + esc(entry.products.length) + ' pakej</span>' +
             '</span>' +
             '<span class="flex flex-1 flex-col p-4 sm:p-5">' +
               '<span class="font-display text-lg font-extrabold tracking-tight text-[#101828]">' + esc(cat.label) + '</span>' +
@@ -2097,7 +2101,7 @@
           '<button type="button" data-open-cat="' + esc(cat.id) + '" data-open-product="' + esc(p.id) + '" class="relative z-[1] flex w-full flex-1 flex-col text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2F80FF]/60 rounded-t-[1.5rem]" aria-label="Pilih ' + esc(p.name) + '">' +
             '<span class="relative m-2 mb-0 block aspect-[16/10] w-full overflow-hidden rounded-[1.1rem] bg-[#EEF3FA]">' +
               media +
-              '<span class="absolute left-2 top-2 rounded-full bg-white/90 px-2 py-0.5 text-[9px] font-extrabold text-[#101828] shadow-sm backdrop-blur">' + esc(cat.label) + '</span>' +
+              '<span class="absolute left-2 top-2 rounded-full bg-white px-2 py-0.5 text-[9px] font-extrabold text-[#101828] shadow-sm">' + esc(cat.label) + '</span>' +
             '</span>' +
             '<span class="flex flex-1 flex-col p-3">' +
               '<span class="line-clamp-2 text-xs font-extrabold leading-snug text-[#101828] sm:text-[13px]">' + esc(p.name) + '</span>' +
